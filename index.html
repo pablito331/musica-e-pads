@@ -2623,7 +2623,7 @@ function hitSynth(kind){audio();synthDrum(kind,AC.currentTime,.95,loopGain)}
 function previewSection(packId,name){const p=S.loopPacks.find(x=>x.id===packId);const kit=S.kits.find(k=>k.id===S.settings.defaultKit)||S.kits[0]||null;startLoop(p,kit,p.bpm||90,name);render()}
 function previewPiece(kitId,pieceId){audio();const kit=S.kits.find(k=>k.id===kitId);const pc=kit.pieces.find(x=>x.id===pieceId);drumHit({piece:pc.name,midiNote:pc.midiNote,velocity:1},AC.currentTime,kit,1)}
 function vImportar(){
-  $("#app").innerHTML=presetImportPreviewHtml()+presetBackupSectionHtml()+driveSectionHtml()+`<div class="card">${collap("imp-arquivos","Importar arquivos do aparelho",`
+  $("#app").innerHTML=presetImportPreviewHtml()+presetBackupSectionHtml()+(window.linkSectionHtml?linkSectionHtml():"")+driveSectionHtml()+`<div class="card">${collap("imp-arquivos","Importar arquivos do aparelho",`
   <p>Tudo fica guardado <b>neste aparelho</b> e funciona <b>sem internet</b> depois de importar.</p>
   <div class="kv"><span>Pack de pads</span><b>.padkit.json + .opus de cada tom</b></div>
   <div class="kv"><span>Pacote de loops</span><b>.pacote.json</b></div>
@@ -2808,7 +2808,7 @@ document.addEventListener("keydown",e=>{
 (async()=>{await load();render();checkSharedPresetImport();
   const starterOk=await starterMaybeAuto();render();
   if(starterOk||!$("#starter").classList.contains("open"))showOnboarding(false)})();
-</script><script src="pwa-bridge.js"></script><div id="pwaInstall" style="display:none;position:fixed;left:12px;right:12px;bottom:104px;z-index:55;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 12px 36px rgba(0,0,0,.28);font-size:15px;line-height:1.45">
+</script><script src="pwa-bridge.js"></script><script src="link-import.js"></script><div id="pwaInstall" style="display:none;position:fixed;left:12px;right:12px;bottom:104px;z-index:55;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 12px 36px rgba(0,0,0,.28);font-size:15px;line-height:1.45">
 <b>Deixa o app na tela inicial</b><br><span id="pwaInstallText">No iPhone: toca em Compartilhar e depois em “Adicionar à Tela de Início”.</span>
 <div style="margin-top:10px;display:flex;gap:8px"><button class="pri" id="pwaInstallBtn" style="display:none">Instalar</button><button id="pwaInstallClose">Agora não</button></div></div>
 <script>
