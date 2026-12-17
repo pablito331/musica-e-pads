@@ -1,0 +1,13 @@
+{
+	"appId": "br.pablo.musicaspads",
+	"appName": "Músicas e Pads",
+	"webDir": "../www",
+	"ios": {
+		"contentInset": "always"
+	},
+	"packageClassList": [
+		"FilesystemPlugin",
+		"SharePlugin",
+		"CAPBrowserPlugin"
+	]
+}

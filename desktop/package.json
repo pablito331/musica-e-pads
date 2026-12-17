@@ -1,0 +1,74 @@
+{
+  "build": {
+    "appId": "br.pablo.musicaspads",
+    "extraResources": [
+      {
+        "from": "www",
+        "to": "www"
+      }
+    ],
+    "files": [
+      "electron/**",
+      "package.json"
+    ],
+    "linux": {
+      "category": "AudioVideo",
+      "icon": "electron/icon.png",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "mac": {
+      "category": "public.app-category.music",
+      "icon": "electron/icon.png",
+      "identity": null,
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "productName": "Músicas e Pads",
+    "win": {
+      "icon": "electron/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "musicas-e-pads-1.19.0-windows-instalador.${ext}"
+    },
+    "portable": {
+      "artifactName": "musicas-e-pads-1.19.0-windows-portatil.${ext}"
+    }
+  },
+  "description": "Músicas e Pads — letras, cifras, pads infinitos e loops para o culto",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "license": "UNLICENSED",
+  "main": "electron/main.js",
+  "name": "musicas-e-pads",
+  "scripts": {
+    "dist:linux": "electron-builder --linux AppImage deb",
+    "dist:mac": "electron-builder --mac dmg zip --x64 --arm64",
+    "dist:win": "electron-builder --win nsis portable --x64",
+    "start": "electron ."
+  },
+  "version": "1.19.0"
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+*.opus
+*.apk
+*.aab
+*.exe
+*.zip
+*.dmg
+*.deb
+*.AppImage
+*.ipa
+*.keystore
+*.idsig
+local.properties

@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'br.pablo.musicaspads'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'br.pablo.musicaspads'
+        minSdk 26
+        targetSdk 34
+        versionCode 20
+        versionName '1.19'
+    }
+    buildTypes {
+        release { minifyEnabled false }
+        debug { minifyEnabled false }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
