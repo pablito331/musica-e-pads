@@ -1,0 +1,126 @@
+/* Ponte PWA: mesma interface das pontes nativas (AndroidDrive/AndroidShare),
+   usando fetch. A lista da biblioteca vem de catalog.json (mesma origem,
+   atualizado automaticamente); os arquivos baixam direto e ficam guardados
+   no aparelho pelo próprio app. Nenhum endereço da biblioteca aparece na tela. */
+(function () {
+  var cancelled = {};
+  var catalogP = null;
+  function dec(s) {
+    var a = atob(s), o = "";
+    for (var i = 0; i < a.length; i++) o += String.fromCharCode(a.charCodeAt(i) ^ 0x5a);
+    return o;
+  }
+  function catalog() {
+    if (!catalogP) catalogP = fetch("catalog.json", { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("catálogo HTTP " + r.status);
+      return r.json();
+    }).then(function (cat) {
+      var folders = {};
+      Object.keys(cat.folders || {}).forEach(function (k) {
+        var realKey = k === "root" ? null : dec(k);
+        var entries = (cat.folders[k] || []).map(function (e) {
+          return { id: dec(e.id), name: e.name };
+        });
+        if (realKey) folders[realKey] = entries; else folders.__root = entries;
+      });
+      return { folders: folders };
+    });
+    return catalogP;
+  }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function listingHtml(entries) {
+    return entries.map(function (e) {
+      return '<div class="flip-entry" id="entry-' + e.id + '"><a href="#"><div class="flip-entry-title">' + esc(e.name) + "</div></a></div>";
+    }).join("");
+  }
+  function cb(id, ok, payload) { if (window.__driveCb) window.__driveCb(id, ok, payload); }
+  function progress(id, done, total) { if (window.__driveProgress) window.__driveProgress(id, done, total); }
+  function friendly(e) {
+    var m = String((e && e.message) || e || "");
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m))
+      return "Sem internet ou a conexão caiu. Confira a conexão e tente de novo.";
+    return "Não consegui ler a biblioteca agora. Tente de novo com internet.";
+  }
+  function downloadUrl(url) {
+    var m = String(url).match(/[?&]id=([\w-]+)/);
+    if (m) return "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download";
+    return url;
+  }
+  window.AndroidDrive = {
+    fetchText: function (id, url) {
+      (async function () {
+        try {
+          var folder = String(url).match(/embeddedfolderview\?id=([\w-]+)/);
+          if (folder) {
+            var cat = await catalog();
+            var entries = (cat.folders && (cat.folders[folder[1]] || cat.folders.__root)) || [];
+            cb(id, true, listingHtml(entries));
+            return;
+          }
+          var r = await fetch(downloadUrl(url));
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          cb(id, true, await r.text());
+        } catch (e) { cb(id, false, friendly(e)); }
+      })();
+    },
+    download: function (id, url, fileName) {
+      cancelled[id] = false;
+      (async function () {
+        try {
+          var r = await fetch(downloadUrl(url));
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          var total = Number(r.headers.get("content-length") || 0);
+          var reader = r.body && r.body.getReader ? r.body.getReader() : null;
+          var chunks = [], done = 0;
+          if (reader) {
+            for (;;) {
+              if (cancelled[id]) { try { await reader.cancel(); } catch (e) {} cb(id, false, "__cancelado__"); return; }
+              var part = await reader.read();
+              if (part.done) break;
+              chunks.push(part.value); done += part.value.length;
+              progress(id, done, total || done);
+            }
+          } else {
+            var buf = await r.arrayBuffer(); chunks.push(new Uint8Array(buf)); done = buf.byteLength;
+            progress(id, done, done);
+          }
+          var blob = new Blob(chunks, { type: r.headers.get("content-type") || "application/octet-stream" });
+          cb(id, true, URL.createObjectURL(blob));
+        } catch (e) { cb(id, false, cancelled[id] ? "__cancelado__" : friendly(e)); }
+        finally { delete cancelled[id]; }
+      })();
+    },
+    cancel: function (id) { cancelled[id] = true; }
+  };
+  var exports_ = {};
+  function finishExport(id, share) {
+    var ex = exports_[id]; delete exports_[id];
+    if (!ex) return;
+    try {
+      var bin = atob(ex.chunks.join(""));
+      var u = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      var file = new File([u], ex.name, { type: ex.mime || "application/octet-stream" });
+      if (share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: ex.name }).catch(function () {});
+        return;
+      }
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(file); a.download = ex.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    } catch (e) {
+      if (window.toast) window.toast("Não consegui exportar: " + ((e && e.message) || e));
+    }
+  }
+  window.AndroidShare = {
+    openUrl: function (url) { if (/^https?:\/\//.test(String(url || ""))) window.open(url, "_blank"); },
+    begin: function (id, fileName, mime) {
+      exports_[id] = { name: String(fileName || "preset.json").replace(/[^\w.-]+/g, "_"), mime: mime, chunks: [] };
+    },
+    append: function (id, base64) { if (exports_[id]) exports_[id].chunks.push(base64); },
+    share: function (id) { finishExport(id, true); },
+    save: function (id) { finishExport(id, false); },
+    takePending: function () { return ""; }
+  };
+})();
