@@ -1,0 +1,68 @@
+name: Build iOS IPA (Músicas e Pads)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "desktop/www/**"
+      - "desktop/ios-capacitor/**"
+      - ".github/workflows/build-ios.yml"
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar Capacitor e plugins
+        working-directory: desktop/ios-capacitor
+        run: npm install --no-audit --no-fund
+      - name: Gerar projeto iOS e sincronizar o núcleo www
+        working-directory: desktop/ios-capacitor
+        run: |
+          npx cap add ios || true
+          npx cap sync ios
+      - name: Versão 1.19 e iOS mínimo 18.4 (áudio Opus)
+        working-directory: desktop/ios-capacitor/ios/App
+        run: |
+          # Áudios .opus (pads/kits/slots) só decodificam no iOS 18.4+.
+          sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*/IPHONEOS_DEPLOYMENT_TARGET = 18.4/g' App.xcodeproj/project.pbxproj
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.19" App/Info.plist || true
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 20" App/Info.plist || true
+          # Sem assinatura: o IPA é para sideload (SideStore/AltStore assina
+          # com o Apple ID de quem instala). TestFlight/App Store exigem
+          # conta Apple Developer paga e assinatura de verdade.
+          sed -i '' 's/CODE_SIGN_STYLE = Automatic/CODE_SIGN_STYLE = Manual/g' App.xcodeproj/project.pbxproj || true
+      - name: Compilar para aparelho (sem assinatura)
+        working-directory: desktop/ios-capacitor/ios/App
+        run: |
+          xcodebuild -workspace App.xcworkspace -scheme App \
+            -sdk iphoneos -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" build
+      - name: Empacotar IPA sem assinatura
+        run: |
+          APP=$(find desktop/ios-capacitor/ios/App/build -name "App.app" -path "*Release-iphoneos*" | head -1)
+          echo "App: $APP"
+          test -n "$APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry musicas-e-pads-v1.19-unsigned.ipa Payload
+          ls -lh musicas-e-pads-v1.19-unsigned.ipa
+          unzip -l musicas-e-pads-v1.19-unsigned.ipa | head -30
+      - name: Compilar simulador (conferência)
+        working-directory: desktop/ios-capacitor/ios/App
+        continue-on-error: true
+        run: |
+          xcodebuild -workspace App.xcworkspace -scheme App \
+            -sdk iphonesimulator -configuration Release \
+            -derivedDataPath build-sim \
+            CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: musicas-e-pads-ios-v1.19-ipa
+          path: musicas-e-pads-v1.19-unsigned.ipa
+          if-no-files-found: error

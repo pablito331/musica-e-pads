@@ -21,8 +21,10 @@ foi baixado fica guardado no aparelho para usar sem internet no culto.
   `manifest.webmanifest`, `catalog.json`).
 - `android/` — projeto do APK Android.
 - `desktop/` — projeto Windows, Linux e Mac (Electron) e iOS (Capacitor).
-- `.github/workflows/` — compilações automáticas: APK, Windows, Linux,
-  Mac, IPA de iOS e atualização do catálogo da biblioteca.
+- `workflows-para-ativar/` — receitas de compilação automática (APK,
+  Windows, Linux, Mac, IPA de iOS e atualização do catálogo). Para
+  ativar, mover os `.yml` para `.github/workflows/` no GitHub; ver o
+  LEIA-ME da pasta.
 
 ## Áudios e binários
 
