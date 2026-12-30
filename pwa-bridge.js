@@ -11,7 +11,7 @@
     return o;
   }
   function catalog() {
-    if (!catalogP) catalogP = fetch(new URL("catalog.json?v=15", document.baseURI), { cache: "no-store" }).then(function (r) {
+    if (!catalogP) catalogP = fetch(new URL("catalog.json?v=16", document.baseURI), { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("catálogo HTTP " + r.status);
       return r.json();
     }).then(function (cat) {
@@ -37,9 +37,10 @@
   function progress(id, done, total) { if (window.__driveProgress) window.__driveProgress(id, done, total); }
   function friendly(e) {
     var m = String((e && e.message) || e || "");
+    var name = (e && e.name) || "Error";
     if (/Failed to fetch|NetworkError|Load failed/i.test(m))
-      return "Sem internet ou a conexão caiu. Confira a conexão e tente de novo.";
-    return "Não consegui ler a biblioteca agora. Tente de novo com internet.";
+      return name + ": " + m + " (sem internet, CORS ou conexão caiu)";
+    return name + ": " + m;
   }
   function downloadUrl(url) {
     var m = String(url).match(/[?&]id=([\w-]+)/);
@@ -52,7 +53,7 @@
       try {
         var r = await fetch(url, { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" });
         if (r.ok) return r;
-        last = new Error("HTTP " + r.status);
+        last = new Error("HTTP " + r.status + " " + (r.statusText||"") + " tipo=" + (r.headers.get("content-type")||"?") + " tamanho=" + (r.headers.get("content-length")||"?"));
       } catch (e) { last = e; }
       await new Promise(function (res) { setTimeout(res, 800 * (a + 1)); });
     }

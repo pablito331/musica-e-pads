@@ -119,8 +119,8 @@ let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.style.display
 let DB=null;
 function idb(){return new Promise((res,rej)=>{if(DB)return res(DB);const r=indexedDB.open("musicaspads",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>{DB=r.result;res(DB)};r.onerror=()=>rej(r.error)})}
 async function kvGet(k){const db=await idb();return new Promise(res=>{const q=db.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(undefined)})}
-async function kvSet(k,v){const db=await idb();return new Promise(res=>{const q=db.transaction("kv","readwrite").objectStore("kv").put(v,k);q.onsuccess=()=>res();q.onerror=()=>res()})}
-async function kvDel(k){const db=await idb();return new Promise(res=>{const q=db.transaction("kv","readwrite").objectStore("kv").delete(k);q.onsuccess=()=>res();q.onerror=()=>res()})}
+async function kvSet(k,v){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction("kv","readwrite");const q=tx.objectStore("kv").put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error||q.error||new Error("IndexedDB put falhou"));tx.onabort=()=>rej(tx.error||q.error||new Error("IndexedDB abortou (quota?)"))})}
+async function kvDel(k){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction("kv","readwrite");const q=tx.objectStore("kv").delete(k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error||q.error);tx.onabort=()=>rej(tx.error||q.error)})}
 let S={songs:[],playlists:[],presets:[],padPacks:[],loopPacks:[],kits:[],settings:{padVol:.7,padFade:4,loopVol:.9,defaultPad:"",defaultKit:"",minorMode:"root",font:19}};
 async function save(){await kvSet("state",JSON.parse(JSON.stringify(S)))}
 async function load(){const s=await kvGet("state");if(s&&s.songs)S=Object.assign(S,s);if(S.settings)delete S.settings.driveFolder;const mig=migrateState();await seedIfNeeded();if(migrateState()||mig)await save()}
@@ -940,7 +940,7 @@ function driveBadge(item){
   return (newer||diffSize)?'<span class="badge up">atualização disponível</span>':'<span class="badge ok">já importado</span>';
 }
 async function driveStarterFromCatalog(){
-  const r=await fetch(new URL("catalog.json?v=15",document.baseURI),{cache:"no-store"});
+  const r=await fetch(new URL("catalog.json?v=16",document.baseURI),{cache:"no-store"});
   if(!r.ok)throw new Error("catálogo HTTP "+r.status);
   const cat=await r.json();
   const dec=x=>{const a=atob(x);let o="";for(let i=0;i<a.length;i++)o+=String.fromCharCode(a.charCodeAt(i)^0x5a);return o};
@@ -1087,12 +1087,23 @@ function driveRenderProgress(){
 }
 async function driveDownloadFile(f,label,fileIdx,totalFiles){
   drive.currentDl="";drive.progress={label,fileIdx,totalFiles,done:0,total:0};driveRenderProgress();
-  const p=bridgeCall("download",["https://drive.google.com/uc?export=download&id="+f.id,f.name]);
-  // bridgeCall gera o id internamente; progresso chega pelo __driveProgress com esse id
-  const url=await p;
-  const r=await fetch(url);if(!r.ok)throw new Error("Não consegui ler "+f.name+" depois de baixar.");
-  const buf=await r.arrayBuffer();
-  return{name:f.name,text:async()=>new TextDecoder().decode(buf),arrayBuffer:async()=>buf};
+  const diag=typeof starterDiag==="function"?starterDiag:()=>{};
+  diag("baixando "+f.name+" …");
+  let url;
+  try{url=await bridgeCall("download",["https://drive.google.com/uc?export=download&id="+f.id,f.name])}
+  catch(e){diag("ERRO download "+f.name+" "+diagErr(e));throw new Error(f.name+" — download: "+diagErr(e))}
+  try{
+    const r=await fetch(url);
+    diag("blob "+f.name+" status="+r.status+" tipo="+(r.headers.get("content-type")||"?")+" tamanhoHeader="+(r.headers.get("content-length")||"?"));
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const buf=await r.arrayBuffer();
+    diag("ok "+f.name+" "+buf.byteLength+" bytes ("+fmtSize(buf.byteLength)+")");
+    if(!buf.byteLength)throw new Error("arquivo vazio (0 bytes)");
+    const head=new TextDecoder().decode(buf.slice(0,Math.min(80,buf.byteLength)));
+    if(/\.json$/i.test(f.name)&&/^\s*</.test(head))throw new Error("veio HTML em vez de JSON: "+head.replace(/\s+/g," ").slice(0,80));
+    return{name:f.name,size:buf.byteLength,text:async()=>new TextDecoder().decode(buf),arrayBuffer:async()=>buf};
+  }catch(e){diag("ERRO ler blob "+f.name+" "+diagErr(e));throw new Error(f.name+" — ler baixado: "+diagErr(e))}
+  finally{if(String(url).startsWith("blob:"))try{URL.revokeObjectURL(url)}catch(e){}}
 }
 async function driveImportSelected(){
   if(drive.importing)return;
@@ -2433,7 +2444,21 @@ const STARTER_ITEMS=[
  {type:"loop",file:"baladacristiana.pacote.json",label:"Ritmo de balada para louvor (BaladaCristiana)"},
  {type:"loop",file:"alabanzamoderna.pacote.json",label:"Ritmo moderno e versátil (AlabanzaModerna)"},
  {type:"loop",file:"adoracionepica.pacote.json",label:"Ritmo cheio para momentos fortes (AdoracionEpica)"}];
-let starter={running:false,doneFiles:0,totalFiles:0,label:"",error:"",offline:false};
+let starter={running:false,doneFiles:0,totalFiles:0,label:"",error:"",offline:false,diag:[]};
+function diagErr(e){return ((e&&e.name)||"Error")+": "+String((e&&e.message)||e||"")}
+function starterDiag(line){starter.diag.push(line);if(starter.diag.length>80)starter.diag.shift();try{console.log("[starter]",line)}catch(e){}}
+async function starterStorageDiag(){
+ try{
+  if(navigator.storage&&navigator.storage.persist)starterDiag("storage.persist="+await navigator.storage.persist());
+  if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();
+   starterDiag("quota uso="+fmtSize(e.usage||0)+" limite="+fmtSize(e.quota||0)+" ("+(e.usage||0)+"/"+(e.quota||0)+" bytes)")}
+  const probe=new Uint8Array(1024*1024);probe[0]=7;probe[probe.length-1]=9;
+  await kvSet("diag:probe",probe.buffer);
+  const back=await kvGet("diag:probe");
+  starterDiag("IndexedDB teste 1MB gravou/leu="+(back&&back.byteLength===probe.length?back.byteLength+" bytes":"FALHOU "+(back&&back.byteLength)));
+  await kvDel("diag:probe");
+ }catch(e){starterDiag("IndexedDB teste ERRO "+diagErr(e));throw e}
+}
 function starterState(){S.settings.starterPack=S.settings.starterPack||{};return S.settings.starterPack}
 function starterPresent(spec){
   if(spec.type==="pad")return S.padPacks.find(x=>/worship\s*pad/i.test(x.name)&&Object.keys(x.tones||{}).length>=24)||null;
@@ -2478,13 +2503,47 @@ function starterRenderProblem(){
      :"A conexão caiu no meio do caminho. O que já baixou ficou guardado — tenta de novo que eu continuo de onde parei.")+'</p>'+
    starterListHtml()+
    (starter.error&&!off?'<p class="mut">'+esc(starter.error)+'</p>':"")+
+   (starter.diag.length?'<details open style="margin-top:10px"><summary>Diagnóstico v1.26 (manda print disto)</summary><pre style="white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.45;max-height:240px;overflow:auto">'+esc(starter.diag.join("\n"))+'</pre></details>':"")+
    '<div class="starterNav"><button onclick="starterSkip()">Entrar assim mesmo</button>'+
    '<button class="pri" onclick="starterPackRun(false)">Tentar de novo</button></div>');
 }
 function starterSkip(){starterHide();showOnboarding(false)}
+async function starterImportPadStreaming(item){
+  const meta={driveKey:item.key,updatedAt:item.updatedAt,sizeBytes:item.sizeBytes,existingId:(driveExisting(item)||{}).id||""};
+  const manifestRef=item.files.find(f=>/\.padkit\.json$/i.test(f.name))||item.files[0];
+  const mf=await driveDownloadFile(manifestRef,STARTER_ITEMS[0].label,0,item.files.length);
+  starter.doneFiles++;starterRenderProgress();
+  let j;
+  try{j=JSON.parse(await mf.text())}catch(e){starterDiag("ERRO manifesto parse "+mf.name+" "+diagErr(e));throw new Error("Manifesto do pad não leu: "+diagErr(e))}
+  const tones=j.tones||j.keys||j.pads||{};
+  const toneFiles={};
+  for(const t of asArray(tones)){const tone=normKey(t.tone||t.key||t.name);const fn=t.audioFile||t.file||t.fileName||t.filename||"";if(fn)toneFiles[tone]=fn}
+  starterDiag("manifesto "+mf.name+" nome="+(j.name||j.title||"?")+" tons="+Object.keys(toneFiles).length+" arquivosNaLista="+item.files.length);
+  const pack={id:uid(),name:j.name||j.title||"Worship Pad",minorMode:j.minorMode||S.settings.minorMode,tones:{},driveKey:meta.driveKey,driveUpdatedAt:meta.updatedAt,driveSize:meta.sizeBytes};
+  const audioRefs=item.files.filter(f=>f!==manifestRef&&/\.(opus|ogg|webm|wav|mp3|m4a)$/i.test(f.name));
+  for(const ref of audioRefs){
+    const tone=Object.keys(toneFiles).find(t=>toneFiles[t]===ref.name)||toneFromName(ref.name);
+    const f=await driveDownloadFile(ref,STARTER_ITEMS[0].label,starter.doneFiles,item.files.length);
+    starter.doneFiles++;starterRenderProgress();
+    if(!tone){starterDiag("sem tom reconhecido: "+ref.name+" (guardado fora)");continue}
+    const buf=await f.arrayBuffer();
+    const id="pad-"+uid();
+    try{await kvSet("audio:"+id,buf)}catch(e){starterDiag("ERRO IndexedDB guardar "+ref.name+" "+buf.byteLength+" bytes "+diagErr(e));throw new Error("Guardar "+ref.name+" no aparelho: "+diagErr(e))}
+    const back=await kvGet("audio:"+id);
+    starterDiag("guardado tom "+tone+" "+ref.name+" leuDeVolta="+(back&&back.byteLength?back.byteLength:0)+" bytes");
+    if(!back||back.byteLength!==buf.byteLength)throw new Error("Guardar "+ref.name+": leu de volta "+(back&&back.byteLength||0)+" de "+buf.byteLength+" bytes (quota?)");
+    pack.tones[tone]=id;
+  }
+  starterDiag("pad montado tons="+Object.keys(pack.tones).length+" ("+Object.keys(pack.tones).join(",")+")");
+  if(Object.keys(pack.tones).length<24)throw new Error("Pad veio com "+Object.keys(pack.tones).length+" tons, esperava 24.");
+  const old=S.padPacks.find(x=>(meta.existingId&&x.id===meta.existingId)||(meta.driveKey&&x.driveKey===meta.driveKey));
+  upsertPack(S.padPacks,pack,meta);await save();
+  if(old&&old!==pack)await cleanupAudio(old);
+  return pack.name+": "+Object.keys(pack.tones).length+" tons";
+}
 async function starterPackRun(force){
   if(starter.running)return false;
-  starter.error="";starter.offline=false;
+  starter.error="";starter.offline=false;starter.diag=[];starterDiag("v1.26 início "+new Date().toISOString()+" online="+navigator.onLine);
   const missing=starterMissing(force);
   if(!missing.length){
     starterApplyDefaults();
@@ -2500,9 +2559,10 @@ async function starterPackRun(force){
   Object.assign(starterState(),{version:STARTER_VERSION,status:"downloading",error:""});
   await save();starterRenderWorking();
   try{
+    await starterStorageDiag();
     let refreshError="";
     // Pacote inicial direto pelo catálogo (mesma origem): não depende de ler a biblioteca inteira.
-    try{const fb=await driveStarterFromCatalog();
+    try{const fb=await driveStarterFromCatalog();starterDiag("catálogo itens="+fb.length+" "+fb.map(x=>x.file+"("+x.files.length+" arquivos)").join(", "));
       for(const it of fb)if(!drive.items.some(x=>x.type===it.type&&x.file===it.file))drive.items.push(it);
     }catch(e){refreshError=String((e&&e.message)||e)}
     if(!drive.items.some(i=>i.type==="pad")){
@@ -2523,6 +2583,8 @@ async function starterPackRun(force){
     drive.importing=true;drive.stop=false;
     for(const {spec,item} of chosen){
       starter.label="Baixando "+spec.label+"…";starterRenderWorking();
+      if(item.type==="pad"){await starterImportPadStreaming(item)}
+      else{
       const files=[];
       for(let fi=0;fi<item.files.length;fi++){
         files.push(await driveDownloadFile(item.files[fi],spec.label,starter.doneFiles,starter.totalFiles));
@@ -2530,9 +2592,10 @@ async function starterPackRun(force){
       }
       const ex=driveExisting(item);
       const meta={driveKey:item.key,updatedAt:item.updatedAt,sizeBytes:item.sizeBytes,existingId:ex?ex.id:""};
-      if(item.type==="pad")await importPadPack(files,meta);
+      if(false)await importPadPack(files,meta);
       else if(item.type==="kit")await importKit(files[0],meta);
       else await importLoopPack(files[0],meta);
+      }
       starterApplyDefaults();
       Object.assign(starterState(),{version:STARTER_VERSION,status:"downloading",
         done:STARTER_ITEMS.filter(x=>starterPresent(x)).map(x=>x.file)});
@@ -2550,7 +2613,7 @@ async function starterPackRun(force){
   }catch(e){
     drive.importing=false;drive.progress=null;drive.currentDl="";
     starter.offline=!navigator.onLine;
-    starter.error=String((e&&e.message)||e||"");
+    starter.error=String((e&&e.message)||e||"");starterDiag("FALHA FINAL "+diagErr(e));
     Object.assign(starterState(),{version:STARTER_VERSION,status:"pending",error:starter.error,
       done:STARTER_ITEMS.filter(x=>starterPresent(x)).map(x=>x.file)});
     await save();starterRenderProblem();render();
@@ -2808,11 +2871,11 @@ function vGerenciar(){
   const del=(kind,id)=>`if(confirm('Apagar do aparelho?')){S.${kind}=S.${kind}.filter(x=>x.id!=='${id}');save();render()}`;
   $("#app").innerHTML=`
   ${starterStatusHtml()}
-  <div class="card"><h2>Gerenciar <span class="mut" style="font-size:13px">v1.25</span></h2><div class="row"><button class="pri" onclick="showOnboarding(true)">Rever a apresentação</button></div>
+  <div class="card"><h2>Gerenciar <span class="mut" style="font-size:13px">v1.26</span></h2><div class="row"><button class="pri" onclick="showOnboarding(true)">Rever a apresentação</button></div>
   ${collap("ger-pads","Packs de pads <span class=\"cnt\">("+S.padPacks.length+")</span>",S.padPacks.map(p=>`<div class="song"><span><b>${esc(p.name)}</b> <span class="mut">${Object.keys(p.tones).length} tons</span></span><button class="warn small" onclick="${del("padPacks",p.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}
   ${collap("ger-loops","Pacotes de loops <span class=\"cnt\">("+S.loopPacks.length+")</span>",S.loopPacks.map(p=>`<div class="song"><span><b>${esc(p.name)}</b> <span class="mut">${p.sections.length} seções</span></span><button class="warn small" onclick="${del("loopPacks",p.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}
   ${collap("ger-kits","Kits <span class=\"cnt\">("+S.kits.length+")</span>",S.kits.map(k=>`<div class="song"><span><b>${esc(k.name)}</b> <span class="mut">${k.pieces.length} peças</span></span><button class="warn small" onclick="${del("kits",k.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}</div>
-  <div class="card">${collap("ger-sobre","Sobre",`<p class="mut">Músicas e Pads 1.23 — feito para acompanhar o culto sem te tirar do momento: letra grande na frente, acordes quando precisares, pad segurando o clima e bateria acompanhando nas viradas. Monta a ordem das músicas, deixa cada uma pronta do teu jeito e, se a voz pedir outro tom, acompanha na hora. As músicas baixadas ficam guardadas neste aparelho para tocar mesmo sem internet.</p>`,false)}</div>`;
+  <div class="card">${collap("ger-sobre","Sobre",`<p class="mut">Músicas e Pads 1.26 — feito para acompanhar o culto sem te tirar do momento: letra grande na frente, acordes quando precisares, pad segurando o clima e bateria acompanhando nas viradas. Monta a ordem das músicas, deixa cada uma pronta do teu jeito e, se a voz pedir outro tom, acompanha na hora. As músicas baixadas ficam guardadas neste aparelho para tocar mesmo sem internet.</p>`,false)}</div>`;
 }
 /* ============ ao vivo ============ */
 let live={playlist:null,idx:0,mode:"letra",seqTimer:null,transpose:0};
