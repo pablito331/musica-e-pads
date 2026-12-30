@@ -11,7 +11,7 @@
     return o;
   }
   function catalog() {
-    if (!catalogP) catalogP = fetch(new URL("catalog.json?v=18", document.baseURI), { cache: "no-store" }).then(function (r) {
+    if (!catalogP) catalogP = fetch(new URL("catalog.json?v=19", document.baseURI), { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("catálogo HTTP " + r.status);
       return r.json();
     }).then(function (cat) {
@@ -94,6 +94,11 @@
     for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
     return new Response(u, { status: 200, headers: { "content-type": "audio/ogg", "content-length": String(u.length) } });
   }
+  async function songFetch(fileName) {
+    if (!/\.musica\.json$/i.test(fileName || "") || window.__skipSameOriginSong) return null;
+    var r = await fetch(new URL("songs/" + encodeURIComponent(fileName), document.baseURI), { cache: "no-cache" });
+    return r.ok ? r : null;
+  }
   window.AndroidDrive = {
     fetchText: function (id, url) {
       (async function () {
@@ -116,7 +121,8 @@
       (async function () {
         try {
           var r = null;
-          try { r = await starterFetch(fileName); } catch (e0) { r = null; }
+          try { r = await songFetch(fileName); } catch (e0) { r = null; }
+          if (!r) try { r = await starterFetch(fileName); } catch (e0) { r = null; }
           if (!r) r = await fetchRetry(url);
           if (!r.ok) throw new Error("HTTP " + r.status);
           var total = Number(r.headers.get("content-length") || 0);

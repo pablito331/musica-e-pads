@@ -940,7 +940,7 @@ function driveBadge(item){
   return (newer||diffSize)?'<span class="badge up">atualização disponível</span>':'<span class="badge ok">já importado</span>';
 }
 async function driveStarterFromCatalog(){
-  const r=await fetch(new URL("catalog.json?v=18",document.baseURI),{cache:"no-store"});
+  const r=await fetch(new URL("catalog.json?v=19",document.baseURI),{cache:"no-store"});
   if(!r.ok)throw new Error("catálogo HTTP "+r.status);
   const cat=await r.json();
   const dec=x=>{const a=atob(x);let o="";for(let i=0;i<a.length;i++)o+=String.fromCharCode(a.charCodeAt(i)^0x5a);return o};
@@ -1381,7 +1381,19 @@ function driveSearchRank(item,q){
   const title=tagKey(item.title),query=tagKey(q);
   return (title===query?0:title.startsWith(query)?1:title.includes(query)?2:3);
 }
+async function fetchSameOriginSongsIndex(){
+  try{
+    const r=await fetch(new URL("songs/index.json",document.baseURI),{cache:"no-cache"});
+    if(!r.ok)return null;
+    const j=await r.json();
+    if(!j||!Array.isArray(j.songs)||!j.songs.length)return null;
+    return{index:{songs:j.songs,entries:j.songs,folders:{musicas:"Músicas"}},
+      fetchedAt:Date.parse(j.generatedAt||"")||Date.now(),fromCache:false,stale:false,sameOrigin:true};
+  }catch(e){return null}
+}
 async function fetchDriveIndex(force){
+  const same=await fetchSameOriginSongsIndex();
+  if(same)return same;
   const folder=DRIVE_DEFAULT;
   let cache=null;
   try{cache=await kvGet("driveIndexCache")}catch(e){}
@@ -1439,6 +1451,23 @@ async function driveSongItemFor(found){
     (tagKey(i.title||i.name)===tagKey(found.title)&&tagKey(i.artist)===tagKey(found.artist))))||null;
 }
 async function downloadSongOnly(found){
+  if(found&&found.file){
+    try{
+      const r=await fetch(new URL("songs/"+encodeURIComponent(found.file),document.baseURI),{cache:"no-cache"});
+      if(r.ok){
+        const j=await r.json();
+        if(j&&j.format==="musicas-e-pads-preset-song"){
+          const item={key:found.key||("song:"+found.file),type:"song",name:found.title||found.file,
+            title:found.title||"",artist:found.artist||"",file:found.file,folder:"Músicas",
+            presetCount:found.presetCount||0,updatedAt:found.updatedAt||"",sizeBytes:found.sizeBytes||0};
+          const msg=await applyMusicaJson(j,item,{songOnly:true});
+          const sj=j.song||{};
+          const song=driveExisting(item)||S.songs.find(x=>tagKey(x.title)===tagKey(sj.title)&&tagKey(x.artist)===tagKey(sj.artist))||null;
+          return{song,msg,item};
+        }
+      }
+    }catch(e){/* cai para a biblioteca */}
+  }
   const item=await driveSongItemFor(found);
   if(!item)throw new Error("A música apareceu na lista, mas não achei o arquivo dela. Atualize a lista e tente de novo.");
   const f=await driveDownloadFile(item.files[0],item.name,0,1);
@@ -1539,7 +1568,8 @@ async function fetchPresetsForPlaylistItem(pid,i){
     }
     const item=await driveSongItemFor(found);
     if(!item)throw new Error("Não achei o arquivo desta música na biblioteca.");
-    const f=await driveDownloadFile(item.files[0],item.name,0,1);
+    window.__skipSameOriginSong=true;
+    let f;try{f=await driveDownloadFile(item.files[0],item.name,0,1)}finally{window.__skipSameOriginSong=false}
     const j=JSON.parse(await f.text());
     const presets=j.presets||[];
     if(!presets.length){
@@ -2503,7 +2533,7 @@ function starterRenderProblem(){
      :"A conexão caiu no meio do caminho. O que já baixou ficou guardado — tenta de novo que eu continuo de onde parei.")+'</p>'+
    starterListHtml()+
    (starter.error&&!off?'<p class="mut">'+esc(starter.error)+'</p>':"")+
-   (starter.diag.length?'<details open style="margin-top:10px"><summary>Diagnóstico v1.28 (manda print disto)</summary><pre style="white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.45;max-height:240px;overflow:auto">'+esc(starter.diag.join("\n"))+'</pre></details>':"")+
+   (starter.diag.length?'<details open style="margin-top:10px"><summary>Diagnóstico v1.29 (manda print disto)</summary><pre style="white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.45;max-height:240px;overflow:auto">'+esc(starter.diag.join("\n"))+'</pre></details>':"")+
    '<div class="starterNav"><button onclick="starterSkip()">Entrar assim mesmo</button>'+
    '<button class="pri" onclick="starterPackRun(false)">Tentar de novo</button></div>');
 }
@@ -2543,7 +2573,7 @@ async function starterImportPadStreaming(item){
 }
 async function starterPackRun(force){
   if(starter.running)return false;
-  starter.error="";starter.offline=false;starter.diag=[];starterDiag("v1.28 início "+new Date().toISOString()+" online="+navigator.onLine);
+  starter.error="";starter.offline=false;starter.diag=[];starterDiag("v1.29 início "+new Date().toISOString()+" online="+navigator.onLine);
   const missing=starterMissing(force);
   if(!missing.length){
     starterApplyDefaults();
@@ -2871,11 +2901,11 @@ function vGerenciar(){
   const del=(kind,id)=>`if(confirm('Apagar do aparelho?')){S.${kind}=S.${kind}.filter(x=>x.id!=='${id}');save();render()}`;
   $("#app").innerHTML=`
   ${starterStatusHtml()}
-  <div class="card"><h2>Gerenciar <span class="mut" style="font-size:13px">v1.28</span></h2><div class="row"><button class="pri" onclick="showOnboarding(true)">Rever a apresentação</button></div>
+  <div class="card"><h2>Gerenciar <span class="mut" style="font-size:13px">v1.29</span></h2><div class="row"><button class="pri" onclick="showOnboarding(true)">Rever a apresentação</button></div>
   ${collap("ger-pads","Packs de pads <span class=\"cnt\">("+S.padPacks.length+")</span>",S.padPacks.map(p=>`<div class="song"><span><b>${esc(p.name)}</b> <span class="mut">${Object.keys(p.tones).length} tons</span></span><button class="warn small" onclick="${del("padPacks",p.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}
   ${collap("ger-loops","Pacotes de loops <span class=\"cnt\">("+S.loopPacks.length+")</span>",S.loopPacks.map(p=>`<div class="song"><span><b>${esc(p.name)}</b> <span class="mut">${p.sections.length} seções</span></span><button class="warn small" onclick="${del("loopPacks",p.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}
   ${collap("ger-kits","Kits <span class=\"cnt\">("+S.kits.length+")</span>",S.kits.map(k=>`<div class="song"><span><b>${esc(k.name)}</b> <span class="mut">${k.pieces.length} peças</span></span><button class="warn small" onclick="${del("kits",k.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}</div>
-  <div class="card">${collap("ger-sobre","Sobre",`<p class="mut">Músicas e Pads 1.28 — feito para acompanhar o culto sem te tirar do momento: letra grande na frente, acordes quando precisares, pad segurando o clima e bateria acompanhando nas viradas. Monta a ordem das músicas, deixa cada uma pronta do teu jeito e, se a voz pedir outro tom, acompanha na hora. As músicas baixadas ficam guardadas neste aparelho para tocar mesmo sem internet.</p>`,false)}</div>`;
+  <div class="card">${collap("ger-sobre","Sobre",`<p class="mut">Músicas e Pads 1.29 — feito para acompanhar o culto sem te tirar do momento: letra grande na frente, acordes quando precisares, pad segurando o clima e bateria acompanhando nas viradas. Monta a ordem das músicas, deixa cada uma pronta do teu jeito e, se a voz pedir outro tom, acompanha na hora. As músicas baixadas ficam guardadas neste aparelho para tocar mesmo sem internet.</p>`,false)}</div>`;
 }
 /* ============ ao vivo ============ */
 let live={playlist:null,idx:0,mode:"letra",seqTimer:null,transpose:0};
