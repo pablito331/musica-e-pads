@@ -4,7 +4,14 @@
    artista), cadastra a que faltar, cria/atualiza escala e liga ordem/tom. */
 (function () {
   var CFG = "escalasFirebaseCfg";
-  function cfg() { try { return JSON.parse(localStorage.getItem(CFG) || "{}"); } catch (e) { return {}; } }
+  // Configuracao web publica do Firebase (identificadores publicos).
+  // O que a pessoa salvar neste aparelho substitui estes padroes.
+  var PADRAO = { apiKey: "AIzaSyDW2oRCtM8p26n-LlOYoeIgzE7ngUcMT50", authDomain: "escalalouvor-4161c.firebaseapp.com",
+    projectId: "escalalouvor-4161c", storageBucket: "escalalouvor-4161c.firebasestorage.app",
+    messagingSenderId: "381055501836", appId: "1:381055501836:web:399f8ce634e8fb8e325029" };
+  function cfg() { var salva = {}; try { salva = JSON.parse(localStorage.getItem(CFG) || "{}"); } catch (e) {}
+    var c = {}; for (var k in PADRAO) c[k] = salva[k] || PADRAO[k];
+    c.ministerio = salva.ministerio || ""; return c; }
   function salvarCfg(c) { try { localStorage.setItem(CFG, JSON.stringify(c)); } catch (e) {} }
   function normalizar(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim(); }
   function payloadDaPlaylist(p) {
@@ -30,7 +37,7 @@
       import("https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js"),
       import("https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js")
     ]).then(function (m) {
-      var app = m[0].initializeApp({ apiKey: c.apiKey, authDomain: c.authDomain, projectId: c.projectId, appId: c.appId });
+      var app = m[0].initializeApp({ apiKey: c.apiKey, authDomain: c.authDomain, projectId: c.projectId, storageBucket: c.storageBucket, messagingSenderId: c.messagingSenderId, appId: c.appId });
       return { app: app, auth: m[1], fs: m[2], db: m[2].getFirestore(app) };
     });
     return sdk;
@@ -83,15 +90,15 @@
       "<label>Projeto (projectId)</label><input id='escProject' value='" + esc(c.projectId || "") + "'>" +
       "<label>App (appId)</label><input id='escAppId' value='" + esc(c.appId || "") + "'>" +
       "<label>Código do ministério</label><input id='escMin' value='" + esc(c.ministerio || "") + "'>" +
-      "<p class='mut' id='escStatus'>Configuração fica só neste aparelho. Sem configurar, baixa o arquivo da playlist.</p>" +
+      "<p class='mut' id='escStatus'>Firebase já vem configurado; só falta o código do ministério. Ajustes ficam só neste aparelho.</p>" +
       "<div class='row' style='flex-wrap:wrap;gap:8px;margin-top:10px'>" +
       "<button class='pri' id='escEnviar'>Enviar playlist</button><button id='escLogin'>Entrar com Google</button>" +
       "<button id='escArquivo'>Baixar arquivo</button><button id='escFechar'>Fechar</button></div></div>";
     document.body.appendChild(fundo);
     var st = fundo.querySelector("#escStatus");
-    function lerCfg() { var n = { apiKey: fundo.querySelector("#escApiKey").value.trim(),
-      authDomain: fundo.querySelector("#escAuthDomain").value.trim(), projectId: fundo.querySelector("#escProject").value.trim(),
-      appId: fundo.querySelector("#escAppId").value.trim(), ministerio: fundo.querySelector("#escMin").value.trim() };
+    function lerCfg() { var n = cfg(); n.apiKey = fundo.querySelector("#escApiKey").value.trim();
+      n.authDomain = fundo.querySelector("#escAuthDomain").value.trim(); n.projectId = fundo.querySelector("#escProject").value.trim();
+      n.appId = fundo.querySelector("#escAppId").value.trim(); n.ministerio = fundo.querySelector("#escMin").value.trim();
       salvarCfg(n); return n; }
     fundo.querySelector("#escFechar").onclick = function () { fundo.remove(); };
     fundo.querySelector("#escArquivo").onclick = function () { baixarArquivo(payloadDaPlaylist(p)); st.textContent = "Arquivo da playlist baixado ✓"; };
@@ -100,7 +107,7 @@
       entrarGoogle(n).then(function () { st.textContent = "Login Google feito ✓ Agora envia a playlist."; })
         .catch(function (e) { st.textContent = "Login não completou: " + e.message; }); };
     fundo.querySelector("#escEnviar").onclick = function () { var n = lerCfg();
-      if (!n.apiKey || !n.projectId || !n.ministerio) { st.textContent = "Falta configurar o Firebase. Por enquanto, baixa o arquivo."; return; }
+      if (!n.apiKey || !n.projectId || !n.ministerio) { st.textContent = "Falta o código do ministério. Por enquanto, baixa o arquivo."; return; }
       st.textContent = "Enviando para o Escalas…";
       entrarGoogle(n).then(function () { return enviarFirestore(n, payloadDaPlaylist(p)); })
         .then(function () { st.textContent = "Playlist enviada ✓ A equipe já vê as músicas na escala.";
