@@ -11,7 +11,7 @@
     return o;
   }
   function catalog() {
-    if (!catalogP) catalogP = fetch("catalog.json", { cache: "no-cache" }).then(function (r) {
+    if (!catalogP) catalogP = fetch("catalog.json?v=13", { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("catálogo HTTP " + r.status);
       return r.json();
     }).then(function (cat) {
