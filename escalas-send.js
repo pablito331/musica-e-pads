@@ -166,38 +166,49 @@
   function telaConfig(p) {
     var c = cfg(), fundo = document.createElement("div");
     fundo.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px";
-    fundo.innerHTML = '<div style="background:var(--card,#fff);color:inherit;border-radius:18px;padding:18px;max-width:440px;width:100%">' +
-      "<h3 style='margin:0 0 8px'>Enviar para o Escalas</h3>" +
-      "<p class='mut'>Playlist <b>" + esc(p.name) + "</b> · " + p.items.length + " músicas. Quem está na escala já recebe na ordem e no tom; música que já existe lá é reaproveitada, sem duplicar.</p>" +
-      "<label>Chave do Firebase (apiKey)</label><input id='escApiKey' value='" + esc(c.apiKey || "") + "'>" +
-      "<label>Domínio de login (authDomain)</label><input id='escAuthDomain' placeholder='projeto.firebaseapp.com' value='" + esc(c.authDomain || "") + "'>" +
-      "<label>Projeto (projectId)</label><input id='escProject' value='" + esc(c.projectId || "") + "'>" +
-      "<label>App (appId)</label><input id='escAppId' value='" + esc(c.appId || "") + "'>" +
-      "<label>Código do ministério (opcional — sem ele, usa o ministério da tua conta)</label><input id='escMin' value='" + esc(c.ministerio || "") + "'>" +
-      "<p class='mut' id='escStatus'>Firebase já vem configurado. Entra com o mesmo Google do Escalas e envia; o código só precisa se for outro ministério.</p>" +
-      "<div class='row' style='flex-wrap:wrap;gap:8px;margin-top:10px'>" +
-      "<button class='pri' id='escEnviar'>Enviar playlist</button><button id='escLogin'>Entrar com Google</button>" +
-      "<button id='escArquivo'>Baixar arquivo</button><button id='escFechar'>Fechar</button></div></div>";
+    fundo.innerHTML = '<div style="background:var(--card,#fff);color:inherit;border-radius:18px;padding:20px;max-width:440px;width:100%">' +
+      "<h3 style='margin:0 0 8px;font-size:22px'>Enviar para o Escalas</h3>" +
+      "<p class='mut' style='font-size:16px;line-height:1.5'>Playlist <b>" + esc(p.name) + "</b> · " + p.items.length + " músicas<br>Quem está na escala já recebe na ordem e no tom. Música que já existe lá é reaproveitada, sem duplicar.</p>" +
+      "<p id='escConta' style='font-size:16px;margin:14px 0 4px'>Conferindo tua conta…</p>" +
+      "<p class='mut' id='escMinisterio' style='margin:0 0 6px'></p>" +
+      "<details style='margin:10px 0'><summary style='cursor:pointer;font-size:14px;opacity:.8'>Enviar para outro ministério</summary>" +
+      "<label style='display:block;margin-top:10px'>Código de convite do ministério</label><input id='escMin' placeholder='Só se não for o teu' value='" + esc(c.ministerio || "") + "'></details>" +
+      "<button class='pri' id='escEnviar' style='width:100%;padding:16px;font-size:18px;border-radius:14px;margin-top:8px'>Enviar playlist</button>" +
+      "<p class='mut' id='escStatus' style='min-height:20px;margin:10px 0 0'></p>" +
+      "<div class='row' style='flex-wrap:wrap;gap:8px;margin-top:6px'>" +
+      "<button id='escLogin'>Entrar com Google</button><button id='escArquivo'>Baixar arquivo</button><button id='escFechar'>Fechar</button></div></div>";
     document.body.appendChild(fundo);
-    var st = fundo.querySelector("#escStatus");
-    function lerCfg() { var n = cfg(); n.apiKey = fundo.querySelector("#escApiKey").value.trim();
-      n.authDomain = fundo.querySelector("#escAuthDomain").value.trim(); n.projectId = fundo.querySelector("#escProject").value.trim();
-      n.appId = fundo.querySelector("#escAppId").value.trim(); n.ministerio = fundo.querySelector("#escMin").value.trim();
-      salvarCfg(n); return n; }
+    var st = fundo.querySelector("#escStatus"), conta = fundo.querySelector("#escConta"), minEl = fundo.querySelector("#escMinisterio");
+    function lerCfg() { var n = cfg(); n.ministerio = fundo.querySelector("#escMin").value.trim(); salvarCfg(n); return n; }
+    function mostrarConta(user) {
+      conta.innerHTML = user ? "Conta: <b>" + esc(user.displayName || user.email || "Google") + "</b>" + (user.email ? "<br><span class='mut'>" + esc(user.email) + "</span>" : "") : "Ainda não entraste com o Google.";
+      fundo.querySelector("#escLogin").textContent = user ? "Trocar de conta" : "Entrar com Google";
+      if (user) { minEl.textContent = "Procurando teu ministério…";
+        carregarSdk(cfg()).then(function (f) { return resolverMinisterio(f, user, lerCfg().ministerio); })
+          .then(function (m) { minEl.innerHTML = "Ministério: <b>" + esc(m.nome || "teu ministério") + "</b>"; })
+          .catch(function (e) { minEl.textContent = e.message; });
+      } else minEl.textContent = "Entra com o mesmo Google do Escalas e a gente acha teu ministério.";
+    }
+    carregarSdk(cfg()).then(function (f) { mostrarConta(f.auth.getAuth(f.app).currentUser); })
+      .catch(function () { mostrarConta(null); });
+    fundo.querySelector("#escMin").onchange = function () { var n = lerCfg();
+      carregarSdk(n).then(function (f) { var u = f.auth.getAuth(f.app).currentUser; if (u) mostrarConta(u); }); };
     fundo.querySelector("#escFechar").onclick = function () { fundo.remove(); };
     fundo.querySelector("#escArquivo").onclick = function () { baixarArquivo(payloadDaPlaylist(p)); st.textContent = "Arquivo da playlist baixado ✓"; };
-    fundo.querySelector("#escLogin").onclick = function () { var n = lerCfg();
-      if (!n.apiKey || !n.projectId) { st.textContent = "Preenche a configuração do Firebase primeiro."; return; }
-      entrarGoogle(n).then(function () { st.textContent = "Login Google feito ✓ Agora envia a playlist."; })
-        .catch(function (e) { st.textContent = "Login não completou: " + e.message; }); };
-    fundo.querySelector("#escEnviar").onclick = function () { var n = lerCfg();
+    fundo.querySelector("#escLogin").onclick = function () { st.textContent = "Abrindo o login do Google…";
+      entrarGoogle(lerCfg()).then(function (u) { mostrarConta(u); st.textContent = "Login feito ✓ Agora é só enviar."; })
+        .catch(function (e) { st.textContent = e.message === "REDIRECTING" ? "Indo para o login do Google…" : "Login não completou: " + e.message; }); };
+    fundo.querySelector("#escEnviar").onclick = function () { var n = lerCfg(), btn = fundo.querySelector("#escEnviar");
+      btn.disabled = true; btn.textContent = "Enviando…";
       try { sessionStorage.setItem("escalas_envio_pendente", p.id); } catch (e) {}
       st.textContent = "Entrando e enviando para o Escalas…";
-      entrarGoogle(n).then(function (user) { return enviarFirestore(n, payloadDaPlaylist(p), user); })
+      entrarGoogle(n).then(function (user) { mostrarConta(user); return enviarFirestore(n, payloadDaPlaylist(p), user); })
         .then(function (r) { st.textContent = "Playlist enviada ✓ " + r.total + " músicas" +
           (r.ministerio ? " para " + r.ministerio : "") + " (" + r.reaproveitadas + " já estavam lá). A equipe já vê na escala.";
+          btn.textContent = "Enviar de novo"; btn.disabled = false;
           if (typeof toast === "function") toast("Playlist enviada para o Escalas ✓"); })
-        .catch(function (e) { st.textContent = e.message === "REDIRECTING" ? "Indo para o login do Google… na volta, o envio continua." : "Não consegui enviar: " + e.message + " Baixa o arquivo para não perder a playlist."; }); };
+        .catch(function (e) { btn.textContent = "Enviar playlist"; btn.disabled = false;
+          st.textContent = e.message === "REDIRECTING" ? "Indo para o login do Google… na volta, o envio continua." : "Não consegui enviar: " + e.message; }); };
   }
   // Volta do login por redirect (iOS): retoma o envio da playlist pendente.
   (function () {
