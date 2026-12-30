@@ -11,7 +11,7 @@
     return o;
   }
   function catalog() {
-    if (!catalogP) catalogP = fetch(new URL("catalog.json?v=14", document.baseURI), { cache: "no-store" }).then(function (r) {
+    if (!catalogP) catalogP = fetch(new URL("catalog.json?v=15", document.baseURI), { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("catálogo HTTP " + r.status);
       return r.json();
     }).then(function (cat) {
@@ -43,8 +43,20 @@
   }
   function downloadUrl(url) {
     var m = String(url).match(/[?&]id=([\w-]+)/);
-    if (m) return "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download";
+    if (m) return "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download&confirm=t";
     return url;
+  }
+  async function fetchRetry(url) {
+    var last;
+    for (var a = 0; a < 3; a++) {
+      try {
+        var r = await fetch(url, { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" });
+        if (r.ok) return r;
+        last = new Error("HTTP " + r.status);
+      } catch (e) { last = e; }
+      await new Promise(function (res) { setTimeout(res, 800 * (a + 1)); });
+    }
+    throw last || new Error("download falhou");
   }
   window.AndroidDrive = {
     fetchText: function (id, url) {
@@ -57,7 +69,7 @@
             cb(id, true, listingHtml(entries));
             return;
           }
-          var r = await fetch(downloadUrl(url));
+          var r = await fetchRetry(downloadUrl(url));
           if (!r.ok) throw new Error("HTTP " + r.status);
           cb(id, true, await r.text());
         } catch (e) { cb(id, false, friendly(e)); }
@@ -67,7 +79,7 @@
       cancelled[id] = false;
       (async function () {
         try {
-          var r = await fetch(downloadUrl(url));
+          var r = await fetchRetry(downloadUrl(url));
           if (!r.ok) throw new Error("HTTP " + r.status);
           var total = Number(r.headers.get("content-length") || 0);
           var reader = r.body && r.body.getReader ? r.body.getReader() : null;

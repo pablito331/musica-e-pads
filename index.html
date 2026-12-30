@@ -940,7 +940,7 @@ function driveBadge(item){
   return (newer||diffSize)?'<span class="badge up">atualização disponível</span>':'<span class="badge ok">já importado</span>';
 }
 async function driveStarterFromCatalog(){
-  const r=await fetch(new URL("catalog.json?v=14",document.baseURI),{cache:"no-store"});
+  const r=await fetch(new URL("catalog.json?v=15",document.baseURI),{cache:"no-store"});
   if(!r.ok)throw new Error("catálogo HTTP "+r.status);
   const cat=await r.json();
   const dec=x=>{const a=atob(x);let o="";for(let i=0;i<a.length;i++)o+=String.fromCharCode(a.charCodeAt(i)^0x5a);return o};
@@ -2501,14 +2501,15 @@ async function starterPackRun(force){
   await save();starterRenderWorking();
   try{
     let refreshError="";
-    for(let attempt=0;attempt<3;attempt++){
-      try{await driveRefresh(true);refreshError="";break}
-      catch(e){refreshError=String((e&&e.message)||e);await new Promise(r=>setTimeout(r,700*(attempt+1)))}
-    }
+    // Pacote inicial direto pelo catálogo (mesma origem): não depende de ler a biblioteca inteira.
+    try{const fb=await driveStarterFromCatalog();
+      for(const it of fb)if(!drive.items.some(x=>x.type===it.type&&x.file===it.file))drive.items.push(it);
+    }catch(e){refreshError=String((e&&e.message)||e)}
     if(!drive.items.some(i=>i.type==="pad")){
-      try{const fb=await driveStarterFromCatalog();
-        for(const it of fb)if(!drive.items.some(x=>x.type===it.type&&x.file===it.file))drive.items.push(it);
-      }catch(e){if(!refreshError)refreshError=String((e&&e.message)||e)}
+      for(let attempt=0;attempt<3;attempt++){
+        try{await driveRefresh(true);refreshError="";break}
+        catch(e){refreshError=String((e&&e.message)||e);await new Promise(r=>setTimeout(r,700*(attempt+1)))}
+      }
     }
     const chosen=[];
     for(const spec of missing){
@@ -2807,7 +2808,7 @@ function vGerenciar(){
   const del=(kind,id)=>`if(confirm('Apagar do aparelho?')){S.${kind}=S.${kind}.filter(x=>x.id!=='${id}');save();render()}`;
   $("#app").innerHTML=`
   ${starterStatusHtml()}
-  <div class="card"><h2>Gerenciar <span class="mut" style="font-size:13px">v1.24</span></h2><div class="row"><button class="pri" onclick="showOnboarding(true)">Rever a apresentação</button></div>
+  <div class="card"><h2>Gerenciar <span class="mut" style="font-size:13px">v1.25</span></h2><div class="row"><button class="pri" onclick="showOnboarding(true)">Rever a apresentação</button></div>
   ${collap("ger-pads","Packs de pads <span class=\"cnt\">("+S.padPacks.length+")</span>",S.padPacks.map(p=>`<div class="song"><span><b>${esc(p.name)}</b> <span class="mut">${Object.keys(p.tones).length} tons</span></span><button class="warn small" onclick="${del("padPacks",p.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}
   ${collap("ger-loops","Pacotes de loops <span class=\"cnt\">("+S.loopPacks.length+")</span>",S.loopPacks.map(p=>`<div class="song"><span><b>${esc(p.name)}</b> <span class="mut">${p.sections.length} seções</span></span><button class="warn small" onclick="${del("loopPacks",p.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}
   ${collap("ger-kits","Kits <span class=\"cnt\">("+S.kits.length+")</span>",S.kits.map(k=>`<div class="song"><span><b>${esc(k.name)}</b> <span class="mut">${k.pieces.length} peças</span></span><button class="warn small" onclick="${del("kits",k.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}</div>
