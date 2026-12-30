@@ -859,9 +859,9 @@ function driveFolderId(link){
   throw new Error("Não consegui ler a biblioteca. Tente de novo com internet.");
 }
 function parseDriveListing(htmlText){
-  const out=[];const re=/id="entry-([^"]+)"[\s\S]*?flip-entry-title">([^<]+)<[\s\S]*?flip-entry-last-modified"><div>([^<]*)<\/div>/g;
+  const out=[];const re=/id="entry-([^"]+)"[\s\S]*?flip-entry-title">([^<]+)</g;
   let m;const dec=t=>{const d=document.createElement("textarea");d.innerHTML=t;return d.value};
-  while((m=re.exec(htmlText)))out.push({id:m[1],name:dec(m[2].trim()),date:m[3].trim()});
+  while((m=re.exec(htmlText)))out.push({id:m[1],name:dec(m[2].trim()),date:""});
   return out;
 }
 async function driveListing(folderId){
@@ -2476,7 +2476,9 @@ async function starterPackRun(force){
     await driveRefresh();
     const chosen=[];
     for(const spec of missing){
-      const item=drive.items.find(i=>i.type===spec.type&&i.file.toLowerCase()===spec.file);
+      const normF=x=>String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+      const item=drive.items.find(i=>i.type===spec.type&&normF(i.file)===normF(spec.file))||
+        drive.items.find(i=>i.type===spec.type&&normF(i.name)===normF(spec.file.replace(/\.(padkit|pacote|kit)\.json$/i,"")));
       if(!item)throw new Error("Não achei "+spec.label+" na biblioteca agora.");
       chosen.push({spec,item});
     }

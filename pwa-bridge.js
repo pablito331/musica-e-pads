@@ -30,7 +30,7 @@
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   function listingHtml(entries) {
     return entries.map(function (e) {
-      return '<div class="flip-entry" id="entry-' + e.id + '"><a href="#"><div class="flip-entry-title">' + esc(e.name) + "</div></a></div>";
+      return '<div class="flip-entry" id="entry-' + e.id + '"><a href="#"><div class="flip-entry-title">' + esc(e.name) + '</div></a><div class="flip-entry-last-modified"><div></div></div></div>';
     }).join("");
   }
   function cb(id, ok, payload) { if (window.__driveCb) window.__driveCb(id, ok, payload); }
