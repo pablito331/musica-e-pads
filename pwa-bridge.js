@@ -11,7 +11,7 @@
     return o;
   }
   function catalog() {
-    if (!catalogP) catalogP = fetch(new URL("catalog.json?v=16", document.baseURI), { cache: "no-store" }).then(function (r) {
+    if (!catalogP) catalogP = fetch(new URL("catalog.json?v=17", document.baseURI), { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("catálogo HTTP " + r.status);
       return r.json();
     }).then(function (cat) {
@@ -42,22 +42,34 @@
       return name + ": " + m + " (sem internet, CORS ou conexão caiu)";
     return name + ": " + m;
   }
-  function downloadUrl(url) {
+  function downloadUrls(url) {
     var m = String(url).match(/[?&]id=([\w-]+)/);
-    if (m) return "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download&confirm=t";
-    return url;
+    if (!m) return [url];
+    var id = encodeURIComponent(m[1]);
+    return [
+      "https://drive.usercontent.google.com/download?id=" + id + "&export=download&confirm=t",
+      "https://drive.google.com/uc?export=download&id=" + id + "&confirm=t",
+      "https://www.googleapis.com/drive/v3/files/" + id + "?alt=media",
+      "https://docs.google.com/uc?export=download&id=" + id + "&confirm=t"
+    ];
   }
   async function fetchRetry(url) {
-    var last;
-    for (var a = 0; a < 3; a++) {
-      try {
-        var r = await fetch(url, { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" });
-        if (r.ok) return r;
-        last = new Error("HTTP " + r.status + " " + (r.statusText||"") + " tipo=" + (r.headers.get("content-type")||"?") + " tamanho=" + (r.headers.get("content-length")||"?"));
-      } catch (e) { last = e; }
-      await new Promise(function (res) { setTimeout(res, 800 * (a + 1)); });
+    var urls = downloadUrls(url), log = [];
+    for (var u = 0; u < urls.length; u++) {
+      var host = urls[u].split("/")[2];
+      for (var a = 0; a < 2; a++) {
+        try {
+          var r = await fetch(urls[u], { credentials: "omit" });
+          log.push(host + " tentativa " + (a+1) + ": HTTP " + r.status + " tipo=" + (r.headers.get("content-type")||"?") + " tamanho=" + (r.headers.get("content-length")||"?"));
+          if (r.ok) { r.__diag = log.join(" | "); return r; }
+          try { await r.body.cancel(); } catch (e) {}
+        } catch (e) {
+          log.push(host + " tentativa " + (a+1) + ": " + ((e && e.name) || "Error") + ": " + ((e && e.message) || e));
+        }
+        await new Promise(function (res) { setTimeout(res, 600 * (a + 1)); });
+      }
     }
-    throw last || new Error("download falhou");
+    throw new Error("download falhou em todos os caminhos — " + log.join(" | "));
   }
   window.AndroidDrive = {
     fetchText: function (id, url) {
@@ -70,7 +82,7 @@
             cb(id, true, listingHtml(entries));
             return;
           }
-          var r = await fetchRetry(downloadUrl(url));
+          var r = await fetchRetry(url);
           if (!r.ok) throw new Error("HTTP " + r.status);
           cb(id, true, await r.text());
         } catch (e) { cb(id, false, friendly(e)); }
@@ -80,7 +92,7 @@
       cancelled[id] = false;
       (async function () {
         try {
-          var r = await fetchRetry(downloadUrl(url));
+          var r = await fetchRetry(url);
           if (!r.ok) throw new Error("HTTP " + r.status);
           var total = Number(r.headers.get("content-length") || 0);
           var reader = r.body && r.body.getReader ? r.body.getReader() : null;
