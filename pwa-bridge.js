@@ -11,7 +11,7 @@
     return o;
   }
   function catalog() {
-    if (!catalogP) catalogP = fetch(new URL("catalog.json?v=17", document.baseURI), { cache: "no-store" }).then(function (r) {
+    if (!catalogP) catalogP = fetch(new URL("catalog.json?v=18", document.baseURI), { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("catálogo HTTP " + r.status);
       return r.json();
     }).then(function (cat) {
@@ -71,6 +71,29 @@
     }
     throw new Error("download falhou em todos os caminhos — " + log.join(" | "));
   }
+
+  var STARTER = /^(worship-pad.*|bigmono\.kit\.json|adoraciondulce\.pacote\.json|baladacristiana\.pacote\.json|alabanzamoderna\.pacote\.json|adoracionepica\.pacote\.json)$/i;
+  async function starterFetch(fileName) {
+    if (!STARTER.test(fileName || "")) return null;
+    var isB64 = /\.opus$/i.test(fileName);
+    var path = "starter/" + fileName + (isB64 ? ".b64" : "");
+    var r = await fetch(new URL(path, document.baseURI), { cache: "no-cache" });
+    if (!r.ok) { // arquivo dividido em partes (bigmono)
+      var parts = [], got = false;
+      for (var pi = 1; pi <= 9; pi++) {
+        var pr = await fetch(new URL(path + ".part" + pi, document.baseURI), { cache: "no-cache" });
+        if (!pr.ok) break;
+        got = true; parts.push(await pr.text());
+      }
+      if (!got) throw new Error("pacote inicial HTTP " + r.status);
+      return new Response(parts.join(""), { status: 200, headers: { "content-type": "application/json" } });
+    }
+    if (!isB64) return r;
+    var txt = (await r.text()).trim();
+    var bin = atob(txt), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return new Response(u, { status: 200, headers: { "content-type": "audio/ogg", "content-length": String(u.length) } });
+  }
   window.AndroidDrive = {
     fetchText: function (id, url) {
       (async function () {
@@ -92,7 +115,9 @@
       cancelled[id] = false;
       (async function () {
         try {
-          var r = await fetchRetry(url);
+          var r = null;
+          try { r = await starterFetch(fileName); } catch (e0) { r = null; }
+          if (!r) r = await fetchRetry(url);
           if (!r.ok) throw new Error("HTTP " + r.status);
           var total = Number(r.headers.get("content-length") || 0);
           var reader = r.body && r.body.getReader ? r.body.getReader() : null;

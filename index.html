@@ -940,7 +940,7 @@ function driveBadge(item){
   return (newer||diffSize)?'<span class="badge up">atualização disponível</span>':'<span class="badge ok">já importado</span>';
 }
 async function driveStarterFromCatalog(){
-  const r=await fetch(new URL("catalog.json?v=17",document.baseURI),{cache:"no-store"});
+  const r=await fetch(new URL("catalog.json?v=18",document.baseURI),{cache:"no-store"});
   if(!r.ok)throw new Error("catálogo HTTP "+r.status);
   const cat=await r.json();
   const dec=x=>{const a=atob(x);let o="";for(let i=0;i<a.length;i++)o+=String.fromCharCode(a.charCodeAt(i)^0x5a);return o};
@@ -2503,7 +2503,7 @@ function starterRenderProblem(){
      :"A conexão caiu no meio do caminho. O que já baixou ficou guardado — tenta de novo que eu continuo de onde parei.")+'</p>'+
    starterListHtml()+
    (starter.error&&!off?'<p class="mut">'+esc(starter.error)+'</p>':"")+
-   (starter.diag.length?'<details open style="margin-top:10px"><summary>Diagnóstico v1.27 (manda print disto)</summary><pre style="white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.45;max-height:240px;overflow:auto">'+esc(starter.diag.join("\n"))+'</pre></details>':"")+
+   (starter.diag.length?'<details open style="margin-top:10px"><summary>Diagnóstico v1.28 (manda print disto)</summary><pre style="white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.45;max-height:240px;overflow:auto">'+esc(starter.diag.join("\n"))+'</pre></details>':"")+
    '<div class="starterNav"><button onclick="starterSkip()">Entrar assim mesmo</button>'+
    '<button class="pri" onclick="starterPackRun(false)">Tentar de novo</button></div>');
 }
@@ -2543,7 +2543,7 @@ async function starterImportPadStreaming(item){
 }
 async function starterPackRun(force){
   if(starter.running)return false;
-  starter.error="";starter.offline=false;starter.diag=[];starterDiag("v1.27 início "+new Date().toISOString()+" online="+navigator.onLine);
+  starter.error="";starter.offline=false;starter.diag=[];starterDiag("v1.28 início "+new Date().toISOString()+" online="+navigator.onLine);
   const missing=starterMissing(force);
   if(!missing.length){
     starterApplyDefaults();
@@ -2871,11 +2871,11 @@ function vGerenciar(){
   const del=(kind,id)=>`if(confirm('Apagar do aparelho?')){S.${kind}=S.${kind}.filter(x=>x.id!=='${id}');save();render()}`;
   $("#app").innerHTML=`
   ${starterStatusHtml()}
-  <div class="card"><h2>Gerenciar <span class="mut" style="font-size:13px">v1.27</span></h2><div class="row"><button class="pri" onclick="showOnboarding(true)">Rever a apresentação</button></div>
+  <div class="card"><h2>Gerenciar <span class="mut" style="font-size:13px">v1.28</span></h2><div class="row"><button class="pri" onclick="showOnboarding(true)">Rever a apresentação</button></div>
   ${collap("ger-pads","Packs de pads <span class=\"cnt\">("+S.padPacks.length+")</span>",S.padPacks.map(p=>`<div class="song"><span><b>${esc(p.name)}</b> <span class="mut">${Object.keys(p.tones).length} tons</span></span><button class="warn small" onclick="${del("padPacks",p.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}
   ${collap("ger-loops","Pacotes de loops <span class=\"cnt\">("+S.loopPacks.length+")</span>",S.loopPacks.map(p=>`<div class="song"><span><b>${esc(p.name)}</b> <span class="mut">${p.sections.length} seções</span></span><button class="warn small" onclick="${del("loopPacks",p.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}
   ${collap("ger-kits","Kits <span class=\"cnt\">("+S.kits.length+")</span>",S.kits.map(k=>`<div class="song"><span><b>${esc(k.name)}</b> <span class="mut">${k.pieces.length} peças</span></span><button class="warn small" onclick="${del("kits",k.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}</div>
-  <div class="card">${collap("ger-sobre","Sobre",`<p class="mut">Músicas e Pads 1.27 — feito para acompanhar o culto sem te tirar do momento: letra grande na frente, acordes quando precisares, pad segurando o clima e bateria acompanhando nas viradas. Monta a ordem das músicas, deixa cada uma pronta do teu jeito e, se a voz pedir outro tom, acompanha na hora. As músicas baixadas ficam guardadas neste aparelho para tocar mesmo sem internet.</p>`,false)}</div>`;
+  <div class="card">${collap("ger-sobre","Sobre",`<p class="mut">Músicas e Pads 1.28 — feito para acompanhar o culto sem te tirar do momento: letra grande na frente, acordes quando precisares, pad segurando o clima e bateria acompanhando nas viradas. Monta a ordem das músicas, deixa cada uma pronta do teu jeito e, se a voz pedir outro tom, acompanha na hora. As músicas baixadas ficam guardadas neste aparelho para tocar mesmo sem internet.</p>`,false)}</div>`;
 }
 /* ============ ao vivo ============ */
 let live={playlist:null,idx:0,mode:"letra",seqTimer:null,transpose:0};
@@ -3038,7 +3038,7 @@ document.addEventListener("keydown",e=>{
 (async()=>{await load();render();checkSongUpdates(false);checkSharedPresetImport();
   const starterOk=await starterMaybeAuto();render();
   if(starterOk||!$("#starter").classList.contains("open"))showOnboarding(false)})();
-</script><script src="pwa-bridge.js?v=17"></script><script src="link-import.js?v=17"></script><script src="escalas-send.js?v=17"></script><div id="pwaInstall" style="display:none;position:fixed;left:12px;right:12px;bottom:104px;z-index:55;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 12px 36px rgba(0,0,0,.28);font-size:15px;line-height:1.45">
+</script><script src="pwa-bridge.js?v=18"></script><script src="link-import.js?v=18"></script><script src="escalas-send.js?v=18"></script><div id="pwaInstall" style="display:none;position:fixed;left:12px;right:12px;bottom:104px;z-index:55;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 12px 36px rgba(0,0,0,.28);font-size:15px;line-height:1.45">
 <b>Deixa o app na tela inicial</b><br><span id="pwaInstallText">No iPhone: toca em Compartilhar e depois em “Adicionar à Tela de Início”.</span>
 <div style="margin-top:10px;display:flex;gap:8px"><button class="pri" id="pwaInstallBtn" style="display:none">Instalar</button><button id="pwaInstallClose">Agora não</button></div></div>
 <script>
