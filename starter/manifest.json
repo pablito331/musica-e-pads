@@ -1,0 +1,185 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "name": "adoraciondulce.pacote.json",
+   "file": "adoraciondulce.pacote.json",
+   "bytes": 357654,
+   "sha256": "6c4d58092062d39f9466aa456bbcb82f02e9d0245c17fb7ad5a8ca27b23d2ad6"
+  },
+  {
+   "name": "adoracionepica.pacote.json",
+   "file": "adoracionepica.pacote.json",
+   "bytes": 198319,
+   "sha256": "059a755da6a42a0222a4b20d4a3b7c619273abbb2492c0cb6147da4711dc112e"
+  },
+  {
+   "name": "alabanzamoderna.pacote.json",
+   "file": "alabanzamoderna.pacote.json",
+   "bytes": 193394,
+   "sha256": "df40241dbdd54ffce55ad3a64d4c61f925513a329caba637917c30036f1ffdbe"
+  },
+  {
+   "name": "baladacristiana.pacote.json",
+   "file": "baladacristiana.pacote.json",
+   "bytes": 133168,
+   "sha256": "ba7e13e6ee852a910dad3f9f478030ca45b0a0982442dbf2deaa2b28f1d9da75"
+  },
+  {
+   "name": "bigmono.kit.json",
+   "file": "bigmono.kit.json",
+   "bytes": 6756920,
+   "sha256": "bbb4f34d18af0c67816e834cf0f322795f84d94bd83d676ed022d5f63603d6c3"
+  },
+  {
+   "name": "worship-pad-a-sharp.opus",
+   "file": "worship-pad-a-sharp.opus.b64",
+   "bytes": 326617,
+   "sha256": "0a57fd3148c7b8c4b71da84f449bcb11ea22ca524abe2ff2d993b4b50a13180f"
+  },
+  {
+   "name": "worship-pad-a-sharpm.opus",
+   "file": "worship-pad-a-sharpm.opus.b64",
+   "bytes": 718009,
+   "sha256": "a496a4091643542a6c2ae290dea8dc6a816e394ec90a7b0890207c858ddc5948"
+  },
+  {
+   "name": "worship-pad-a.opus",
+   "file": "worship-pad-a.opus.b64",
+   "bytes": 717933,
+   "sha256": "c49c9224d2b7e5dc84b35c58e1c2ce7629c0509f6747a9a9d191e139e0b7939c"
+  },
+  {
+   "name": "worship-pad-am.opus",
+   "file": "worship-pad-am.opus.b64",
+   "bytes": 718010,
+   "sha256": "617df9616b0db0ea6591297ce328c272f2625ba074db62166bc52e99a7eee14f"
+  },
+  {
+   "name": "worship-pad-b.opus",
+   "file": "worship-pad-b.opus.b64",
+   "bytes": 717924,
+   "sha256": "1e4532aed74fd5f182bedfeaa8ccb5ae2b63f1ff6698e238223c9558a72f035c"
+  },
+  {
+   "name": "worship-pad-bm.opus",
+   "file": "worship-pad-bm.opus.b64",
+   "bytes": 718009,
+   "sha256": "13a1e00e0765afe15cb93f56871ba1a308ec2f4cb687057c548a50083bea7e5d"
+  },
+  {
+   "name": "worship-pad-c-sharp.opus",
+   "file": "worship-pad-c-sharp.opus.b64",
+   "bytes": 718009,
+   "sha256": "d46557be80fcf5916f2a7b32fd943603ad18ab010447d8243ee089e6d6314f6b"
+  },
+  {
+   "name": "worship-pad-c-sharpm.opus",
+   "file": "worship-pad-c-sharpm.opus.b64",
+   "bytes": 718009,
+   "sha256": "90e439c0234861468f7f4c96c60e49e6c26039e5eadfddf21fe0495c4832a7d3"
+  },
+  {
+   "name": "worship-pad-c.opus",
+   "file": "worship-pad-c.opus.b64",
+   "bytes": 718009,
+   "sha256": "24ab34ce5226ca9a066d589ac53d2180215aa1168fcc995524fce662bb844075"
+  },
+  {
+   "name": "worship-pad-cm.opus",
+   "file": "worship-pad-cm.opus.b64",
+   "bytes": 718170,
+   "sha256": "fef9fe6dd7049d385120610281411bc1daf6719aae4e1d3372d39e031a28103b"
+  },
+  {
+   "name": "worship-pad-d-sharp.opus",
+   "file": "worship-pad-d-sharp.opus.b64",
+   "bytes": 326518,
+   "sha256": "8cd4c5818e3eb3584618c971889824c6cae7df8fbde9258ef8c05cb9a4ad8cef"
+  },
+  {
+   "name": "worship-pad-d-sharpm.opus",
+   "file": "worship-pad-d-sharpm.opus.b64",
+   "bytes": 718008,
+   "sha256": "65ac99d17be60f73e142ddc9f532093055031239444ed954861aa77dab8d836c"
+  },
+  {
+   "name": "worship-pad-d.opus",
+   "file": "worship-pad-d.opus.b64",
+   "bytes": 718009,
+   "sha256": "893ce5eeccf807bb122a4d3eb5d13545e224e32a7b353e1c1874c3ea86d907e7"
+  },
+  {
+   "name": "worship-pad-dm.opus",
+   "file": "worship-pad-dm.opus.b64",
+   "bytes": 718170,
+   "sha256": "cf0a7a377027a8eb5e1593779ee1ebb86f077fdfe879d26d474bb7f944193e3f"
+  },
+  {
+   "name": "worship-pad-e.opus",
+   "file": "worship-pad-e.opus.b64",
+   "bytes": 717970,
+   "sha256": "de891889381ac57a4daa07cb84bce949e7d243059dc8b5177ecb7a6d5ca7ee99"
+  },
+  {
+   "name": "worship-pad-em.opus",
+   "file": "worship-pad-em.opus.b64",
+   "bytes": 717999,
+   "sha256": "cd6759db3bd799b92feadae96f801ad2c04147404192a9867bbef1ffe717e9db"
+  },
+  {
+   "name": "worship-pad-f-sharp.opus",
+   "file": "worship-pad-f-sharp.opus.b64",
+   "bytes": 326579,
+   "sha256": "18935589fe7ef0f7eda4686939cd44e56bf46890dfe5dc35163e7034969f9c06"
+  },
+  {
+   "name": "worship-pad-f-sharpm.opus",
+   "file": "worship-pad-f-sharpm.opus.b64",
+   "bytes": 718008,
+   "sha256": "1dd345ecb4349f0ba8b91c8e67d353f83819aaefdc1f7e5d9405c6313e9f1459"
+  },
+  {
+   "name": "worship-pad-f.opus",
+   "file": "worship-pad-f.opus.b64",
+   "bytes": 718010,
+   "sha256": "4f56357897d76d98e160ac3bf62ec69ac218e0b48ea83e2d9a050da6afda0606"
+  },
+  {
+   "name": "worship-pad-fm.opus",
+   "file": "worship-pad-fm.opus.b64",
+   "bytes": 717948,
+   "sha256": "c6e17eff9286deb3ad96717f164468751d93c8db6490674741142bf70e275104"
+  },
+  {
+   "name": "worship-pad-g-sharp.opus",
+   "file": "worship-pad-g-sharp.opus.b64",
+   "bytes": 718171,
+   "sha256": "6d9e6e107ce4b67a2b2526a2473357359f4c222bfe186afe2cb1219de05ea337"
+  },
+  {
+   "name": "worship-pad-g-sharpm.opus",
+   "file": "worship-pad-g-sharpm.opus.b64",
+   "bytes": 718009,
+   "sha256": "1738b561de18f4d63cd04122df9eb503aaa70409d5eb51111c50a1d4fdbd82cf"
+  },
+  {
+   "name": "worship-pad-g.opus",
+   "file": "worship-pad-g.opus.b64",
+   "bytes": 718009,
+   "sha256": "d89612e302875efb6d002e5d31c6b2d3e89d13dadc13caf9737e07533e99b8d9"
+  },
+  {
+   "name": "worship-pad-gm.opus",
+   "file": "worship-pad-gm.opus.b64",
+   "bytes": 718012,
+   "sha256": "6c92ee3b498eb1cf430dea34671e9ed42a18605a8292ff5e4723436ed98129f1"
+  },
+  {
+   "name": "worship-pad.padkit.json",
+   "file": "worship-pad.padkit.json",
+   "bytes": 17263,
+   "sha256": "36101777ff178174a729f6b093bd708080651442745602adf6d69894fa13f171"
+  }
+ ]
+}
