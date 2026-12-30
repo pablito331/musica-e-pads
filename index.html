@@ -940,7 +940,7 @@ function driveBadge(item){
   return (newer||diffSize)?'<span class="badge up">atualização disponível</span>':'<span class="badge ok">já importado</span>';
 }
 async function driveStarterFromCatalog(){
-  const r=await fetch(new URL("catalog.json?v=19",document.baseURI),{cache:"no-store"});
+  const r=await fetch(new URL("catalog.json?v=20",document.baseURI),{cache:"no-store"});
   if(!r.ok)throw new Error("catálogo HTTP "+r.status);
   const cat=await r.json();
   const dec=x=>{const a=atob(x);let o="";for(let i=0;i<a.length;i++)o+=String.fromCharCode(a.charCodeAt(i)^0x5a);return o};
@@ -1055,6 +1055,20 @@ async function driveRefreshInner(){
         presets:[],dependencies:[],tags:[],sizeBytes:0,updatedAt:"",date:e.date,
         detail:"áudio de slot sincronizado",files:[{name:e.name,id:e.id}]});
     }
+    try{
+      const same=await fetchSameOriginSongsIndex();
+      if(same&&same.index.songs.length){
+        for(let i=items.length-1;i>=0;i--)if(items[i].type==="song")items.splice(i,1);
+        for(const e of same.index.songs){
+          const main=byName["Músicas/"+e.file];
+          items.push({key:e.id||("song:"+e.file),type:"song",name:e.title||e.file,title:e.title||"",artist:e.artist||"",
+            file:e.file,folder:"Músicas",presets:[],presetCount:e.presetCount||0,dependencies:[],complete:false,
+            tags:e.tags||[],sizeBytes:e.sizeBytes||0,updatedAt:e.updatedAt||"",date:"",
+            detail:[e.artist,e.musicalKey?"Tom "+e.musicalKey:"",e.bpm?e.bpm+" BPM":"",e.lyricsOnly?"só letra":"letra e cifra"].filter(Boolean).join(" · "),
+            files:[{name:e.file,id:main?main.id:""}]});
+        }
+      }
+    }catch(e){}
     drive.items=items;
     const counts={pad:0,loop:0,kit:0,song:0,slot:0};items.forEach(i=>counts[i.type]++);
     drive.status="Encontrei "+items.length+" itens: "+counts.song+" música(s), "+counts.pad+" pack(s) de pads, "+counts.loop+" pacotes de loops, "+counts.kit+" kits e "+counts.slot+" áudio(s) de slot."+
@@ -2533,7 +2547,7 @@ function starterRenderProblem(){
      :"A conexão caiu no meio do caminho. O que já baixou ficou guardado — tenta de novo que eu continuo de onde parei.")+'</p>'+
    starterListHtml()+
    (starter.error&&!off?'<p class="mut">'+esc(starter.error)+'</p>':"")+
-   (starter.diag.length?'<details open style="margin-top:10px"><summary>Diagnóstico v1.29 (manda print disto)</summary><pre style="white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.45;max-height:240px;overflow:auto">'+esc(starter.diag.join("\n"))+'</pre></details>':"")+
+   (starter.diag.length?'<details open style="margin-top:10px"><summary>Diagnóstico v1.30 (manda print disto)</summary><pre style="white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.45;max-height:240px;overflow:auto">'+esc(starter.diag.join("\n"))+'</pre></details>':"")+
    '<div class="starterNav"><button onclick="starterSkip()">Entrar assim mesmo</button>'+
    '<button class="pri" onclick="starterPackRun(false)">Tentar de novo</button></div>');
 }
@@ -2573,7 +2587,7 @@ async function starterImportPadStreaming(item){
 }
 async function starterPackRun(force){
   if(starter.running)return false;
-  starter.error="";starter.offline=false;starter.diag=[];starterDiag("v1.29 início "+new Date().toISOString()+" online="+navigator.onLine);
+  starter.error="";starter.offline=false;starter.diag=[];starterDiag("v1.30 início "+new Date().toISOString()+" online="+navigator.onLine);
   const missing=starterMissing(force);
   if(!missing.length){
     starterApplyDefaults();
@@ -2901,7 +2915,7 @@ function vGerenciar(){
   const del=(kind,id)=>`if(confirm('Apagar do aparelho?')){S.${kind}=S.${kind}.filter(x=>x.id!=='${id}');save();render()}`;
   $("#app").innerHTML=`
   ${starterStatusHtml()}
-  <div class="card"><h2>Gerenciar <span class="mut" style="font-size:13px">v1.29</span></h2><div class="row"><button class="pri" onclick="showOnboarding(true)">Rever a apresentação</button></div>
+  <div class="card"><h2>Gerenciar <span class="mut" style="font-size:13px">v1.30</span></h2><div class="row"><button class="pri" onclick="showOnboarding(true)">Rever a apresentação</button></div>
   ${collap("ger-pads","Packs de pads <span class=\"cnt\">("+S.padPacks.length+")</span>",S.padPacks.map(p=>`<div class="song"><span><b>${esc(p.name)}</b> <span class="mut">${Object.keys(p.tones).length} tons</span></span><button class="warn small" onclick="${del("padPacks",p.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}
   ${collap("ger-loops","Pacotes de loops <span class=\"cnt\">("+S.loopPacks.length+")</span>",S.loopPacks.map(p=>`<div class="song"><span><b>${esc(p.name)}</b> <span class="mut">${p.sections.length} seções</span></span><button class="warn small" onclick="${del("loopPacks",p.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}
   ${collap("ger-kits","Kits <span class=\"cnt\">("+S.kits.length+")</span>",S.kits.map(k=>`<div class="song"><span><b>${esc(k.name)}</b> <span class="mut">${k.pieces.length} peças</span></span><button class="warn small" onclick="${del("kits",k.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}</div>
