@@ -138,7 +138,7 @@
         return fs.getDocs(fs.query(col("schedules"), fs.where("data", "==", payload.data), fs.where("titulo", "==", payload.titulo)))
           .then(function (snap) {
             return snap.empty
-              ? fs.addDoc(col("schedules"), { titulo: payload.titulo, data: payload.data, hora: payload.hora })
+              ? fs.addDoc(col("schedules"), { titulo: payload.titulo, data: payload.data, hora: payload.hora, status: "rascunho", origem: "musicas-e-pads" })
               : snap.docs[0].ref;
           }).then(function (escalaRef) {
             var manter = {};
@@ -204,7 +204,7 @@
       st.textContent = "Entrando e enviando para o Escalas…";
       entrarGoogle(n).then(function (user) { mostrarConta(user); return enviarFirestore(n, payloadDaPlaylist(p), user); })
         .then(function (r) { st.textContent = "Playlist enviada ✓ " + r.titulo + " (" + r.data.split("-").reverse().join("/") + ") · " + r.total + " músicas" +
-          (r.ministerio ? " para " + r.ministerio : "") + " (" + r.reaproveitadas + " já estavam lá). A equipe já vê na escala.";
+          (r.ministerio ? " para " + r.ministerio : "") + " (" + r.reaproveitadas + " já estavam lá). Chega como rascunho no Escalas para revisar e publicar.";
           btn.textContent = "Enviar de novo"; btn.disabled = false;
           if (typeof toast === "function") toast("Playlist enviada para o Escalas ✓"); })
         .catch(function (e) { btn.textContent = "Enviar playlist"; btn.disabled = false;
