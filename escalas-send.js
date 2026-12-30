@@ -155,7 +155,7 @@
                       tomDefinido: l.item.tom_definido, tempoBpm: l.item.tempo_bpm });
                 }));
               }).then(function () {
-                return { ministerio: min.nome, total: lig.length,
+                return { ministerio: min.nome, data: payload.data, titulo: payload.titulo, total: lig.length,
                   reaproveitadas: lig.filter(function (l) { return l.reaproveitada; }).length };
               });
           });
@@ -168,7 +168,7 @@
     fundo.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px";
     fundo.innerHTML = '<div style="background:var(--card,#fff);color:inherit;border-radius:18px;padding:20px;max-width:440px;width:100%">' +
       "<h3 style='margin:0 0 8px;font-size:22px'>Enviar para o Escalas</h3>" +
-      "<p class='mut' style='font-size:16px;line-height:1.5'>Playlist <b>" + esc(p.name) + "</b> · " + p.items.length + " músicas<br>Quem está na escala já recebe na ordem e no tom. Música que já existe lá é reaproveitada, sem duplicar.</p>" +
+      "<p class='mut' style='font-size:16px;line-height:1.5'>Playlist <b>" + esc(p.name) + "</b> · " + p.items.length + " músicas · " + esc((p.date||"").split("-").reverse().join("/")) + ((p.date && p.date < new Date().toISOString().slice(0,10)) ? " <b>(data já passou — confere a data da playlist)</b>" : "") + "<br>Quem está na escala já recebe na ordem e no tom. Música que já existe lá é reaproveitada, sem duplicar.</p>" +
       "<p id='escConta' style='font-size:16px;margin:14px 0 4px'>Conferindo tua conta…</p>" +
       "<p class='mut' id='escMinisterio' style='margin:0 0 6px'></p>" +
       "<details style='margin:10px 0'><summary style='cursor:pointer;font-size:14px;opacity:.8'>Enviar para outro ministério</summary>" +
@@ -203,7 +203,7 @@
       try { sessionStorage.setItem("escalas_envio_pendente", p.id); } catch (e) {}
       st.textContent = "Entrando e enviando para o Escalas…";
       entrarGoogle(n).then(function (user) { mostrarConta(user); return enviarFirestore(n, payloadDaPlaylist(p), user); })
-        .then(function (r) { st.textContent = "Playlist enviada ✓ " + r.total + " músicas" +
+        .then(function (r) { st.textContent = "Playlist enviada ✓ " + r.titulo + " (" + r.data.split("-").reverse().join("/") + ") · " + r.total + " músicas" +
           (r.ministerio ? " para " + r.ministerio : "") + " (" + r.reaproveitadas + " já estavam lá). A equipe já vê na escala.";
           btn.textContent = "Enviar de novo"; btn.disabled = false;
           if (typeof toast === "function") toast("Playlist enviada para o Escalas ✓"); })

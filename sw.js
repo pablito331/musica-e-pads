@@ -1,6 +1,6 @@
 /* Músicas e Pads — guarda o app no aparelho para abrir sem internet.
    Músicas, presets e áudios baixados ficam guardados pelo próprio app. */
-const CACHE = "musicas-e-pads-v9";
+const CACHE = "musicas-e-pads-v10";
 const SHELL = ["./", "index.html", "pwa-bridge.js", "link-import.js", "escalas-send.js", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
