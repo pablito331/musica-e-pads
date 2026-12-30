@@ -11,7 +11,7 @@
     return o;
   }
   function catalog() {
-    if (!catalogP) catalogP = fetch(new URL("catalog.json?v=20", document.baseURI), { cache: "no-store" }).then(function (r) {
+    if (!catalogP) catalogP = fetch(new URL("catalog.json?v=21", document.baseURI), { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("catálogo HTTP " + r.status);
       return r.json();
     }).then(function (cat) {
@@ -94,9 +94,37 @@
     for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
     return new Response(u, { status: 200, headers: { "content-type": "audio/ogg", "content-length": String(u.length) } });
   }
+  var songsIndexP = null;
+  function songSlug(s) {
+    return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/\.(musica|preset|presets|padkit|pacote|kit)\.json$/i, "").replace(/\.json$/i, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function songsIndex() {
+    if (!songsIndexP) songsIndexP = fetch(new URL("songs/index.json", document.baseURI), { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("índice HTTP " + r.status); return r.json(); })
+      .then(function (j) { return (j && j.songs) || []; })
+      .catch(function (e) { songsIndexP = null; throw e; });
+    return songsIndexP;
+  }
   async function songFetch(fileName) {
-    if (!/\.musica\.json$/i.test(fileName || "") || window.__skipSameOriginSong) return null;
-    var r = await fetch(new URL("songs/" + encodeURIComponent(fileName), document.baseURI), { cache: "no-cache" });
+    if (window.__skipSameOriginSong) return null;
+    var name = String(fileName || "");
+    if (!/\.json$/i.test(name) || /\.(padkit|pacote|kit|preset|presets)\.json$/i.test(name)) return null;
+    // Nome exato do índice primeiro (ex.: a-bencao-gabriela-rocha.musica.json).
+    if (/\.musica\.json$/i.test(name)) {
+      var direct = await fetch(new URL("songs/" + encodeURIComponent(name), document.baseURI), { cache: "no-cache" });
+      if (direct.ok) return direct;
+    }
+    // Nome reconstruído com espaços/sem .musica (ex.: "a bencao gabriela rocha.json"):
+    // resolve pelo campo file exato do songs/index.json, mesma origem, sem Drive.
+    var want = songSlug(name);
+    if (!want) return null;
+    var songs = await songsIndex();
+    var entry = songs.find(function (e) { return e.file && songSlug(e.file) === want; }) ||
+      songs.find(function (e) { return songSlug((e.title || "") + " " + (e.artist || "")) === want; });
+    if (!entry || !entry.file) return null;
+    var r = await fetch(new URL("songs/" + encodeURIComponent(entry.file), document.baseURI), { cache: "no-cache" });
     return r.ok ? r : null;
   }
   window.AndroidDrive = {
