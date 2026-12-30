@@ -939,7 +939,34 @@ function driveBadge(item){
   const diffSize=item.sizeBytes&&ex.driveSize&&item.sizeBytes!==ex.driveSize;
   return (newer||diffSize)?'<span class="badge up">atualização disponível</span>':'<span class="badge ok">já importado</span>';
 }
-async function driveRefresh(){
+async function driveStarterFromCatalog(){
+  const r=await fetch(new URL("catalog.json?v=14",document.baseURI),{cache:"no-store"});
+  if(!r.ok)throw new Error("catálogo HTTP "+r.status);
+  const cat=await r.json();
+  const dec=x=>{const a=atob(x);let o="";for(let i=0;i<a.length;i++)o+=String.fromCharCode(a.charCodeAt(i)^0x5a);return o};
+  const all=[];
+  for(const list of Object.values(cat.folders||{}))for(const e of list||[])all.push({name:e.name,id:dec(e.id)});
+  const specs=[["pad","worship-pad.padkit.json","Pads"],["kit","bigmono.kit.json","Kits"],
+    ["loop","adoraciondulce.pacote.json","Loops"],["loop","baladacristiana.pacote.json","Loops"],
+    ["loop","alabanzamoderna.pacote.json","Loops"],["loop","adoracionepica.pacote.json","Loops"]];
+  const out=[];
+  for(const [type,file,folder] of specs){
+    const main=all.find(e=>e.name===file);if(!main)continue;
+    const files=[{name:file,id:main.id}];
+    if(type==="pad"){const prefix=file.replace(/\.padkit\.json$/i,"");
+      for(const a of all)if(a.name.startsWith(prefix+"-")&&/\.(opus|ogg|webm|wav|mp3|m4a)$/i.test(a.name))files.push({name:a.name,id:a.id})}
+    out.push({key:folder+"/"+file,type,name:file.replace(/\.(padkit|pacote|kit)\.json$/i,""),file,folder,
+      presets:[],dependencies:[],tags:[],sizeBytes:0,updatedAt:"",date:"",detail:"",files});
+  }
+  return out;
+}
+let driveRefreshP=null;
+async function driveRefresh(throwOnError){
+  if(driveRefreshP)return driveRefreshP;
+  driveRefreshP=driveRefreshInner().then(()=>{driveRefreshP=null}).catch(e=>{driveRefreshP=null;if(throwOnError)throw e});
+  return driveRefreshP;
+}
+async function driveRefreshInner(){
   if(drive.busy)return;
   const link=DRIVE_DEFAULT;
   drive.busy=true;drive.status="Lendo a biblioteca…";drive.items=[];drive.selected=new Set();render();
@@ -1033,7 +1060,7 @@ async function driveRefresh(){
     drive.status="Encontrei "+items.length+" itens: "+counts.song+" música(s), "+counts.pad+" pack(s) de pads, "+counts.loop+" pacotes de loops, "+counts.kit+" kits e "+counts.slot+" áudio(s) de slot."+
       (counts.song?"":" A pasta Músicas ainda está vazia — quando o Criador de Loops exportar músicas para lá, elas aparecem aqui.")+
       " Marque o que quer importar — nada baixa sozinho.";
-  }catch(e){drive.status="⚠️ "+e.message}
+  }catch(e){drive.status="⚠️ "+e.message;drive.busy=false;render();throw e}
   drive.busy=false;render();
 }
 function driveToggle(key,on){if(on)drive.selected.add(key);else drive.selected.delete(key);render()}
@@ -2473,13 +2500,22 @@ async function starterPackRun(force){
   Object.assign(starterState(),{version:STARTER_VERSION,status:"downloading",error:""});
   await save();starterRenderWorking();
   try{
-    await driveRefresh();
+    let refreshError="";
+    for(let attempt=0;attempt<3;attempt++){
+      try{await driveRefresh(true);refreshError="";break}
+      catch(e){refreshError=String((e&&e.message)||e);await new Promise(r=>setTimeout(r,700*(attempt+1)))}
+    }
+    if(!drive.items.some(i=>i.type==="pad")){
+      try{const fb=await driveStarterFromCatalog();
+        for(const it of fb)if(!drive.items.some(x=>x.type===it.type&&x.file===it.file))drive.items.push(it);
+      }catch(e){if(!refreshError)refreshError=String((e&&e.message)||e)}
+    }
     const chosen=[];
     for(const spec of missing){
       const normF=x=>String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");
       const item=drive.items.find(i=>i.type===spec.type&&normF(i.file)===normF(spec.file))||
         drive.items.find(i=>i.type===spec.type&&normF(i.name)===normF(spec.file.replace(/\.(padkit|pacote|kit)\.json$/i,"")));
-      if(!item)throw new Error("Não achei "+spec.label+" na biblioteca agora.");
+      if(!item)throw new Error("Não achei "+spec.label+" na biblioteca agora."+(refreshError?" ("+refreshError+")":drive.status?" ("+drive.status.replace(/^⚠️\s*/,"")+")":""));
       chosen.push({spec,item});
     }
     starter.totalFiles=chosen.reduce((a,c)=>a+c.item.files.length,0);
@@ -2771,7 +2807,7 @@ function vGerenciar(){
   const del=(kind,id)=>`if(confirm('Apagar do aparelho?')){S.${kind}=S.${kind}.filter(x=>x.id!=='${id}');save();render()}`;
   $("#app").innerHTML=`
   ${starterStatusHtml()}
-  <div class="card"><h2>Gerenciar <span class="mut" style="font-size:13px">v1.23</span></h2><div class="row"><button class="pri" onclick="showOnboarding(true)">Rever a apresentação</button></div>
+  <div class="card"><h2>Gerenciar <span class="mut" style="font-size:13px">v1.24</span></h2><div class="row"><button class="pri" onclick="showOnboarding(true)">Rever a apresentação</button></div>
   ${collap("ger-pads","Packs de pads <span class=\"cnt\">("+S.padPacks.length+")</span>",S.padPacks.map(p=>`<div class="song"><span><b>${esc(p.name)}</b> <span class="mut">${Object.keys(p.tones).length} tons</span></span><button class="warn small" onclick="${del("padPacks",p.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}
   ${collap("ger-loops","Pacotes de loops <span class=\"cnt\">("+S.loopPacks.length+")</span>",S.loopPacks.map(p=>`<div class="song"><span><b>${esc(p.name)}</b> <span class="mut">${p.sections.length} seções</span></span><button class="warn small" onclick="${del("loopPacks",p.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}
   ${collap("ger-kits","Kits <span class=\"cnt\">("+S.kits.length+")</span>",S.kits.map(k=>`<div class="song"><span><b>${esc(k.name)}</b> <span class="mut">${k.pieces.length} peças</span></span><button class="warn small" onclick="${del("kits",k.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}</div>
@@ -2938,7 +2974,7 @@ document.addEventListener("keydown",e=>{
 (async()=>{await load();render();checkSongUpdates(false);checkSharedPresetImport();
   const starterOk=await starterMaybeAuto();render();
   if(starterOk||!$("#starter").classList.contains("open"))showOnboarding(false)})();
-</script><script src="pwa-bridge.js?v=13"></script><script src="link-import.js?v=13"></script><script src="escalas-send.js?v=13"></script><div id="pwaInstall" style="display:none;position:fixed;left:12px;right:12px;bottom:104px;z-index:55;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 12px 36px rgba(0,0,0,.28);font-size:15px;line-height:1.45">
+</script><script src="pwa-bridge.js?v=14"></script><script src="link-import.js?v=14"></script><script src="escalas-send.js?v=14"></script><div id="pwaInstall" style="display:none;position:fixed;left:12px;right:12px;bottom:104px;z-index:55;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 12px 36px rgba(0,0,0,.28);font-size:15px;line-height:1.45">
 <b>Deixa o app na tela inicial</b><br><span id="pwaInstallText">No iPhone: toca em Compartilhar e depois em “Adicionar à Tela de Início”.</span>
 <div style="margin-top:10px;display:flex;gap:8px"><button class="pri" id="pwaInstallBtn" style="display:none">Instalar</button><button id="pwaInstallClose">Agora não</button></div></div>
 <script>
@@ -2947,10 +2983,10 @@ document.addEventListener("keydown",e=>{
    var hadController=!!navigator.serviceWorker.controller;
    navigator.serviceWorker.addEventListener("controllerchange",function(){
      if(!hadController)return;
-     try{if(sessionStorage.getItem("swReloaded13")==="1")return;sessionStorage.setItem("swReloaded13","1")}catch(e){}
+     try{if(sessionStorage.getItem("swReloaded14")==="1")return;sessionStorage.setItem("swReloaded14","1")}catch(e){}
      location.reload();
    });
-   navigator.serviceWorker.register("sw.js?v=13",{updateViaCache:"none"}).then(function(r){
+   navigator.serviceWorker.register("sw.js?v=14",{updateViaCache:"none"}).then(function(r){
      r.update().catch(function(){});
      setInterval(function(){r.update().catch(function(){})},60000);
      document.addEventListener("visibilitychange",function(){if(!document.hidden)r.update().catch(function(){})});

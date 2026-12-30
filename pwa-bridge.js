@@ -11,7 +11,7 @@
     return o;
   }
   function catalog() {
-    if (!catalogP) catalogP = fetch("catalog.json?v=13", { cache: "no-cache" }).then(function (r) {
+    if (!catalogP) catalogP = fetch(new URL("catalog.json?v=14", document.baseURI), { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("catálogo HTTP " + r.status);
       return r.json();
     }).then(function (cat) {
@@ -24,7 +24,7 @@
         if (realKey) folders[realKey] = entries; else folders.__root = entries;
       });
       return { folders: folders };
-    });
+    }).catch(function (e) { catalogP = null; throw e; });
     return catalogP;
   }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
