@@ -50,10 +50,10 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "musicas-e-pads-1.19.0-windows-instalador.${ext}"
+      "artifactName": "musicas-e-pads-1.20.0-windows-instalador.${ext}"
     },
     "portable": {
-      "artifactName": "musicas-e-pads-1.19.0-windows-portatil.${ext}"
+      "artifactName": "musicas-e-pads-1.20.0-windows-portatil.${ext}"
     }
   },
   "description": "Músicas e Pads — letras, cifras, pads infinitos e loops para o culto",
@@ -70,5 +70,5 @@
     "dist:win": "electron-builder --win nsis portable --x64",
     "start": "electron ."
   },
-  "version": "1.19.0"
+  "version": "1.20.0"
 }

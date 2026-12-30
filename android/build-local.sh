@@ -10,7 +10,7 @@ BT="$ANDROID_HOME/build-tools/34.0.0"; JAR="$ANDROID_HOME/platforms/android-34/a
 rm -rf build && mkdir -p build/classes build/dex
 "$BT/aapt2" compile --dir app/src/main/res -o build/res.zip
 sed 's|<manifest |<manifest package="br.pablo.musicaspads" |' app/src/main/AndroidManifest.xml > build/AndroidManifest.xml
-"$BT/aapt2" link -o build/unsigned.apk -I "$JAR" --manifest build/AndroidManifest.xml -A app/src/main/assets --version-code 20 --version-name 1.19 --min-sdk-version 26 --target-sdk-version 34 build/res.zip
+"$BT/aapt2" link -o build/unsigned.apk -I "$JAR" --manifest build/AndroidManifest.xml -A app/src/main/assets --version-code 21 --version-name 1.20 --min-sdk-version 26 --target-sdk-version 34 build/res.zip
 javac -encoding UTF-8 -source 17 -target 17 -cp "$JAR" -d build/classes $(find app/src/main/java -name '*.java')
 "$BT/d8" --lib "$JAR" --min-api 26 --output build/dex build/classes/br/pablo/musicaspads/*.class
 cp build/dex/classes.dex build/classes.dex

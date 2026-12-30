@@ -1001,7 +1001,7 @@ async function driveRefresh(){
         if(!/\.musica\.json$/i.test(e.name))continue;
         items.push({key:"Músicas/"+e.name,type:"song",name:e.name.replace(/\.musica\.json$/i,"").replace(/[-_]+/g," "),
           title:"",artist:"",file:e.name,folder:"Músicas",presets:[],presetCount:0,dependencies:[],complete:false,tags:[],
-          sizeBytes:0,updatedAt:"",date:e.date,detail:"música presetada (detalhes na prévia)",
+          sizeBytes:0,updatedAt:"",date:e.date,detail:"música (letra, cifra, tom e tempo)",
           files:[{name:e.name,id:e.id}]});
       }
     }
@@ -1030,17 +1030,13 @@ async function driveRefresh(){
     }
     drive.items=items;
     const counts={pad:0,loop:0,kit:0,song:0,slot:0};items.forEach(i=>counts[i.type]++);
-    drive.status="Encontrei "+items.length+" itens: "+counts.song+" música(s) presetada(s), "+counts.pad+" pack(s) de pads, "+counts.loop+" pacotes de loops, "+counts.kit+" kits e "+counts.slot+" áudio(s) de slot."+
+    drive.status="Encontrei "+items.length+" itens: "+counts.song+" música(s), "+counts.pad+" pack(s) de pads, "+counts.loop+" pacotes de loops, "+counts.kit+" kits e "+counts.slot+" áudio(s) de slot."+
       (counts.song?"":" A pasta Músicas ainda está vazia — quando o Criador de Loops exportar músicas para lá, elas aparecem aqui.")+
       " Marque o que quer importar — nada baixa sozinho.";
   }catch(e){drive.status="⚠️ "+e.message}
   drive.busy=false;render();
 }
-function driveToggle(key,on){if(on){drive.selected.add(key);
-    const item=drive.items.find(i=>i.key===key);
-    if(item&&item.type==="song")for(const dep of item.dependencies||[]){
-      const di=driveDepItem(dep);if(di&&dep.needed!==false&&!depLocal(dep))drive.selected.add(di.key)}
-  }else drive.selected.delete(key);render()}
+function driveToggle(key,on){if(on)drive.selected.add(key);else drive.selected.delete(key);render()}
 function driveToggleDep(key,on){if(on)drive.selected.add(key);else drive.selected.delete(key);
   if(drive.pendingSongs)drive.pendingSongs.deps=drive.items.filter(i=>i.type!=="song"&&drive.selected.has(i.key));
   render()}
@@ -1075,25 +1071,6 @@ async function driveImportSelected(){
   if(drive.importing)return;
   const chosen=drive.items.filter(i=>drive.selected.has(i.key));
   if(!chosen.length){toast("Marque pelo menos um item para importar.");return}
-  const songItems=chosen.filter(i=>i.type==="song");
-  if(songItems.length&&!drive.pendingSongs){
-    drive.importing=true;drive.stop=false;drive.status="Baixando as músicas para mostrar a prévia…";render();
-    try{
-      const songs=[];
-      for(const item of songItems){
-        const f=await driveDownloadFile(item.files[0],item.name,0,1);
-        const j=JSON.parse(await f.text());
-        if(j.format!=="musicas-e-pads-preset-song")throw new Error(item.name+" não é uma música presetada válida.");
-        songs.push({item,j});
-        // dependências que faltam e estão no índice entram marcadas, visíveis na prévia
-        for(const dep of songDepsOf(j)){const di=driveDepItem(dep);
-          if(di&&dep.needed!==false&&!depLocal(dep))drive.selected.add(di.key)}
-      }
-      drive.pendingSongs={songs,deps:drive.items.filter(i=>i.type!=="song"&&drive.selected.has(i.key))};
-      drive.status="Confira a prévia das músicas presetadas e confirme — nada foi importado ainda.";
-    }catch(e){drive.status="⚠️ "+e.message}
-    drive.importing=false;drive.progress=null;render();return;
-  }
   drive.importing=true;drive.stop=false;drive.status="Importando "+chosen.length+" item(ns)…";render();
   const msgs=[],errors=[];
   for(const item of chosen){
@@ -1107,7 +1084,8 @@ async function driveImportSelected(){
       const ex=driveExisting(item);
       const meta={driveKey:item.key,updatedAt:item.updatedAt,sizeBytes:item.sizeBytes,existingId:ex?ex.id:""};
       let msg;
-      if(item.type==="pad")msg=await importPadPack(files,meta);
+      if(item.type==="song"){const j=JSON.parse(await files[0].text());msg=await applyMusicaJson(j,item,{songOnly:true})}
+      else if(item.type==="pad")msg=await importPadPack(files,meta);
       else if(item.type==="loop")msg=await importLoopPack(files[0],meta);
       else if(item.type==="slot")msg=await importSlotAudioFile(files[0],{...meta,name:item.name});
       else msg=await importKit(files[0],meta);
@@ -1175,14 +1153,18 @@ async function applyMusicaJson(j,item,choices){
     chords:"",lyrics:""};S.songs.push(song)}
   song.title=sj.title||song.title;song.artist=sj.artist??song.artist;
   song.key=normKey(sj.musicalKey||sj.key||song.key);
+  const bpmIn=+sj.bpm||+sj.tempo||+j.bpm||+(j.presets&&j.presets[0]&&j.presets[0].bpm)||0;
+  if(bpmIn)song.bpm=bpmIn;
   if(sj.chords)song.chords=stripTab(sj.chords);
   if(sj.lyrics)song.lyrics=sj.lyrics;
   if(!song.lyrics&&song.chords)song.lyrics=lyricsOf(song.chords);
   if(sj.sourceUrl)song.sourceUrl=sj.sourceUrl;
   const incomingTags=normalizeTags(sj.tags||j.tags);
-  if(incomingTags.length)song.tags=(choices&&choices.tags==="replace")?incomingTags:mergeTags(song.tags,incomingTags);
+  if(incomingTags.length&&!(choices&&choices.songOnly&&song.tagsEdited))song.tags=(choices&&choices.tags==="replace")?incomingTags:mergeTags(song.tags,incomingTags);
   song.defaultView="lyrics";
-  if(item){song.driveKey=item.key;song.driveUpdatedAt=item.updatedAt||"";song.driveSize=item.sizeBytes||0}
+  if(item){song.driveKey=item.key||song.driveKey||"";song.driveFile=item.file||song.driveFile||"";song.driveUpdatedAt=item.updatedAt||song.driveUpdatedAt||"";song.driveSize=item.sizeBytes||song.driveSize||0;song.drivePresetCount=item.presetCount??(j.presets||[]).length}
+  if(choices&&choices.songOnly){song.updateAvailable=null;song.updateDismissedFor="";await save();
+    return song.title+(song.artist?" — "+song.artist:"")+" baixada: letra, cifra, tom "+song.key+(song.bpm?" e tempo "+song.bpm+" BPM":"")+". Preset não baixou — ele vem só quando você montar a playlist e pedir."}
   const added=[];
   for(const pr of j.presets||[]){
     const cfg=musicaPresetConfig(pr,song);
@@ -1287,7 +1269,7 @@ function driveItemMatches(i){const q=tagKey(driveQuery);
   if(!q)return true;
   return tagKey([i.name,i.title,i.artist,i.detail,...normalizeTags(i.tags)].join(" ")).includes(q)}
 function driveSectionHtml(){
-  const groups=[["Músicas","Músicas presetadas"],["Pads","Packs de pads"],["Loops","Pacotes de loops"],["Kits","Kits de bateria"]];
+  const groups=[["Músicas","Músicas"],["Pads","Packs de pads"],["Loops","Pacotes de loops"],["Kits","Kits de bateria"]];
   let list="",firstGroup=true;
   const driveTagsAvail=mergeTags([],drive.items.flatMap(i=>i.tags||[]));
   for(const[folder,label]of groups){
@@ -1304,7 +1286,7 @@ function driveSectionHtml(){
         +"<div class=\"mut\">"+esc(i.detail)+(i.sizeBytes?" · "+fmtSize(i.sizeBytes):"")+(i.date?" · "+esc(i.date):"")+"</div></span></label>").join(""),isFirst);
   }
   return `<div class="card"><h2>Importar da biblioteca</h2>
-  <p>Lista as músicas presetadas, pads, loops e kits da biblioteca e <b>você escolhe o que importar</b> — nada baixa sozinho, sem login. Música presetada vem com os presets prontos (tempo, loop, kit e pad) e mostra prévia antes de entrar. Depois de importar, fica guardado neste aparelho e funciona sem internet.</p>
+  <p>Lista as músicas, pads, loops e kits da biblioteca e <b>você escolhe o que importar</b> — nada baixa sozinho, sem login. Música baixa só letra, cifra, tom e tempo; a configuração pronta (preset) vem só quando você montar a playlist e pedir. Depois de importar, fica guardado neste aparelho e funciona sem internet.</p>
   <div class="row"><button class="pri" ${drive.busy||drive.importing?"disabled":""} onclick="driveRefresh()">${drive.busy?"Lendo…":"Atualizar lista"}</button>
   ${drive.items.length?`<button class="pri" ${drive.importing?"disabled":""} onclick="driveImportSelected()">Importar selecionados (${drive.selected.size})</button>`:""}
   ${drive.importing?`<button class="warn" onclick="driveStop()">Parar</button>`:""}</div>
@@ -1320,11 +1302,7 @@ function driveSectionHtml(){
 
 
 
-/* ============ busca de música: Drive primeiro, internet depois ============
-   Ao pesquisar, consulta o índice da biblioteca (Músicas/Presets).
-   Se já estiver lá, importa a música presetada pronta pela prévia seletiva
-   existente (só dependências que faltam, visíveis/desmarcáveis, nada
-   automático). Internet/colar cifra é alternativa recolhida. */
+/* ============ busca de música: aparelho primeiro, biblioteca depois ============ */
 let songSearch={q:"",status:"",busy:false,searched:false,error:"",results:[],local:[],indexAt:0,fromCache:false};
 function driveCatalogFromIndex(j){
   const entries=[];
@@ -1386,13 +1364,83 @@ async function fetchDriveIndex(force){
     throw e;
   }
 }
+/* Regra nova (Pablo, 30/12/2026): pesquisar primeiro neste aparelho;
+   só se não achar, procurar na biblioteca. Baixar a música traz só
+   letra, cifra, tom e tempo — preset nenhum. Preset só quando montar
+   a playlist e pedir. Versão nova na biblioteca avisa, nunca troca
+   a edição da pessoa sem ela escolher. */
+let playlistPresetFetch={};
+function songUpdateInfo(s){return s&&s.updateAvailable&&s.updateAvailable.updatedAt&&s.updateDismissedFor!==s.updateAvailable.updatedAt?s.updateAvailable:null}
+function updateBadgeHtml(s){const u=songUpdateInfo(s);if(!u)return"";
+  return `<div class="mut">🔔 Tem versão nova desta música na biblioteca. <button class="small pri" onclick="updateSongFromDrive('${s.id}')">Atualizar</button> <button class="small" onclick="keepMySongEdition('${s.id}')">Manter minha edição</button></div>`}
+async function keepMySongEdition(id){const s=songById(id);if(!s)return;
+  if(s.updateAvailable)s.updateDismissedFor=s.updateAvailable.updatedAt;
+  s.updateAvailable=null;await save();toast("Mantida a tua edição ✓");render()}
+async function checkSongUpdates(force){
+  if(navigator.onLine===false&&!force)return;
+  try{
+    const got=await fetchDriveIndex(!!force);
+    const catalog=driveCatalogFromIndex(got.index);let changed=false;
+    for(const s of S.songs){
+      if(!s.driveKey&&!s.driveFile)continue;
+      const e=catalog.find(x=>(s.driveKey&&x.key===s.driveKey)||(s.driveFile&&x.file===s.driveFile));
+      if(!e)continue;
+      const newer=(e.updatedAt&&s.driveUpdatedAt&&e.updatedAt>s.driveUpdatedAt)||
+        (e.sizeBytes&&s.driveSize&&e.sizeBytes!==s.driveSize&&e.updatedAt&&e.updatedAt!==s.driveUpdatedAt);
+      if(newer&&s.updateDismissedFor!==e.updatedAt){
+        if(!s.updateAvailable||s.updateAvailable.updatedAt!==e.updatedAt){
+          s.updateAvailable={updatedAt:e.updatedAt,sizeBytes:e.sizeBytes,file:e.file,presetCount:e.presetCount};changed=true}
+      }else if(s.updateAvailable&&e.updatedAt===s.driveUpdatedAt){s.updateAvailable=null;changed=true}
+    }
+    if(changed){await save();render()}
+  }catch(e){}
+}
+async function driveSongItemFor(found){
+  if(!drive.items.length)await driveRefresh();
+  return drive.items.find(i=>i.type==="song"&&((found.file&&i.file===found.file)||i.key===found.key||
+    (tagKey(i.title||i.name)===tagKey(found.title)&&tagKey(i.artist)===tagKey(found.artist))))||null;
+}
+async function downloadSongOnly(found){
+  const item=await driveSongItemFor(found);
+  if(!item)throw new Error("A música apareceu na lista, mas não achei o arquivo dela. Atualize a lista e tente de novo.");
+  const f=await driveDownloadFile(item.files[0],item.name,0,1);
+  const j=JSON.parse(await f.text());
+  if(j.format!=="musicas-e-pads-preset-song")throw new Error("Este arquivo de música não veio válido.");
+  const msg=await applyMusicaJson(j,{...item,presetCount:found.presetCount??item.presetCount},{songOnly:true});
+  const sj=j.song||{};
+  const song=driveExisting(item)||S.songs.find(x=>tagKey(x.title)===tagKey(sj.title)&&tagKey(x.artist)===tagKey(sj.artist))||null;
+  return{song,msg,item};
+}
+async function updateSongFromDrive(id){
+  const s=songById(id);if(!s)return;
+  toast("Baixando a versão nova…");
+  try{
+    const r=await downloadSongOnly({file:s.driveFile,key:s.driveKey,title:s.title,artist:s.artist,
+      presetCount:s.updateAvailable?s.updateAvailable.presetCount:s.drivePresetCount});
+    toast("Música atualizada ✓ Playlists e presets teus ficaram como estavam.");
+  }catch(e){toast("⚠️ "+e.message)}
+  render();
+}
+function addLocalSongToPlaylist(songId){
+  const p=S.playlists.find(x=>x.id===editPlaylistId),s=songById(songId);
+  if(!p||!s)return;
+  if(p.items.some(it=>it.songId===songId)){toast("Essa música já está nesta playlist.");return}
+  p.items.push(Object.assign({songId,presetId:"",presetName:""},defaultConfig(s)));
+  save();toast("Música adicionada à playlist ✓");render();
+}
 async function searchSongDriveFirst(force){
   const q=String(songSearch.q||"").trim();
   if(!q){toast("Digite o nome da música, artista ou tag.");return}
   if(songSearch.busy)return;
-  songSearch.busy=true;songSearch.searched=false;songSearch.error="";
   songSearch.local=S.songs.filter(s=>driveSearchMatches({title:s.title,artist:s.artist,musicalKey:s.key,tags:songTags(s),presets:presetsOf(s.id)},q));
-  songSearch.status="Pesquisando primeiro no Drive…";render();
+  songSearch.error="";
+  if(songSearch.local.length&&!force){
+    songSearch.results=[];songSearch.searched=true;songSearch.busy=false;
+    songSearch.status="Achei neste aparelho — nem precisei procurar na biblioteca.";
+    render();return;
+  }
+  songSearch.busy=true;songSearch.searched=false;
+  songSearch.status=songSearch.local.length?"Procurando também na biblioteca…":"Não tem neste aparelho. Procurando na biblioteca…";render();
   try{
     const got=await fetchDriveIndex(!!force);
     const catalog=driveCatalogFromIndex(got.index);
@@ -1400,29 +1448,103 @@ async function searchSongDriveFirst(force){
       .sort((a,b)=>driveSearchRank(a,q)-driveSearchRank(b,q)||a.title.localeCompare(b.title)).slice(0,30);
     songSearch.indexAt=got.fetchedAt;songSearch.fromCache=got.fromCache;
     songSearch.status=songSearch.results.length
-      ?"Achei no Drive: importe a música já presetada, sem precisar buscar letra e cifra na internet."
-      :"Não achei essa música no Drive ainda. Abaixo ficam as alternativas: buscar na internet, colar link ou colar a cifra.";
-    if(got.stale)songSearch.status+=" ⚠️ Não consegui atualizar agora"+(got.error?" ("+got.error+")":"")+
-      "; usando o índice guardado de "+new Date(got.fetchedAt).toLocaleString("pt-BR")+", que pode estar desatualizado.";
-    else if(got.fromCache)songSearch.status+=" Índice do Drive guardado às "+new Date(got.fetchedAt).toLocaleTimeString("pt-BR")+".";
+      ?"Achei na biblioteca. Baixar traz só a música: letra, cifra, tom e tempo."
+      :"Não achei essa música na biblioteca ainda. Abaixo ficam as alternativas: buscar na internet, colar link ou colar a cifra.";
+    if(got.stale)songSearch.status+=" ⚠️ Não consegui atualizar a lista agora; usando a guardada de "+
+      new Date(got.fetchedAt).toLocaleString("pt-BR")+", que pode estar desatualizada.";
   }catch(e){
     songSearch.results=[];songSearch.error=e.message||String(e);
-    songSearch.status="⚠️ Não consegui consultar o Drive agora: "+songSearch.error+
-      " Você ainda pode buscar na internet, colar link ou colar a cifra abaixo.";
+    songSearch.status="⚠️ Não consegui consultar a biblioteca agora. Você ainda pode buscar na internet, colar link ou colar a cifra abaixo.";
   }
   songSearch.busy=false;songSearch.searched=true;render();
 }
 async function importDriveSearchResult(idx){
-  const found=songSearch.results[idx];if(!found)return;
-  tab="importar";openSongId=null;editPlaylistId=null;render();
-  await driveRefresh();
-  const item=drive.items.find(i=>i.type==="song"&&((found.file&&i.file===found.file)||i.key===found.key||
-    (tagKey(i.title||i.name)===tagKey(found.title)&&tagKey(i.artist)===tagKey(found.artist))));
-  if(!item){drive.status="⚠️ A música apareceu no índice, mas não achei o arquivo na pasta Músicas. Atualize a lista e confira se a exportação terminou.";render();return}
-  drive.selected=new Set([item.key]);
-  for(const dep of item.dependencies||[]){const di=driveDepItem(dep);if(di&&dep.needed!==false&&!depLocal(dep))drive.selected.add(di.key)}
+  const found=songSearch.results[idx];if(!found||songSearch.busy)return;
+  songSearch.busy=true;songSearch.status="Baixando só a música…";render();
+  try{
+    const r=await downloadSongOnly(found);
+    songSearch.status=r.msg;
+    songSearch.local=S.songs.filter(s=>r.song&&s.id===r.song.id);
+    if(editPlaylistId&&r.song){
+      const p=S.playlists.find(x=>x.id===editPlaylistId);
+      if(p&&!p.items.some(it=>it.songId===r.song.id)){
+        p.items.push(Object.assign({songId:r.song.id,presetId:"",presetName:""},defaultConfig(r.song)));
+        await save();songSearch.status+=" Já entrou nesta playlist.";
+      }
+    }
+    toast("Música baixada ✓");
+  }catch(e){songSearch.status="⚠️ "+e.message}
+  songSearch.busy=false;songSearch.searched=true;render();
+}
+/* Preset: só aqui, montando a playlist e pedindo. Lista os presets
+   da música na biblioteca; baixar traz o escolhido e só o que falta
+   para ele tocar (pad, loop, kit, áudios de slot). */
+function playlistPresetFetchHtml(pid,i,s){
+  const st=playlistPresetFetch[pid+":"+i];
+  return `<div class="row" style="margin-top:6px"><button class="small" ${st&&st.busy?"disabled":""} onclick="fetchPresetsForPlaylistItem('${pid}',${i})">${st&&st.busy?"Procurando…":"Buscar preset na biblioteca"}</button></div>
+  ${st&&st.status?`<p class="mut">${esc(st.status)}</p>`:""}
+  ${st&&st.options?st.options.map((o,oi)=>`<div class="song"><div style="min-width:0"><b>${esc(o.name)}</b><div class="mut">${o.bpm?o.bpm+" BPM":""}${o.key?" · Tom "+esc(o.key):""}${o.deps&&o.deps.length?" · junto: "+esc(o.deps.join(", ")):""}</div></div><button class="pri" ${st.busy?"disabled":""} onclick="downloadPresetForPlaylistItem('${pid}',${i},${oi})">Baixar e aplicar</button></div>`).join(""):""}`;
+}
+async function fetchPresetsForPlaylistItem(pid,i){
+  const p=S.playlists.find(x=>x.id===pid),it=p&&p.items[i],s=it&&songById(it.songId);
+  if(!s)return;
+  const key=pid+":"+i;
+  playlistPresetFetch[key]={busy:true,status:"Procurando a configuração pronta desta música…"};render();
+  try{
+    const got=await fetchDriveIndex(false);
+    const catalog=driveCatalogFromIndex(got.index);
+    const found=catalog.find(x=>(s.driveFile&&x.file===s.driveFile)||(s.driveKey&&x.key===s.driveKey)||
+      (tagKey(x.title)===tagKey(s.title)&&(!x.artist||tagKey(x.artist)===tagKey(s.artist))));
+    if(!found||!found.presetCount){
+      playlistPresetFetch[key]={busy:false,status:"Não achei configuração pronta para esta música na biblioteca. Dá para configurar aqui na playlist e salvar como preset teu."};
+      render();return;
+    }
+    const item=await driveSongItemFor(found);
+    if(!item)throw new Error("Não achei o arquivo desta música na biblioteca.");
+    const f=await driveDownloadFile(item.files[0],item.name,0,1);
+    const j=JSON.parse(await f.text());
+    const presets=j.presets||[];
+    if(!presets.length){
+      playlistPresetFetch[key]={busy:false,status:"Esta música ainda não tem configuração pronta na biblioteca."};render();return;
+    }
+    playlistPresetFetch[key]={busy:false,fullPresets:presets,
+      status:"Escolha a configuração. Baixar traz ela e só o que falta neste aparelho para tocar.",
+      options:presets.map(pr=>({name:pr.name||"Preset",bpm:pr.bpm||0,key:pr.key||"",
+        deps:songDepsOf({presets:[pr]}).filter(d=>d.needed!==false&&!depLocal(d)).map(d=>d.name)}))};
+  }catch(e){playlistPresetFetch[key]={busy:false,status:"⚠️ "+e.message}}
   render();
-  await driveImportSelected(); // abre a prévia; confirmação continua manual
+}
+async function downloadPresetForPlaylistItem(pid,i,oi){
+  const p=S.playlists.find(x=>x.id===pid),it=p&&p.items[i],s=it&&songById(it.songId);
+  const key=pid+":"+i,st=playlistPresetFetch[key];
+  if(!s||!st||!st.fullPresets||!st.fullPresets[oi]||st.busy)return;
+  const pr=st.fullPresets[oi];
+  st.busy=true;st.status="Baixando a configuração e só o que falta…";render();
+  try{
+    const deps=songDepsOf({presets:[pr]}).filter(d=>d.needed!==false&&!depLocal(d));
+    if(deps.length&&!drive.items.length)await driveRefresh();
+    const msgs=[];
+    for(const dep of deps){
+      const di=driveDepItem(dep);
+      if(!di){msgs.push("não achei "+dep.name+" na biblioteca");continue}
+      const files=[];
+      for(let fi=0;fi<di.files.length;fi++)files.push(await driveDownloadFile(di.files[fi],di.name,fi,di.files.length));
+      const ex=driveExisting(di);
+      const meta={driveKey:di.key,updatedAt:di.updatedAt,sizeBytes:di.sizeBytes,existingId:ex?ex.id:""};
+      if(di.type==="pad")msgs.push(await importPadPack(files,meta));
+      else if(di.type==="loop")msgs.push(await importLoopPack(files[0],meta));
+      else if(di.type==="slot")msgs.push(await importSlotAudioFile(files[0],{...meta,name:di.name}));
+      else msgs.push(await importKit(files[0],meta));
+      drive.selected.delete(di.key);
+    }
+    const cfg=musicaPresetConfig(pr,s);
+    let preset=presetsOf(s.id).find(x=>x.name.toLowerCase()===String(pr.name||"Preset").toLowerCase());
+    if(preset){preset.config=cfg;preset.updatedAt=Date.now()}
+    else preset=createPreset(s.id,pr.name||"Preset",cfg,pr.tags);
+    await save();
+    playlistPresetFetch[key]={busy:false,status:"Configuração “"+preset.name+"” baixada e aplicada ✓"+(msgs.length?" Junto veio: "+msgs.join(" · "):"")};
+    applyPresetToItem(pid,i,preset.id);
+  }catch(e){st.busy=false;st.status="⚠️ "+e.message;render()}
 }
 function openExternalSearch(){
   const q=encodeURIComponent((songSearch.q||"")+" cifra");
@@ -1435,21 +1557,26 @@ function openPastedLink(){
   if(window.AndroidShare&&AndroidShare.openUrl)AndroidShare.openUrl(url);else window.open(url,"_blank");
 }
 function songSearchHtml(){
-  const local=songSearch.local.map(s=>`<div class="song"><div style="min-width:0"><b>${esc(s.title)}</b> ${tagChipsHtml(songTags(s),2)}<div class="mut">Já neste aparelho · ${esc(s.artist||"")} · Tom ${esc(s.key)}</div></div><button onclick="openSongId='${s.id}';songMode='letra';songSemi=0;tab='inicio';editPlaylistId=null;render()">Abrir</button></div>`).join("");
+  const local=songSearch.local.map(s=>`<div class="song"><div style="min-width:0"><b>${esc(s.title)}</b> ${tagChipsHtml(songTags(s),2)}<div class="mut">Já neste aparelho · ${esc(s.artist||"")} · Tom ${esc(s.key)}${s.bpm?" · "+s.bpm+" BPM":""}</div>${updateBadgeHtml(s)}</div>${editPlaylistId?`<button class="pri" onclick="addLocalSongToPlaylist('${s.id}')">Adicionar à playlist</button>`:`<button onclick="openSongId='${s.id}';songMode='letra';songSemi=0;tab='inicio';editPlaylistId=null;render()">Abrir</button>`}</div>`).join("");
   const results=songSearch.results.map((i,idx)=>{
-    const ex=S.songs.some(s=>tagKey(s.title)===tagKey(i.title)&&(!i.artist||tagKey(s.artist)===tagKey(i.artist)));
-    return `<div class="song"><div style="min-width:0"><b>${esc(i.title)}</b> ${tagChipsHtml(i.tags,2)}${ex?'<span class="badge ok">já importado</span>':""}<div class="mut tagline">${esc(i.artist||"")}${i.musicalKey?" · Tom "+esc(i.musicalKey):""}${i.bpm?" · "+i.bpm+" BPM":""} · ${i.presetCount} preset(s)${i.complete?" · completo":""}</div></div><button class="pri" onclick="importDriveSearchResult(${idx})">Importar do Drive</button></div>`}).join("");
+    const ex=S.songs.find(s=>(s.driveFile&&i.file&&s.driveFile===i.file)||(s.driveKey&&s.driveKey===i.key)||(tagKey(s.title)===tagKey(i.title)&&(!i.artist||tagKey(s.artist)===tagKey(i.artist))));
+    const newer=ex&&i.updatedAt&&ex.driveUpdatedAt&&i.updatedAt>ex.driveUpdatedAt&&ex.updateDismissedFor!==i.updatedAt;
+    const btn=newer?`<button class="pri" ${songSearch.busy?"disabled":""} onclick="importDriveSearchResult(${idx})">Atualizar música</button>`
+      :ex?(editPlaylistId?`<button class="pri" onclick="addLocalSongToPlaylist('${ex.id}')">Adicionar à playlist</button>`
+        :`<button onclick="openSongId='${ex.id}';songMode='letra';songSemi=0;tab='inicio';editPlaylistId=null;render()">Abrir</button>`)
+      :`<button class="pri" ${songSearch.busy?"disabled":""} onclick="importDriveSearchResult(${idx})">Baixar música</button>`;
+    return `<div class="song"><div style="min-width:0"><b>${esc(i.title)}</b> ${tagChipsHtml(i.tags,2)}${newer?'<span class="badge up">tem versão nova</span>':ex?'<span class="badge ok">já neste aparelho</span>':""}<div class="mut tagline">${esc(i.artist||"")}${i.musicalKey?" · Tom "+esc(i.musicalKey):""}${i.bpm?" · "+i.bpm+" BPM":""}${i.presetCount?" · tem configuração pronta para buscar ao montar a playlist":""}</div>${ex?updateBadgeHtml(ex):""}</div>${btn}</div>`}).join("");
   const fallback=`<div class="row"><button onclick="openExternalSearch()">Buscar na internet</button></div>
     <label>Colar link da cifra</label><div class="row"><input id="songPasteLink" type="url" placeholder="https://…" style="flex:1"><button onclick="openPastedLink()">Abrir link</button></div>
     <p class="mut">Depois de achar a letra/cifra, cole no formulário “Adicionar música” (tablatura é removida sozinha).</p>`;
   return `<div class="card"><h2>Buscar música</h2>
-  <p class="mut">Pesquisa <b>primeiro no Drive</b>: se a música já estiver lá presetada, você importa pronta. Só vai para a internet se não tiver.</p>
+  <p class="mut">Primeiro procuro <b>neste aparelho</b>. Se não tiver, procuro na biblioteca e baixo só a música — letra, cifra, tom e tempo. A configuração pronta (preset) vem só quando você montar a playlist e pedir.</p>
   <div class="row"><input placeholder="Nome, artista ou tag" value="${esc(songSearch.q)}" style="flex:1" oninput="songSearch.q=this.value" onkeydown="if(event.key==='Enter')searchSongDriveFirst(false)">
   <button class="pri" ${songSearch.busy?"disabled":""} onclick="searchSongDriveFirst(false)">${songSearch.busy?"Pesquisando…":"Pesquisar"}</button>
-  <button class="small" ${songSearch.busy?"disabled":""} onclick="searchSongDriveFirst(true)" title="Atualizar índice do Drive">↻ Índice</button></div>
+  <button class="small" ${songSearch.busy?"disabled":""} onclick="searchSongDriveFirst(true)" title="Procurar também na biblioteca">Biblioteca</button></div>
   ${songSearch.status?`<p class="mut">${esc(songSearch.status)}</p>`:""}
   ${songSearch.searched?local+results:""}
-  ${songSearch.searched&&songSearch.results.length?collap("busca-internet","Buscar na internet mesmo assim",fallback,false)
+  ${songSearch.searched&&(songSearch.local.length||songSearch.results.length)?collap("busca-internet","Buscar na internet mesmo assim",fallback,false)
     :songSearch.searched?`<h3>Alternativas</h3>${fallback}`:""}
   </div>`;
 }
@@ -1520,9 +1647,9 @@ function filteredSongs(){const q=tagKey(libQuery);
 function toggleSongTag(id,enc){const s=songById(id);if(!s)return;const tag=decodeURIComponent(enc);
   const cur=songTags(s),i=cur.findIndex(t=>tagKey(t)===tagKey(tag));
   if(i>=0)cur.splice(i,1);else cur.push(tag);
-  s.tags=normalizeTags(cur);s.tagsEdited=true;save();render()}
+  s.tags=normalizeTags(cur);s.tagsEdited=true;s.localEditedAt=Date.now();save();render()}
 function addCustomSongTag(id){const inp=$("#customTag-"+id);const v=inp&&inp.value.trim();if(!v)return;
-  const s=songById(id);s.tags=mergeTags(s.tags,v);s.tagsEdited=true;save();render()}
+  const s=songById(id);s.tags=mergeTags(s.tags,v);s.tagsEdited=true;s.localEditedAt=Date.now();save();render()}
 function togglePresetTag(id,enc){const pr=presetById(id);if(!pr)return;const tag=decodeURIComponent(enc);
   const cur=presetOwnTags(pr).length?presetOwnTags(pr):presetTags(pr);
   const i=cur.findIndex(t=>tagKey(t)===tagKey(tag));
@@ -1644,7 +1771,7 @@ function slotExportObject(cfg,complete){
       audioIncluded:complete?!!slotAudioId(sl):(sl.audioIncluded==null?false:sl.audioIncluded),
       missing:!slotAudioId(sl),missingAudio:!slotAudioId(sl)}}
   return out}
-function defaultConfig(song){return{key:song?song.key:"C",bpm:0,padPackId:"",loopPackId:"",kitId:"",loopA:"",loopB:"",loopIntro:"",loopFill:"",loopFill2:"",loopEnd:"",introRepeats:1,fillRepeats:1,fill2Repeats:1,seqDelay:5,seqEntry:"intro",seqWithPad:true,audioSlots:defaultAudioSlots(),marks:{markA:"",markB:"",markIntro:"",markFill:"",markFill2:"",markEnd:""}}}
+function defaultConfig(song){return{key:song?song.key:"C",bpm:song&&song.bpm?+song.bpm:0,padPackId:"",loopPackId:"",kitId:"",loopA:"",loopB:"",loopIntro:"",loopFill:"",loopFill2:"",loopEnd:"",introRepeats:1,fillRepeats:1,fill2Repeats:1,seqDelay:5,seqEntry:"intro",seqWithPad:true,audioSlots:defaultAudioSlots(),marks:{markA:"",markB:"",markIntro:"",markFill:"",markFill2:"",markEnd:""}}}
 function normalizeConfig(c,song){const d=defaultConfig(song),o={};c=c||{};for(const f of CONFIG_FIELDS)o[f]=c[f]!=null?c[f]:d[f];
   o.bpm=+o.bpm||0;o.introRepeats=Math.max(1,+o.introRepeats||1);o.fillRepeats=Math.max(1,+o.fillRepeats||1);o.fill2Repeats=Math.max(1,+o.fill2Repeats||1);
   o.seqDelay=o.seqDelay==null?5:Math.max(0,+o.seqDelay||0);o.seqWithPad=o.seqWithPad!==false;
@@ -2437,7 +2564,7 @@ const ONB_STEPS=[
  {icon:"doisDedos",title:"Dois dedos e tu segues tocando",body:"Com <b>dois dedos para cima ou para baixo</b>, a letra desce contigo. Com <b>dois dedos para o lado</b>, passas para a próxima música sem tirar as mãos do momento.",hint:"Um toque curto na letra deixa só ela na tela; toca de novo para os botões voltarem."},
  {icon:"preset",title:"Música pronta para o culto",body:"Deixa cada música do teu jeito — <b>tom, andamento, pad e bateria</b> — e guarda essa configuração pronta. No próximo culto, é só escolher e tocar. Se quiseres, sons de entrada, virada e final entram junto, no tempo da música.",hint:"A mesma música pode ter um jeito para abertura e outro, mais calmo, para a santa ceia."},
  {icon:"capo",title:"Subiu o tom? Acompanha",body:"A voz pediu outro tom na hora? Toca em <b>−</b> ou <b>+</b>, como um <b>capotraste</b>: os acordes e o pad acompanham, sem parar a música.",hint:"Para voltar ao tom combinado, toca no botão de retorno."},
- {icon:"importar",title:"Baixa a música já pronta",body:"Procura pelo nome e baixa da <b>biblioteca</b> só o que quiseres, já com letra, acordes e acompanhamento. Depois ela fica no aparelho, pronta para o culto mesmo sem internet.",hint:"O essencial já veio no pacote inicial; procura por momento também: abertura, oferta, santa ceia, avivamento…"}];
+ {icon:"importar",title:"Baixa a música rapidinho",body:"Procura pelo nome: primeiro no teu aparelho, depois na <b>biblioteca</b>. Baixar traz só a música — <b>letra, acordes, tom e tempo</b>. A configuração pronta vem depois, quando montares a playlist e pedires. E se sair versão nova da música, o app avisa e tu escolhes: atualizar ou manter a tua edição.",hint:"O essencial já veio no pacote inicial; procura por momento também: abertura, oferta, santa ceia, avivamento…"}];
 let onbIdx=0;
 function onbSeen(){return !!(S.settings&&S.settings.onboardingSeen)}
 function showOnboarding(replay){
@@ -2499,8 +2626,8 @@ function vInicio(){
   <div class="card"><h2>Acervo (${filteredSongs().length}${filteredSongs().length!==S.songs.length?" de "+S.songs.length:""})</h2>
     ${collap("acervo-filtro",'Buscar e filtrar por tags'+(libTagFilter.length?' <span class="cnt">('+libTagFilter.length+' ativa'+(libTagFilter.length>1?"s":"")+')</span>':""),
       '<input placeholder="Buscar título, artista ou tag" value="'+esc(libQuery)+'" onchange="libQuery=this.value;render()">'+tagFilterHtml("lib",libTagFilter),false)}
-    ${filteredSongs().map(s=>{const bpm=(presetsOf(s.id).find(pr=>pr.config&&pr.config.bpm)||{}).config?.bpm;
-      return `<div class="song"><div style="min-width:0"><b>${esc(s.title)}</b> ${tagChipsHtml(songTags(s),2)}<div class="mut tagline">${esc(s.artist||"")} · Tom ${esc(s.key)}${bpm?" · "+bpm+" BPM":""}</div></div>
+    ${filteredSongs().map(s=>{const bpm=s.bpm||(presetsOf(s.id).find(pr=>pr.config&&pr.config.bpm)||{}).config?.bpm;
+      return `<div class="song"><div style="min-width:0"><b>${esc(s.title)}</b> ${tagChipsHtml(songTags(s),2)}<div class="mut tagline">${esc(s.artist||"")} · Tom ${esc(s.key)}${bpm?" · "+bpm+" BPM":""}</div>${updateBadgeHtml(s)}</div>
       <div class="row" style="flex:none"><button class="pri" onclick="togglePadSong('${s.id}')">▶ Pad</button><button onclick="openSongId='${s.id}';songMode='letra';songSemi=0;render()">Abrir</button></div></div>`}).join("")||'<p class="mut">Nenhuma música bate com a busca/filtro.</p>'}</div>
   <div class="card">${collap("add-musica","Adicionar música",`
     <label>Título</label><input id="nsTitle" placeholder="Ex.: Bondade de Deus">
@@ -2527,7 +2654,7 @@ function vSong(){
     <div class="row" style="justify-content:space-between"><button onclick="openSongId=null;render()">← Voltar</button>
     <div class="row"><button class="${songMode==="letra"?"on":""}" onclick="songMode='letra';render()">Só letra</button>
     <button class="${songMode==="cifra"?"on":""}" onclick="songMode='cifra';render()">Cifra</button></div></div>
-    <h2 style="margin-top:12px">${esc(s.title)}</h2><div class="mut">${esc(s.artist||"")} · Tom ${esc(key)}</div>
+    <h2 style="margin-top:12px">${esc(s.title)}</h2><div class="mut">${esc(s.artist||"")} · Tom ${esc(key)}${s.bpm?" · "+s.bpm+" BPM":""}</div>${updateBadgeHtml(s)}
     <div class="row" style="margin:10px 0"><button class="pri" onclick="togglePadKey('${key}')">▶ Pad ${esc(key)}</button>
     <button onclick="songSemi--;render()">− meio tom</button><button onclick="songSemi++;render()">+ meio tom</button>
     <button onclick="S.settings.font=Math.max(14,S.settings.font-1);save();render()">A−</button>
@@ -2561,6 +2688,7 @@ function vPlaylistEdit(){
         <button class="small" onclick="detachPreset('${p.id}',${i})">Desvincular</button></div>`
         :`<p class="mut">✓ Preset “${esc(pr.name)}” aplicado (configuração copiada para esta playlist).</p>`)
         :(list.length?"":'<p class="mut">Esta música ainda não tem preset. Configure abaixo e salve como preset para reusar.</p>')}
+      ${playlistPresetFetchHtml(p.id,i,s)}
       ${collap("plitem-"+p.id+"-"+i,"Configuração (tom, BPM, pad, loop, kit)",configFormHtml(it,`itSet('${p.id}',${i},`,`itMark('${p.id}',${i},`,'item:'+p.id+':'+i),false)}
       <div class="row"><button class="small pri" onclick="saveItemAsPreset('${p.id}',${i})">Salvar como preset</button>
       <button class="small" onclick="itMove('${p.id}',${i},-1)">↑</button><button class="small" onclick="itMove('${p.id}',${i},1)">↓</button>
@@ -2805,7 +2933,7 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="["){e.preventDefault();liveTranspose(-1)}
   else if(e.key==="]"){e.preventDefault();liveTranspose(1)}
 });
-(async()=>{await load();render();checkSharedPresetImport();
+(async()=>{await load();render();checkSongUpdates(false);checkSharedPresetImport();
   const starterOk=await starterMaybeAuto();render();
   if(starterOk||!$("#starter").classList.contains("open"))showOnboarding(false)})();
 </script><script src="pwa-bridge.js"></script><script src="link-import.js"></script><div id="pwaInstall" style="display:none;position:fixed;left:12px;right:12px;bottom:104px;z-index:55;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 12px 36px rgba(0,0,0,.28);font-size:15px;line-height:1.45">
