@@ -1,8 +1,8 @@
 {
   "format": "musicas-e-pads-songs",
   "version": 1,
-  "generatedAt": "2026-12-31T22:18:43.335835+00:00",
-  "count": 2114,
+  "generatedAt": "2026-12-31T22:57:30.184336Z",
+  "count": 2115,
   "note": "Músicas só com letra, cifra, tom e tempo. Preset não vem junto: só ao montar a playlist e pedir.",
   "songs": [
     {
@@ -3051,6 +3051,27 @@
     },
     {
       "type": "song",
+      "id": "song:aguas-vivas-adoracao-e-adoradores.musica.json",
+      "file": "aguas-vivas-adoracao-e-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Águas Vivas",
+      "artist": "Adoração e Adoradores",
+      "musicalKey": "D",
+      "bpm": 67,
+      "tags": [
+        "adoração",
+        "intimidade",
+        "cura",
+        "Espírito Santo"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 3542,
+      "sha256": "ad903efb5fc3f8af781498e1dfb395e68f7d5318590a8103006478aa7d6e8966"
+    },
+    {
+      "type": "song",
       "id": "song:aguenta-firme-voices.musica.json",
       "file": "aguenta-firme-voices.musica.json",
       "folder": "Músicas",
@@ -3090,6 +3111,27 @@
       "updatedAt": "2026-12-14T21:11:34.386Z",
       "sizeBytes": 9728,
       "sha256": "107a7787e2f6b32dc7f7c3c3785a2d03a26a5d7384d7c0d2339463b534b23477"
+    },
+    {
+      "type": "song",
+      "id": "song:ainda-existe-uma-cruz-diante-do-trono.musica.json",
+      "file": "ainda-existe-uma-cruz-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Ainda Existe Uma Cruz",
+      "artist": "Diante do Trono",
+      "musicalKey": "Dm",
+      "bpm": 72,
+      "tags": [
+        "consagração",
+        "adoração",
+        "fé",
+        "guerra espiritual"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 5855,
+      "sha256": "892c54301eba8e86772a6e4e5450f44416282650c66725171375a86b57d3fdfa"
     },
     {
       "type": "song",
@@ -3948,6 +3990,29 @@
     },
     {
       "type": "song",
+      "id": "song:altar-brasa-church.musica.json",
+      "file": "altar-brasa-church.musica.json",
+      "folder": "Músicas",
+      "title": "Altar",
+      "artist": "Brasa Church",
+      "musicalKey": "C",
+      "bpm": 71,
+      "tags": [
+        "adoração",
+        "consagração",
+        "entrega",
+        "intimidade",
+        "Espírito Santo",
+        "oferta"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:56:25.486Z",
+      "sizeBytes": 3895,
+      "sha256": "e2ecd40c0c29bc06a225263f8c33e3a289f439d3ecae9e6e20659125231c92ba"
+    },
+    {
+      "type": "song",
       "id": "song:alto-preco-asaph-borba.musica.json",
       "file": "alto-preco-asaph-borba.musica.json",
       "folder": "Músicas",
@@ -4131,6 +4196,27 @@
       "updatedAt": "2026-12-30T23:22:00.545Z",
       "sizeBytes": 1369,
       "sha256": "795033acc12f8f9f4fa5836c181fba7a847c1a1c27ed172accb9ed8cd40b256a"
+    },
+    {
+      "type": "song",
+      "id": "song:amigo-fiel-diante-do-trono.musica.json",
+      "file": "amigo-fiel-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Amigo Fiel",
+      "artist": "Diante do Trono",
+      "musicalKey": "G",
+      "bpm": 70,
+      "tags": [
+        "adoração",
+        "intimidade",
+        "consagração",
+        "Espírito Santo"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 6211,
+      "sha256": "965c977cb1233a929b03ba95b0b6bfb3b8b097af661b742b91d672be3b33c6c8"
     },
     {
       "type": "song",
@@ -5559,6 +5645,27 @@
       "updatedAt": "2026-12-30T23:22:54.097Z",
       "sizeBytes": 4295,
       "sha256": "9450d101e9299887e6a3e023757171feb182cc6e26efadb34ea956782d56312f"
+    },
+    {
+      "type": "song",
+      "id": "song:ate-os-confins-da-terra-adoracao-e-adoradores.musica.json",
+      "file": "ate-os-confins-da-terra-adoracao-e-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Até os Confins da Terra",
+      "artist": "Adoração e Adoradores",
+      "musicalKey": "D",
+      "bpm": 120,
+      "tags": [
+        "adoração",
+        "louvor",
+        "consagração",
+        "celebração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 5379,
+      "sha256": "0b3a7cb9b8893d3e191019fa5b2736327d317bfe2b7f8d0eb05b1e70e7528ee7"
     },
     {
       "type": "song",
@@ -9224,6 +9331,27 @@
       "updatedAt": "2026-12-30T23:41:37.834Z",
       "sizeBytes": 1386,
       "sha256": "b4b222dbc3c150799b67ca0925feb61feece0cfcff8e1cd8e57ef16a7371af7a"
+    },
+    {
+      "type": "song",
+      "id": "song:como-as-aguas-cobrem-o-mar-adoracao-adoradores.musica.json",
+      "file": "como-as-aguas-cobrem-o-mar-adoracao-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Como as Águas Cobrem o Mar",
+      "artist": "Adoração & Adoradores",
+      "musicalKey": "E",
+      "bpm": 72,
+      "tags": [
+        "adoração",
+        "louvor",
+        "avivamento",
+        "volta de Jesus"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 3924,
+      "sha256": "509a2ebcc957fb54da64be6283253f3b071993f60be1788e15b92a4159a8901f"
     },
     {
       "type": "song",
@@ -14058,6 +14186,27 @@
     },
     {
       "type": "song",
+      "id": "song:diante-do-trono-diante-do-trono.musica.json",
+      "file": "diante-do-trono-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Diante do Trono",
+      "artist": "Diante do Trono",
+      "musicalKey": "C",
+      "bpm": 80,
+      "tags": [
+        "adoração",
+        "louvor",
+        "intimidade",
+        "consagração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 5129,
+      "sha256": "9535725531afae78ff2fee10f86b338f44cb0324e5cf31022fa93fa7062ffb52"
+    },
+    {
+      "type": "song",
       "id": "song:dias-de-elias-lauriete.musica.json",
       "file": "dias-de-elias-lauriete.musica.json",
       "folder": "Músicas",
@@ -15575,6 +15724,27 @@
     },
     {
       "type": "song",
+      "id": "song:em-adoracao-diante-do-trono.musica.json",
+      "file": "em-adoracao-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Em Adoração",
+      "artist": "Diante do Trono",
+      "musicalKey": "G",
+      "bpm": 72,
+      "tags": [
+        "adoração",
+        "louvor",
+        "intimidade",
+        "consagração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": true,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 2138,
+      "sha256": "e92154720dddc0407a38ef963d9d8badef767b12c9c0e1fadeab5cea7481d556"
+    },
+    {
+      "type": "song",
       "id": "song:em-cada-lugar-cantor-cristao.musica.json",
       "file": "em-cada-lugar-cantor-cristao.musica.json",
       "folder": "Músicas",
@@ -15611,6 +15781,27 @@
       "updatedAt": "2026-12-30T18:27:58.269Z",
       "sizeBytes": 906,
       "sha256": "161d82549c549dafff51bfa04f2d864192de0b1e7345a0fee5c1794c2cb51715"
+    },
+    {
+      "type": "song",
+      "id": "song:em-espirito-em-verdade-adoracao-e-adoradores.musica.json",
+      "file": "em-espirito-em-verdade-adoracao-e-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Em Espírito Em Verdade",
+      "artist": "Adoração e Adoradores",
+      "musicalKey": "D",
+      "bpm": 63,
+      "tags": [
+        "adoração",
+        "louvor",
+        "intimidade",
+        "consagração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 2646,
+      "sha256": "249e9a08e00a6f28c87b23c442022e9a0134843cc6ad298e331322d461b3b930"
     },
     {
       "type": "song",
@@ -17189,6 +17380,27 @@
     },
     {
       "type": "song",
+      "id": "song:estou-aqui-para-te-louvar-adoracao-adoradores.musica.json",
+      "file": "estou-aqui-para-te-louvar-adoracao-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Estou aqui para Te louvar",
+      "artist": "Adoração & Adoradores",
+      "musicalKey": "A",
+      "bpm": 70,
+      "tags": [
+        "adoração",
+        "louvor",
+        "intimidade",
+        "consagração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 2928,
+      "sha256": "68b34c6b25c72f0ab6a01d270cbdbeb97cfb6fbec288d8d36ab1ef4ca167afb8"
+    },
+    {
+      "type": "song",
       "id": "song:estou-contente-cantor-cristao.musica.json",
       "file": "estou-contente-cantor-cristao.musica.json",
       "folder": "Músicas",
@@ -17413,6 +17625,26 @@
     },
     {
       "type": "song",
+      "id": "song:eterno-amor-diante-do-trono.musica.json",
+      "file": "eterno-amor-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Eterno Amor",
+      "artist": "Diante do Trono",
+      "musicalKey": "D",
+      "bpm": 70,
+      "tags": [
+        "adoração",
+        "intimidade",
+        "consagração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 3449,
+      "sha256": "4e14aeb46e694906f22b7652b78630414b6e06f6d272a94dc8aa15ab359e454c"
+    },
+    {
+      "type": "song",
       "id": "song:eterno-deus-vineyard.musica.json",
       "file": "eterno-deus-vineyard.musica.json",
       "folder": "Músicas",
@@ -17613,6 +17845,27 @@
       "updatedAt": "2026-12-31T00:05:07.774Z",
       "sizeBytes": 4298,
       "sha256": "93b482176aa1bd02debfb14e991a1284d619dd94858bcf9a84cba2647952b096"
+    },
+    {
+      "type": "song",
+      "id": "song:eu-e-a-minha-casa-diante-do-trono.musica.json",
+      "file": "eu-e-a-minha-casa-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Eu e a Minha Casa",
+      "artist": "Diante do Trono",
+      "musicalKey": "D",
+      "bpm": 140,
+      "tags": [
+        "família",
+        "consagração",
+        "louvor",
+        "celebração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 6140,
+      "sha256": "4f3289bb851a25bf0138b88ac2916206f5be0f00983543c877368bd1fc200aac"
     },
     {
       "type": "song",
@@ -18625,6 +18878,27 @@
     },
     {
       "type": "song",
+      "id": "song:eu-sou-teu-adoracao-adoradores.musica.json",
+      "file": "eu-sou-teu-adoracao-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Eu Sou Teu",
+      "artist": "Adoração & Adoradores",
+      "musicalKey": "E",
+      "bpm": 70,
+      "tags": [
+        "adoração",
+        "consagração",
+        "intimidade",
+        "esperança"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:15:49.935Z",
+      "sizeBytes": 3646,
+      "sha256": "e63536061a65f618d8a54e4cf16f01160d8b6602e8881ab739ec5e29448f3e46"
+    },
+    {
+      "type": "song",
       "id": "song:eu-sou-teu-gabriela-rocha-1111.musica.json",
       "file": "eu-sou-teu-gabriela-rocha-1111.musica.json",
       "folder": "Músicas",
@@ -19195,6 +19469,27 @@
     },
     {
       "type": "song",
+      "id": "song:eu-vou-morar-no-ceu-adoracao-adoradores.musica.json",
+      "file": "eu-vou-morar-no-ceu-adoracao-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Eu Vou Morar No Céu",
+      "artist": "Adoração & Adoradores",
+      "musicalKey": "A",
+      "bpm": 130,
+      "tags": [
+        "adoração",
+        "louvor",
+        "celebração",
+        "esperança"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:15:49.935Z",
+      "sizeBytes": 3422,
+      "sha256": "a30a1aa2ceacf73484bcdfca55fd7e2cb4e34a83c9674678d2b5fa13bd0e1067"
+    },
+    {
+      "type": "song",
       "id": "song:eu-vou-passar-pela-cruz-pg.musica.json",
       "file": "eu-vou-passar-pela-cruz-pg.musica.json",
       "folder": "Músicas",
@@ -19758,6 +20053,27 @@
     },
     {
       "type": "song",
+      "id": "song:faz-chover-adoracao-adoradores.musica.json",
+      "file": "faz-chover-adoracao-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Faz Chover",
+      "artist": "Adoração & Adoradores",
+      "musicalKey": "D",
+      "bpm": 72,
+      "tags": [
+        "adoração",
+        "intimidade",
+        "avivamento",
+        "Espírito Santo"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:15:49.935Z",
+      "sizeBytes": 2934,
+      "sha256": "988a7e36e2fc80bc83f5fed42570726fde08c894e43056796ed43242b351c140"
+    },
+    {
+      "type": "song",
       "id": "song:faz-chover-fernandinho.musica.json",
       "file": "faz-chover-fernandinho.musica.json",
       "folder": "Músicas",
@@ -20242,6 +20558,27 @@
     },
     {
       "type": "song",
+      "id": "song:filho-meu-diante-do-trono.musica.json",
+      "file": "filho-meu-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Filho Meu",
+      "artist": "Diante do Trono",
+      "musicalKey": "Ab",
+      "bpm": 72,
+      "tags": [
+        "família",
+        "consagração",
+        "esperança",
+        "fé"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 5005,
+      "sha256": "a5ba6299cf8112c535d0916f6f501bb2a703a4bf6384891414ba3780f1e774f1"
+    },
+    {
+      "type": "song",
       "id": "song:filho-meu-thalles-roberto.musica.json",
       "file": "filho-meu-thalles-roberto.musica.json",
       "folder": "Músicas",
@@ -20576,6 +20913,27 @@
       "updatedAt": "2026-12-31T00:23:07.811Z",
       "sizeBytes": 1941,
       "sha256": "206db5efdeba209eb14dd2166100577aa91a38c7cbb565a6099cbc1e48efd5af"
+    },
+    {
+      "type": "song",
+      "id": "song:fogo-de-deus-adoracao-e-adoradores.musica.json",
+      "file": "fogo-de-deus-adoracao-e-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Fogo de Deus",
+      "artist": "Adoração e Adoradores",
+      "musicalKey": "G",
+      "bpm": 80,
+      "tags": [
+        "adoração",
+        "avivamento",
+        "Espírito Santo",
+        "consagração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 3948,
+      "sha256": "945839ad563ccd91250e541f9baab8558c4f443c36dc47a00562803b11772864"
     },
     {
       "type": "song",
@@ -21057,6 +21415,28 @@
       "updatedAt": "2026-12-31T00:23:49.057Z",
       "sizeBytes": 4710,
       "sha256": "bcf4d351aff04ca4246cdbdac8ac96fc408f4495d0465bed22f08150724244a1"
+    },
+    {
+      "type": "song",
+      "id": "song:geracao-que-danca-adoracao-adoradores.musica.json",
+      "file": "geracao-que-danca-adoracao-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Geração que dança",
+      "artist": "Adoração & Adoradores",
+      "musicalKey": "D",
+      "bpm": 140,
+      "tags": [
+        "celebração",
+        "júbilo",
+        "louvor",
+        "gratidão",
+        "abertura"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 3045,
+      "sha256": "ed774175cacd0bdcddbbb2b4095c5ea2cc221a97b975e934d27442997dc72abf"
     },
     {
       "type": "song",
@@ -23036,6 +23416,27 @@
       "updatedAt": "2026-12-31T00:24:43.162Z",
       "sizeBytes": 936,
       "sha256": "235cc5fd0af87efea48ab5f4ad043abb6bbdfb3db1ebf3321ed9a9bb12513736"
+    },
+    {
+      "type": "song",
+      "id": "song:infinitamente-mais-adoracao-adoradores.musica.json",
+      "file": "infinitamente-mais-adoracao-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Infinitamente Mais",
+      "artist": "Adoração & Adoradores",
+      "musicalKey": "A",
+      "bpm": 59,
+      "tags": [
+        "adoração",
+        "fé",
+        "esperança",
+        "intimidade"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:15:49.935Z",
+      "sizeBytes": 4431,
+      "sha256": "ceebc7840ec5c3dcadd7edc40e748745439fe065369e9b43f51f6ebd0ded942e"
     },
     {
       "type": "song",
@@ -25537,6 +25938,27 @@
     },
     {
       "type": "song",
+      "id": "song:lugares-altos-diante-do-trono.musica.json",
+      "file": "lugares-altos-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Lugares Altos",
+      "artist": "Diante do Trono",
+      "musicalKey": "A",
+      "bpm": 120,
+      "tags": [
+        "louvor",
+        "celebração",
+        "fé",
+        "consagração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 6819,
+      "sha256": "117aaee57988991e45103116f9be607dff06255dfe1beaee9da3c9188e30f9f0"
+    },
+    {
+      "type": "song",
       "id": "song:lugares-altos-renascer-praise.musica.json",
       "file": "lugares-altos-renascer-praise.musica.json",
       "folder": "Músicas",
@@ -28025,6 +28447,27 @@
     },
     {
       "type": "song",
+      "id": "song:milagres-criancas-diante-do-trono.musica.json",
+      "file": "milagres-criancas-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Milagres",
+      "artist": "Crianças Diante do Trono",
+      "musicalKey": "B",
+      "bpm": 130,
+      "tags": [
+        "cura",
+        "fé",
+        "louvor",
+        "júbilo"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 3821,
+      "sha256": "46ed998fd3fab2ef949db7e2b04486639917dd17192d52608d367494a2b71559"
+    },
+    {
+      "type": "song",
       "id": "song:milagres-de-jesus-aline-barros-e-cia.musica.json",
       "file": "milagres-de-jesus-aline-barros-e-cia.musica.json",
       "folder": "Músicas",
@@ -28065,6 +28508,28 @@
       "updatedAt": "2026-12-30T17:34:36.490Z",
       "sizeBytes": 1564,
       "sha256": "f80e35226a290bd4abfe7ee7c3d6c0c7add64ab4f77fd5aad1d9c3179e83b8f2"
+    },
+    {
+      "type": "song",
+      "id": "song:minha-alma-engrandece-ao-senhor-adorado-adoracao-e-adoradores.musica.json",
+      "file": "minha-alma-engrandece-ao-senhor-adorado-adoracao-e-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Minha Alma Engrandece Ao Senhor / Adorado",
+      "artist": "Adoração e Adoradores",
+      "musicalKey": "C",
+      "bpm": 120,
+      "tags": [
+        "adoração",
+        "louvor",
+        "celebração",
+        "gratidão",
+        "Espírito Santo"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 3964,
+      "sha256": "3f4ff527af4b60f67f2e15e8973957941a14dd2287e7137d6bc5a1235670c7cf"
     },
     {
       "type": "song",
@@ -29512,6 +29977,27 @@
     },
     {
       "type": "song",
+      "id": "song:nao-quero-viver-pra-mim-mesmo-adoracao-adoradores.musica.json",
+      "file": "nao-quero-viver-pra-mim-mesmo-adoracao-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Não Quero Viver Pra Mim Mesmo",
+      "artist": "Adoração & Adoradores",
+      "musicalKey": "Am",
+      "bpm": 140,
+      "tags": [
+        "adoração",
+        "consagração",
+        "intimidade",
+        "louvor"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:15:49.935Z",
+      "sizeBytes": 3202,
+      "sha256": "2fff38f5878c609267da8d3840294089d03fe02d51a2a349d18f507b2f45888a"
+    },
+    {
+      "type": "song",
       "id": "song:nao-sei-por-que-cantor-cristao.musica.json",
       "file": "nao-sei-por-que-cantor-cristao.musica.json",
       "folder": "Músicas",
@@ -30604,6 +31090,27 @@
     },
     {
       "type": "song",
+      "id": "song:nosso-deus-e-poderoso-adoracao-adoradores.musica.json",
+      "file": "nosso-deus-e-poderoso-adoracao-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Nosso Deus É Poderoso",
+      "artist": "Adoração & Adoradores",
+      "musicalKey": "A",
+      "bpm": 79,
+      "tags": [
+        "louvor",
+        "celebração",
+        "fé",
+        "esperança"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:15:49.935Z",
+      "sizeBytes": 3331,
+      "sha256": "ca0f8fcd7d741e05d544208a0dff4cc875b1181b73378705891b81cca08e135a"
+    },
+    {
+      "type": "song",
       "id": "song:nosso-deus-e-soberano-comunidade-da-vila-da-penha.musica.json",
       "file": "nosso-deus-e-soberano-comunidade-da-vila-da-penha.musica.json",
       "folder": "Músicas",
@@ -30953,6 +31460,27 @@
       "updatedAt": "2026-12-31T01:03:25.451Z",
       "sizeBytes": 1169,
       "sha256": "24bfc6dfa3d78421793d25037918069b73b2a943b917d63376114a3ae254d3e7"
+    },
+    {
+      "type": "song",
+      "id": "song:o-amor-do-nosso-deus-diante-do-trono.musica.json",
+      "file": "o-amor-do-nosso-deus-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "O Amor do Nosso Deus",
+      "artist": "Diante do Trono",
+      "musicalKey": "D",
+      "bpm": 127,
+      "tags": [
+        "louvor",
+        "celebração",
+        "fé",
+        "esperança"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 6709,
+      "sha256": "37b169d7b4e62c7d36e8f569f024828946cd82146876c3b20a5e4ed2ba83f747"
     },
     {
       "type": "song",
@@ -32879,6 +33407,27 @@
     },
     {
       "type": "song",
+      "id": "song:o-sangue-de-jesus-adoracao-e-adoradores.musica.json",
+      "file": "o-sangue-de-jesus-adoracao-e-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "O Sangue de Jesus",
+      "artist": "Adoração e Adoradores",
+      "musicalKey": "D",
+      "bpm": 72,
+      "tags": [
+        "adoração",
+        "santa ceia",
+        "arrependimento",
+        "consagração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 2748,
+      "sha256": "078fa65b314a5bacf10db01969e889cb98e35b7bea90146207fc9a2a043ad3f4"
+    },
+    {
+      "type": "song",
       "id": "song:o-segredo-do-viver-cantor-cristao.musica.json",
       "file": "o-segredo-do-viver-cantor-cristao.musica.json",
       "folder": "Músicas",
@@ -34275,6 +34824,27 @@
       "updatedAt": "2026-12-31T01:22:32.089Z",
       "sizeBytes": 1403,
       "sha256": "6d6b56380e6ba371c7a416f6249f4c1a35fa0766831f4c310e9507629aba8abd"
+    },
+    {
+      "type": "song",
+      "id": "song:outra-vez-diante-do-trono.musica.json",
+      "file": "outra-vez-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Outra Vez",
+      "artist": "Diante do Trono",
+      "musicalKey": "E",
+      "bpm": 86,
+      "tags": [
+        "adoração",
+        "louvor",
+        "fé",
+        "esperança"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 6533,
+      "sha256": "84d790a26677b914938e71b32697a3cde1b2ed740be3ebdf162c93bae0658065"
     },
     {
       "type": "song",
@@ -35789,6 +36359,26 @@
     },
     {
       "type": "song",
+      "id": "song:poderoso-deus-diante-do-trono.musica.json",
+      "file": "poderoso-deus-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Poderoso Deus",
+      "artist": "Diante do Trono",
+      "musicalKey": "G",
+      "bpm": 65,
+      "tags": [
+        "adoração",
+        "louvor",
+        "intimidade"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 2524,
+      "sha256": "698327f6e3f6258c8aaa6029975dd5861245432610b6f3701c71395bab053505"
+    },
+    {
+      "type": "song",
       "id": "song:poderoso-deus-e-o-que-tua-gloria-fez-comigo-gabriela-rocha.musica.json",
       "file": "poderoso-deus-e-o-que-tua-gloria-fez-comigo-gabriela-rocha.musica.json",
       "folder": "Músicas",
@@ -36096,6 +36686,27 @@
       "updatedAt": "2026-12-31T01:24:06.890Z",
       "sizeBytes": 3562,
       "sha256": "7e35e5db550009a67bed2e81e43b1b0f1bc8f909085d40cb267a39dfd739a421"
+    },
+    {
+      "type": "song",
+      "id": "song:porque-te-amo-diante-do-trono.musica.json",
+      "file": "porque-te-amo-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Porque Te Amo",
+      "artist": "Diante do Trono",
+      "musicalKey": "C",
+      "bpm": 72,
+      "tags": [
+        "adoração",
+        "intimidade",
+        "consagração",
+        "louvor"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 5886,
+      "sha256": "1a7d045d0c127268a820c87c4df270c336c156eb60807bf072d58cf685d1352a"
     },
     {
       "type": "song",
@@ -36465,6 +37076,27 @@
       "updatedAt": "2026-12-31T01:24:14.702Z",
       "sizeBytes": 2383,
       "sha256": "613ae0e87192c313681aaf1bef618f013bceaa3f9f1aae22c2e0e9078d9eeb73"
+    },
+    {
+      "type": "song",
+      "id": "song:pra-sempre-reinara-adoracao-adoradores.musica.json",
+      "file": "pra-sempre-reinara-adoracao-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Pra Sempre Reinará",
+      "artist": "Adoração & Adoradores",
+      "musicalKey": "E",
+      "bpm": 77,
+      "tags": [
+        "adoração",
+        "louvor",
+        "celebração",
+        "júbilo"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 2878,
+      "sha256": "b338f2910363e118138e157f7f76461306da4121a87ce36a3301f898f2607515"
     },
     {
       "type": "song",
@@ -38023,6 +38655,28 @@
     },
     {
       "type": "song",
+      "id": "song:quero-celebrar-diante-do-trono.musica.json",
+      "file": "quero-celebrar-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Quero Celebrar",
+      "artist": "Diante do Trono",
+      "musicalKey": "G",
+      "bpm": 130,
+      "tags": [
+        "celebração",
+        "júbilo",
+        "louvor",
+        "gratidão",
+        "abertura"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 6253,
+      "sha256": "afb95ba19007c8370b0f36f6577d2fc3a6eb5c3f0fdf5d142a61e41c19ffd9c3"
+    },
+    {
+      "type": "song",
       "id": "song:quero-conhecer-jesus-one-ministry.musica.json",
       "file": "quero-conhecer-jesus-one-ministry.musica.json",
       "folder": "Músicas",
@@ -38060,6 +38714,27 @@
       "updatedAt": "2026-12-31T01:42:32.682Z",
       "sizeBytes": 2111,
       "sha256": "2548c3929735baaac1a44c4269ae57682c38af76d39630b7725b9e08ccd9edd1"
+    },
+    {
+      "type": "song",
+      "id": "song:quero-me-apaixonar-diante-do-trono.musica.json",
+      "file": "quero-me-apaixonar-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Quero Me Apaixonar",
+      "artist": "Diante do Trono",
+      "musicalKey": "A",
+      "bpm": 72,
+      "tags": [
+        "adoração",
+        "intimidade",
+        "arrependimento",
+        "consagração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 8700,
+      "sha256": "5a1563820d4aeba4f6b901bacb917970480fe2019ae7e16f342798c2451fb4d3"
     },
     {
       "type": "song",
@@ -38126,6 +38801,26 @@
       "updatedAt": "2026-12-31T01:42:34.481Z",
       "sizeBytes": 3736,
       "sha256": "347a2ee51b40e2e40f2fd6f55010ae28d96a2060e3a28e718c8c5d87e36adf18"
+    },
+    {
+      "type": "song",
+      "id": "song:quero-ser-como-crianca-adoracao-adoradores.musica.json",
+      "file": "quero-ser-como-crianca-adoracao-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Quero Ser Como Criança",
+      "artist": "Adoração & Adoradores",
+      "musicalKey": "G",
+      "bpm": 68,
+      "tags": [
+        "adoração",
+        "intimidade",
+        "consagração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 3075,
+      "sha256": "5233c579faed48e3767365750a4a63cd25901bed7d894f1a40f0178cebcbc01a"
     },
     {
       "type": "song",
@@ -38660,6 +39355,28 @@
     },
     {
       "type": "song",
+      "id": "song:rei-da-gloria-diante-do-trono.musica.json",
+      "file": "rei-da-gloria-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Rei da Glória",
+      "artist": "Diante do Trono",
+      "musicalKey": "Am",
+      "bpm": 136,
+      "tags": [
+        "louvor",
+        "celebração",
+        "júbilo",
+        "guerra espiritual",
+        "abertura"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 4751,
+      "sha256": "977c4175217b1a9bb71fbdbcb9eb72b1660bafdfaaec296662bec34da8e05a36"
+    },
+    {
+      "type": "song",
       "id": "song:rei-da-gloria-igreja-batista-nova-jerusalem.musica.json",
       "file": "rei-da-gloria-igreja-batista-nova-jerusalem.musica.json",
       "folder": "Músicas",
@@ -39071,6 +39788,27 @@
       "updatedAt": "2026-12-31T01:43:07.372Z",
       "sizeBytes": 3613,
       "sha256": "45c06fa71eb82ef8320f2c6420efc3f07b4852b49fb58c859ff295d7c71398c7"
+    },
+    {
+      "type": "song",
+      "id": "song:renova-me-adoracao-adoradores.musica.json",
+      "file": "renova-me-adoracao-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Renova Me",
+      "artist": "Adoração & Adoradores",
+      "musicalKey": "A",
+      "bpm": 80,
+      "tags": [
+        "adoração",
+        "arrependimento",
+        "consagração",
+        "intimidade"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:15:49.935Z",
+      "sizeBytes": 2534,
+      "sha256": "fe96cfea0749257f46569dfc7101c78b628f6213c3466177a960a1df7655f0d4"
     },
     {
       "type": "song",
@@ -42046,6 +42784,27 @@
     },
     {
       "type": "song",
+      "id": "song:te-agradeco-diante-do-trono.musica.json",
+      "file": "te-agradeco-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Te Agradeço",
+      "artist": "Diante do Trono",
+      "musicalKey": "Eb",
+      "bpm": 72,
+      "tags": [
+        "gratidão",
+        "adoração",
+        "louvor",
+        "celebração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 4455,
+      "sha256": "9b726b370de4ed94b977b96ecb0a3d2903fbc013ef02deb26a9dcd7e7773ad55"
+    },
+    {
+      "type": "song",
       "id": "song:te-louvarei-ministerio-apascentar.musica.json",
       "file": "te-louvarei-ministerio-apascentar.musica.json",
       "folder": "Músicas",
@@ -42086,6 +42845,28 @@
       "updatedAt": "2026-12-30T17:36:06.921Z",
       "sizeBytes": 3307,
       "sha256": "6ca9458f8e16b8ba225c92bb9ddf73565856078d50c7460055285501debafc45"
+    },
+    {
+      "type": "song",
+      "id": "song:tempo-de-festa-diante-do-trono.musica.json",
+      "file": "tempo-de-festa-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Tempo de Festa",
+      "artist": "Diante do Trono",
+      "musicalKey": "A",
+      "bpm": 150,
+      "tags": [
+        "celebração",
+        "júbilo",
+        "louvor",
+        "abertura",
+        "gratidão"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 7927,
+      "sha256": "68e6aa4c2bc7ca5f4bb70a530eb8e5f4eda3edfad491845e482af1075696cb40"
     },
     {
       "type": "song",
@@ -42288,6 +43069,27 @@
     },
     {
       "type": "song",
+      "id": "song:toma-o-teu-lugar-diante-do-trono.musica.json",
+      "file": "toma-o-teu-lugar-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Toma o Teu Lugar",
+      "artist": "Diante do Trono",
+      "musicalKey": "G",
+      "bpm": 140,
+      "tags": [
+        "adoração",
+        "louvor",
+        "celebração",
+        "consagração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 5332,
+      "sha256": "1cea921217a8896b0d556aba5a754fc8042eff6abc4eb071452f1f3695c06a8d"
+    },
+    {
+      "type": "song",
       "id": "song:totalmente-teu-fernandinho-ft-luma-elpidio.musica.json",
       "file": "totalmente-teu-fernandinho-ft-luma-elpidio.musica.json",
       "folder": "Músicas",
@@ -42354,6 +43156,28 @@
     },
     {
       "type": "song",
+      "id": "song:tu-es-bom-adoracao-e-adoradores.musica.json",
+      "file": "tu-es-bom-adoracao-e-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Tu És Bom",
+      "artist": "Adoração e Adoradores",
+      "musicalKey": "E",
+      "bpm": 132,
+      "tags": [
+        "adoração",
+        "louvor",
+        "júbilo",
+        "celebração",
+        "gratidão"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 6063,
+      "sha256": "93852b3547649eaa499b298a810255ecded11b99328e64a8aeeecbc98dd36aec"
+    },
+    {
+      "type": "song",
       "id": "song:tu-es-bom-vineyard.musica.json",
       "file": "tu-es-bom-vineyard.musica.json",
       "folder": "Músicas",
@@ -42374,6 +43198,28 @@
       "updatedAt": "2026-12-30T17:36:15.322Z",
       "sizeBytes": 1720,
       "sha256": "f9837317327d35325e0bb1ed4d02296102a3d0a738321838f3c927ad18a19e30"
+    },
+    {
+      "type": "song",
+      "id": "song:tu-es-deus-a-ele-part-o-canto-das-igrejas-e-paulo-cesar-baruk-lucas-evelyn-cortazio.musica.json",
+      "file": "tu-es-deus-a-ele-part-o-canto-das-igrejas-e-paulo-cesar-baruk-lucas-evelyn-cortazio.musica.json",
+      "folder": "Músicas",
+      "title": "Tu És Deus (A Ele) (Part. o Canto Das Igrejas e Paulo César Baruk)",
+      "artist": "Lucas & Evelyn Cortazio",
+      "musicalKey": "C",
+      "bpm": 70,
+      "tags": [
+        "adoração",
+        "louvor",
+        "gratidão",
+        "celebração",
+        "intimidade"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T21:51:58.553Z",
+      "sizeBytes": 4940,
+      "sha256": "442cbc805e0f8811575ed3c79cc62a5e0b2f08c198679744554128fbda284949"
     },
     {
       "type": "song",
@@ -42461,6 +43307,27 @@
     },
     {
       "type": "song",
+      "id": "song:tu-reinas-diante-do-trono.musica.json",
+      "file": "tu-reinas-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Tu Reinas",
+      "artist": "Diante do Trono",
+      "musicalKey": "E",
+      "bpm": 101,
+      "tags": [
+        "adoração",
+        "louvor",
+        "abertura",
+        "celebração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 4520,
+      "sha256": "0f52c288ef74e34b9daace6cebc645dbe9c50952ff6f0b789145cebac22be798"
+    },
+    {
+      "type": "song",
       "id": "song:tua-alegria-isadora-pompeo-e-rebeca-carvalho.musica.json",
       "file": "tua-alegria-isadora-pompeo-e-rebeca-carvalho.musica.json",
       "folder": "Músicas",
@@ -42528,6 +43395,27 @@
       "updatedAt": "2026-12-30T17:36:40.474Z",
       "sizeBytes": 5247,
       "sha256": "360e34084a2394c33d8974211eb9a516843f85a203ed1ec5fbfac62dd4626e42"
+    },
+    {
+      "type": "song",
+      "id": "song:tua-visao-diante-do-trono.musica.json",
+      "file": "tua-visao-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Tua Visão",
+      "artist": "Diante do Trono",
+      "musicalKey": "G",
+      "bpm": 72,
+      "tags": [
+        "adoração",
+        "consagração",
+        "intimidade",
+        "arrependimento"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 5955,
+      "sha256": "d3819f80b6fc9d6de196fa210f28115742198d9feb3c73a682aa7703a3259f45"
     },
     {
       "type": "song",
@@ -42616,6 +43504,27 @@
       "updatedAt": "2026-12-31T02:01:52.652Z",
       "sizeBytes": 3234,
       "sha256": "776a8ae3e70284d4b0b8d0952942a82bec210122dff27dc1b8209b9f55023384"
+    },
+    {
+      "type": "song",
+      "id": "song:tudo-o-que-sou-adoracao-adoradores.musica.json",
+      "file": "tudo-o-que-sou-adoracao-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Tudo o Que Sou",
+      "artist": "Adoração & Adoradores",
+      "musicalKey": "D",
+      "bpm": 67,
+      "tags": [
+        "adoração",
+        "intimidade",
+        "consagração",
+        "fé"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 3143,
+      "sha256": "3bcefa07f470252e982eba938e24ea32377d1b9a9c04715b548699d341198d30"
     },
     {
       "type": "song",
@@ -43037,6 +43946,27 @@
     },
     {
       "type": "song",
+      "id": "song:vestes-de-louvor-diante-do-trono.musica.json",
+      "file": "vestes-de-louvor-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Vestes de Louvor",
+      "artist": "Diante do Trono",
+      "musicalKey": "D",
+      "bpm": 120,
+      "tags": [
+        "louvor",
+        "celebração",
+        "júbilo",
+        "avivamento"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 7576,
+      "sha256": "34e158aef98c59cd41eeadc8a24a2dd07a535849159364c726cb8ab7509c4e5d"
+    },
+    {
+      "type": "song",
       "id": "song:viemos-te-adorar-santa-geracao.musica.json",
       "file": "viemos-te-adorar-santa-geracao.musica.json",
       "folder": "Músicas",
@@ -43055,6 +43985,48 @@
       "updatedAt": "2026-12-30T17:36:52.895Z",
       "sizeBytes": 2747,
       "sha256": "eb954e79788cd9aedfbeb06dc5d85738acba44f62707786277d0e9138e18257d"
+    },
+    {
+      "type": "song",
+      "id": "song:vim-para-adorar-te-adoracao-adoradores.musica.json",
+      "file": "vim-para-adorar-te-adoracao-adoradores.musica.json",
+      "folder": "Músicas",
+      "title": "Vim Para Adorar-Te",
+      "artist": "Adoração & Adoradores",
+      "musicalKey": "E",
+      "bpm": 72,
+      "tags": [
+        "adoração",
+        "louvor",
+        "intimidade",
+        "gratidão"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 6210,
+      "sha256": "20f29dc526fd03214487bead497694139cecbd01cc4df67e456aea97e898e512"
+    },
+    {
+      "type": "song",
+      "id": "song:vim-para-adorar-te-diante-do-trono.musica.json",
+      "file": "vim-para-adorar-te-diante-do-trono.musica.json",
+      "folder": "Músicas",
+      "title": "Vim para adorar-te",
+      "artist": "Diante do Trono",
+      "musicalKey": "E",
+      "bpm": 75,
+      "tags": [
+        "adoração",
+        "louvor",
+        "intimidade",
+        "consagração"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2026-12-31T22:07:32.003Z",
+      "sizeBytes": 3682,
+      "sha256": "996d16b0a6100185a297d19962aa3c1ca03696e8d675bb2c38bd055a4acf21ee"
     },
     {
       "type": "song",
@@ -43235,955 +44207,6 @@
       "updatedAt": "2026-12-30T17:36:57.359Z",
       "sizeBytes": 2254,
       "sha256": "598ad0bc49cfbe779986640d6d028d7aab78c919feac1981d29f7d9c454d9002"
-    },
-    {
-      "type": "song",
-      "id": "song:tu-es-deus-a-ele-part-o-canto-das-igrejas-e-paulo-cesar-baruk-lucas-evelyn-cortazio.musica.json",
-      "file": "tu-es-deus-a-ele-part-o-canto-das-igrejas-e-paulo-cesar-baruk-lucas-evelyn-cortazio.musica.json",
-      "folder": "Músicas",
-      "title": "Tu És Deus (A Ele) (Part. o Canto Das Igrejas e Paulo César Baruk)",
-      "artist": "Lucas & Evelyn Cortazio",
-      "musicalKey": "C",
-      "bpm": 70,
-      "tags": [
-        "adoração",
-        "louvor",
-        "gratidão",
-        "celebração",
-        "intimidade"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T21:51:58.553Z",
-      "sizeBytes": 4940,
-      "sha256": "442cbc805e0f8811575ed3c79cc62a5e0b2f08c198679744554128fbda284949"
-    },
-    {
-      "type": "song",
-      "id": "song:aguas-vivas-adoracao-e-adoradores.musica.json",
-      "file": "aguas-vivas-adoracao-e-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Águas Vivas",
-      "artist": "Adoração e Adoradores",
-      "musicalKey": "D",
-      "bpm": 67,
-      "tags": [
-        "adoração",
-        "intimidade",
-        "cura",
-        "Espírito Santo"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 3542,
-      "sha256": "ad903efb5fc3f8af781498e1dfb395e68f7d5318590a8103006478aa7d6e8966"
-    },
-    {
-      "type": "song",
-      "id": "song:ainda-existe-uma-cruz-diante-do-trono.musica.json",
-      "file": "ainda-existe-uma-cruz-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Ainda Existe Uma Cruz",
-      "artist": "Diante do Trono",
-      "musicalKey": "Dm",
-      "bpm": 72,
-      "tags": [
-        "consagração",
-        "adoração",
-        "fé",
-        "guerra espiritual"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 5855,
-      "sha256": "892c54301eba8e86772a6e4e5450f44416282650c66725171375a86b57d3fdfa"
-    },
-    {
-      "type": "song",
-      "id": "song:amigo-fiel-diante-do-trono.musica.json",
-      "file": "amigo-fiel-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Amigo Fiel",
-      "artist": "Diante do Trono",
-      "musicalKey": "G",
-      "bpm": 70,
-      "tags": [
-        "adoração",
-        "intimidade",
-        "consagração",
-        "Espírito Santo"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 6211,
-      "sha256": "965c977cb1233a929b03ba95b0b6bfb3b8b097af661b742b91d672be3b33c6c8"
-    },
-    {
-      "type": "song",
-      "id": "song:ate-os-confins-da-terra-adoracao-e-adoradores.musica.json",
-      "file": "ate-os-confins-da-terra-adoracao-e-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Até os Confins da Terra",
-      "artist": "Adoração e Adoradores",
-      "musicalKey": "D",
-      "bpm": 120,
-      "tags": [
-        "adoração",
-        "louvor",
-        "consagração",
-        "celebração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 5379,
-      "sha256": "0b3a7cb9b8893d3e191019fa5b2736327d317bfe2b7f8d0eb05b1e70e7528ee7"
-    },
-    {
-      "type": "song",
-      "id": "song:como-as-aguas-cobrem-o-mar-adoracao-adoradores.musica.json",
-      "file": "como-as-aguas-cobrem-o-mar-adoracao-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Como as Águas Cobrem o Mar",
-      "artist": "Adoração & Adoradores",
-      "musicalKey": "E",
-      "bpm": 72,
-      "tags": [
-        "adoração",
-        "louvor",
-        "avivamento",
-        "volta de Jesus"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 3924,
-      "sha256": "509a2ebcc957fb54da64be6283253f3b071993f60be1788e15b92a4159a8901f"
-    },
-    {
-      "type": "song",
-      "id": "song:diante-do-trono-diante-do-trono.musica.json",
-      "file": "diante-do-trono-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Diante do Trono",
-      "artist": "Diante do Trono",
-      "musicalKey": "C",
-      "bpm": 80,
-      "tags": [
-        "adoração",
-        "louvor",
-        "intimidade",
-        "consagração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 5129,
-      "sha256": "9535725531afae78ff2fee10f86b338f44cb0324e5cf31022fa93fa7062ffb52"
-    },
-    {
-      "type": "song",
-      "id": "song:em-adoracao-diante-do-trono.musica.json",
-      "file": "em-adoracao-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Em Adoração",
-      "artist": "Diante do Trono",
-      "musicalKey": "G",
-      "bpm": 72,
-      "tags": [
-        "adoração",
-        "louvor",
-        "intimidade",
-        "consagração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": true,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 2138,
-      "sha256": "e92154720dddc0407a38ef963d9d8badef767b12c9c0e1fadeab5cea7481d556"
-    },
-    {
-      "type": "song",
-      "id": "song:em-espirito-em-verdade-adoracao-e-adoradores.musica.json",
-      "file": "em-espirito-em-verdade-adoracao-e-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Em Espírito Em Verdade",
-      "artist": "Adoração e Adoradores",
-      "musicalKey": "D",
-      "bpm": 63,
-      "tags": [
-        "adoração",
-        "louvor",
-        "intimidade",
-        "consagração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 2646,
-      "sha256": "249e9a08e00a6f28c87b23c442022e9a0134843cc6ad298e331322d461b3b930"
-    },
-    {
-      "type": "song",
-      "id": "song:estou-aqui-para-te-louvar-adoracao-adoradores.musica.json",
-      "file": "estou-aqui-para-te-louvar-adoracao-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Estou aqui para Te louvar",
-      "artist": "Adoração & Adoradores",
-      "musicalKey": "A",
-      "bpm": 70,
-      "tags": [
-        "adoração",
-        "louvor",
-        "intimidade",
-        "consagração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 2928,
-      "sha256": "68b34c6b25c72f0ab6a01d270cbdbeb97cfb6fbec288d8d36ab1ef4ca167afb8"
-    },
-    {
-      "type": "song",
-      "id": "song:eterno-amor-diante-do-trono.musica.json",
-      "file": "eterno-amor-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Eterno Amor",
-      "artist": "Diante do Trono",
-      "musicalKey": "D",
-      "bpm": 70,
-      "tags": [
-        "adoração",
-        "intimidade",
-        "consagração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 3449,
-      "sha256": "4e14aeb46e694906f22b7652b78630414b6e06f6d272a94dc8aa15ab359e454c"
-    },
-    {
-      "type": "song",
-      "id": "song:eu-e-a-minha-casa-diante-do-trono.musica.json",
-      "file": "eu-e-a-minha-casa-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Eu e a Minha Casa",
-      "artist": "Diante do Trono",
-      "musicalKey": "D",
-      "bpm": 140,
-      "tags": [
-        "família",
-        "consagração",
-        "louvor",
-        "celebração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 6140,
-      "sha256": "4f3289bb851a25bf0138b88ac2916206f5be0f00983543c877368bd1fc200aac"
-    },
-    {
-      "type": "song",
-      "id": "song:eu-sou-teu-adoracao-adoradores.musica.json",
-      "file": "eu-sou-teu-adoracao-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Eu Sou Teu",
-      "artist": "Adoração & Adoradores",
-      "musicalKey": "E",
-      "bpm": 70,
-      "tags": [
-        "adoração",
-        "consagração",
-        "intimidade",
-        "esperança"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:15:49.935Z",
-      "sizeBytes": 3646,
-      "sha256": "e63536061a65f618d8a54e4cf16f01160d8b6602e8881ab739ec5e29448f3e46"
-    },
-    {
-      "type": "song",
-      "id": "song:eu-vou-morar-no-ceu-adoracao-adoradores.musica.json",
-      "file": "eu-vou-morar-no-ceu-adoracao-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Eu Vou Morar No Céu",
-      "artist": "Adoração & Adoradores",
-      "musicalKey": "A",
-      "bpm": 130,
-      "tags": [
-        "adoração",
-        "louvor",
-        "celebração",
-        "esperança"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:15:49.935Z",
-      "sizeBytes": 3422,
-      "sha256": "a30a1aa2ceacf73484bcdfca55fd7e2cb4e34a83c9674678d2b5fa13bd0e1067"
-    },
-    {
-      "type": "song",
-      "id": "song:faz-chover-adoracao-adoradores.musica.json",
-      "file": "faz-chover-adoracao-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Faz Chover",
-      "artist": "Adoração & Adoradores",
-      "musicalKey": "D",
-      "bpm": 72,
-      "tags": [
-        "adoração",
-        "intimidade",
-        "avivamento",
-        "Espírito Santo"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:15:49.935Z",
-      "sizeBytes": 2934,
-      "sha256": "988a7e36e2fc80bc83f5fed42570726fde08c894e43056796ed43242b351c140"
-    },
-    {
-      "type": "song",
-      "id": "song:filho-meu-diante-do-trono.musica.json",
-      "file": "filho-meu-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Filho Meu",
-      "artist": "Diante do Trono",
-      "musicalKey": "Ab",
-      "bpm": 72,
-      "tags": [
-        "família",
-        "consagração",
-        "esperança",
-        "fé"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 5005,
-      "sha256": "a5ba6299cf8112c535d0916f6f501bb2a703a4bf6384891414ba3780f1e774f1"
-    },
-    {
-      "type": "song",
-      "id": "song:fogo-de-deus-adoracao-e-adoradores.musica.json",
-      "file": "fogo-de-deus-adoracao-e-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Fogo de Deus",
-      "artist": "Adoração e Adoradores",
-      "musicalKey": "G",
-      "bpm": 80,
-      "tags": [
-        "adoração",
-        "avivamento",
-        "Espírito Santo",
-        "consagração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 3948,
-      "sha256": "945839ad563ccd91250e541f9baab8558c4f443c36dc47a00562803b11772864"
-    },
-    {
-      "type": "song",
-      "id": "song:geracao-que-danca-adoracao-adoradores.musica.json",
-      "file": "geracao-que-danca-adoracao-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Geração que dança",
-      "artist": "Adoração & Adoradores",
-      "musicalKey": "D",
-      "bpm": 140,
-      "tags": [
-        "celebração",
-        "júbilo",
-        "louvor",
-        "gratidão",
-        "abertura"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 3045,
-      "sha256": "ed774175cacd0bdcddbbb2b4095c5ea2cc221a97b975e934d27442997dc72abf"
-    },
-    {
-      "type": "song",
-      "id": "song:infinitamente-mais-adoracao-adoradores.musica.json",
-      "file": "infinitamente-mais-adoracao-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Infinitamente Mais",
-      "artist": "Adoração & Adoradores",
-      "musicalKey": "A",
-      "bpm": 59,
-      "tags": [
-        "adoração",
-        "fé",
-        "esperança",
-        "intimidade"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:15:49.935Z",
-      "sizeBytes": 4431,
-      "sha256": "ceebc7840ec5c3dcadd7edc40e748745439fe065369e9b43f51f6ebd0ded942e"
-    },
-    {
-      "type": "song",
-      "id": "song:lugares-altos-diante-do-trono.musica.json",
-      "file": "lugares-altos-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Lugares Altos",
-      "artist": "Diante do Trono",
-      "musicalKey": "A",
-      "bpm": 120,
-      "tags": [
-        "louvor",
-        "celebração",
-        "fé",
-        "consagração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 6819,
-      "sha256": "117aaee57988991e45103116f9be607dff06255dfe1beaee9da3c9188e30f9f0"
-    },
-    {
-      "type": "song",
-      "id": "song:milagres-criancas-diante-do-trono.musica.json",
-      "file": "milagres-criancas-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Milagres",
-      "artist": "Crianças Diante do Trono",
-      "musicalKey": "B",
-      "bpm": 130,
-      "tags": [
-        "cura",
-        "fé",
-        "louvor",
-        "júbilo"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 3821,
-      "sha256": "46ed998fd3fab2ef949db7e2b04486639917dd17192d52608d367494a2b71559"
-    },
-    {
-      "type": "song",
-      "id": "song:minha-alma-engrandece-ao-senhor-adorado-adoracao-e-adoradores.musica.json",
-      "file": "minha-alma-engrandece-ao-senhor-adorado-adoracao-e-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Minha Alma Engrandece Ao Senhor / Adorado",
-      "artist": "Adoração e Adoradores",
-      "musicalKey": "C",
-      "bpm": 120,
-      "tags": [
-        "adoração",
-        "louvor",
-        "celebração",
-        "gratidão",
-        "Espírito Santo"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 3964,
-      "sha256": "3f4ff527af4b60f67f2e15e8973957941a14dd2287e7137d6bc5a1235670c7cf"
-    },
-    {
-      "type": "song",
-      "id": "song:nao-quero-viver-pra-mim-mesmo-adoracao-adoradores.musica.json",
-      "file": "nao-quero-viver-pra-mim-mesmo-adoracao-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Não Quero Viver Pra Mim Mesmo",
-      "artist": "Adoração & Adoradores",
-      "musicalKey": "Am",
-      "bpm": 140,
-      "tags": [
-        "adoração",
-        "consagração",
-        "intimidade",
-        "louvor"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:15:49.935Z",
-      "sizeBytes": 3202,
-      "sha256": "2fff38f5878c609267da8d3840294089d03fe02d51a2a349d18f507b2f45888a"
-    },
-    {
-      "type": "song",
-      "id": "song:nosso-deus-e-poderoso-adoracao-adoradores.musica.json",
-      "file": "nosso-deus-e-poderoso-adoracao-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Nosso Deus É Poderoso",
-      "artist": "Adoração & Adoradores",
-      "musicalKey": "A",
-      "bpm": 79,
-      "tags": [
-        "louvor",
-        "celebração",
-        "fé",
-        "esperança"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:15:49.935Z",
-      "sizeBytes": 3331,
-      "sha256": "ca0f8fcd7d741e05d544208a0dff4cc875b1181b73378705891b81cca08e135a"
-    },
-    {
-      "type": "song",
-      "id": "song:o-amor-do-nosso-deus-diante-do-trono.musica.json",
-      "file": "o-amor-do-nosso-deus-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "O Amor do Nosso Deus",
-      "artist": "Diante do Trono",
-      "musicalKey": "D",
-      "bpm": 127,
-      "tags": [
-        "louvor",
-        "celebração",
-        "fé",
-        "esperança"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 6709,
-      "sha256": "37b169d7b4e62c7d36e8f569f024828946cd82146876c3b20a5e4ed2ba83f747"
-    },
-    {
-      "type": "song",
-      "id": "song:o-sangue-de-jesus-adoracao-e-adoradores.musica.json",
-      "file": "o-sangue-de-jesus-adoracao-e-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "O Sangue de Jesus",
-      "artist": "Adoração e Adoradores",
-      "musicalKey": "D",
-      "bpm": 72,
-      "tags": [
-        "adoração",
-        "santa ceia",
-        "arrependimento",
-        "consagração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 2748,
-      "sha256": "078fa65b314a5bacf10db01969e889cb98e35b7bea90146207fc9a2a043ad3f4"
-    },
-    {
-      "type": "song",
-      "id": "song:outra-vez-diante-do-trono.musica.json",
-      "file": "outra-vez-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Outra Vez",
-      "artist": "Diante do Trono",
-      "musicalKey": "E",
-      "bpm": 86,
-      "tags": [
-        "adoração",
-        "louvor",
-        "fé",
-        "esperança"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 6533,
-      "sha256": "84d790a26677b914938e71b32697a3cde1b2ed740be3ebdf162c93bae0658065"
-    },
-    {
-      "type": "song",
-      "id": "song:poderoso-deus-diante-do-trono.musica.json",
-      "file": "poderoso-deus-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Poderoso Deus",
-      "artist": "Diante do Trono",
-      "musicalKey": "G",
-      "bpm": 65,
-      "tags": [
-        "adoração",
-        "louvor",
-        "intimidade"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 2524,
-      "sha256": "698327f6e3f6258c8aaa6029975dd5861245432610b6f3701c71395bab053505"
-    },
-    {
-      "type": "song",
-      "id": "song:porque-te-amo-diante-do-trono.musica.json",
-      "file": "porque-te-amo-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Porque Te Amo",
-      "artist": "Diante do Trono",
-      "musicalKey": "C",
-      "bpm": 72,
-      "tags": [
-        "adoração",
-        "intimidade",
-        "consagração",
-        "louvor"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 5886,
-      "sha256": "1a7d045d0c127268a820c87c4df270c336c156eb60807bf072d58cf685d1352a"
-    },
-    {
-      "type": "song",
-      "id": "song:pra-sempre-reinara-adoracao-adoradores.musica.json",
-      "file": "pra-sempre-reinara-adoracao-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Pra Sempre Reinará",
-      "artist": "Adoração & Adoradores",
-      "musicalKey": "E",
-      "bpm": 77,
-      "tags": [
-        "adoração",
-        "louvor",
-        "celebração",
-        "júbilo"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 2878,
-      "sha256": "b338f2910363e118138e157f7f76461306da4121a87ce36a3301f898f2607515"
-    },
-    {
-      "type": "song",
-      "id": "song:quero-celebrar-diante-do-trono.musica.json",
-      "file": "quero-celebrar-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Quero Celebrar",
-      "artist": "Diante do Trono",
-      "musicalKey": "G",
-      "bpm": 130,
-      "tags": [
-        "celebração",
-        "júbilo",
-        "louvor",
-        "gratidão",
-        "abertura"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 6253,
-      "sha256": "afb95ba19007c8370b0f36f6577d2fc3a6eb5c3f0fdf5d142a61e41c19ffd9c3"
-    },
-    {
-      "type": "song",
-      "id": "song:quero-me-apaixonar-diante-do-trono.musica.json",
-      "file": "quero-me-apaixonar-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Quero Me Apaixonar",
-      "artist": "Diante do Trono",
-      "musicalKey": "A",
-      "bpm": 72,
-      "tags": [
-        "adoração",
-        "intimidade",
-        "arrependimento",
-        "consagração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 8700,
-      "sha256": "5a1563820d4aeba4f6b901bacb917970480fe2019ae7e16f342798c2451fb4d3"
-    },
-    {
-      "type": "song",
-      "id": "song:quero-ser-como-crianca-adoracao-adoradores.musica.json",
-      "file": "quero-ser-como-crianca-adoracao-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Quero Ser Como Criança",
-      "artist": "Adoração & Adoradores",
-      "musicalKey": "G",
-      "bpm": 68,
-      "tags": [
-        "adoração",
-        "intimidade",
-        "consagração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 3075,
-      "sha256": "5233c579faed48e3767365750a4a63cd25901bed7d894f1a40f0178cebcbc01a"
-    },
-    {
-      "type": "song",
-      "id": "song:rei-da-gloria-diante-do-trono.musica.json",
-      "file": "rei-da-gloria-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Rei da Glória",
-      "artist": "Diante do Trono",
-      "musicalKey": "Am",
-      "bpm": 136,
-      "tags": [
-        "louvor",
-        "celebração",
-        "júbilo",
-        "guerra espiritual",
-        "abertura"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 4751,
-      "sha256": "977c4175217b1a9bb71fbdbcb9eb72b1660bafdfaaec296662bec34da8e05a36"
-    },
-    {
-      "type": "song",
-      "id": "song:renova-me-adoracao-adoradores.musica.json",
-      "file": "renova-me-adoracao-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Renova Me",
-      "artist": "Adoração & Adoradores",
-      "musicalKey": "A",
-      "bpm": 80,
-      "tags": [
-        "adoração",
-        "arrependimento",
-        "consagração",
-        "intimidade"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:15:49.935Z",
-      "sizeBytes": 2534,
-      "sha256": "fe96cfea0749257f46569dfc7101c78b628f6213c3466177a960a1df7655f0d4"
-    },
-    {
-      "type": "song",
-      "id": "song:te-agradeco-diante-do-trono.musica.json",
-      "file": "te-agradeco-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Te Agradeço",
-      "artist": "Diante do Trono",
-      "musicalKey": "Eb",
-      "bpm": 72,
-      "tags": [
-        "gratidão",
-        "adoração",
-        "louvor",
-        "celebração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 4455,
-      "sha256": "9b726b370de4ed94b977b96ecb0a3d2903fbc013ef02deb26a9dcd7e7773ad55"
-    },
-    {
-      "type": "song",
-      "id": "song:tempo-de-festa-diante-do-trono.musica.json",
-      "file": "tempo-de-festa-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Tempo de Festa",
-      "artist": "Diante do Trono",
-      "musicalKey": "A",
-      "bpm": 150,
-      "tags": [
-        "celebração",
-        "júbilo",
-        "louvor",
-        "abertura",
-        "gratidão"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 7927,
-      "sha256": "68e6aa4c2bc7ca5f4bb70a530eb8e5f4eda3edfad491845e482af1075696cb40"
-    },
-    {
-      "type": "song",
-      "id": "song:toma-o-teu-lugar-diante-do-trono.musica.json",
-      "file": "toma-o-teu-lugar-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Toma o Teu Lugar",
-      "artist": "Diante do Trono",
-      "musicalKey": "G",
-      "bpm": 140,
-      "tags": [
-        "adoração",
-        "louvor",
-        "celebração",
-        "consagração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 5332,
-      "sha256": "1cea921217a8896b0d556aba5a754fc8042eff6abc4eb071452f1f3695c06a8d"
-    },
-    {
-      "type": "song",
-      "id": "song:tu-es-bom-adoracao-e-adoradores.musica.json",
-      "file": "tu-es-bom-adoracao-e-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Tu És Bom",
-      "artist": "Adoração e Adoradores",
-      "musicalKey": "E",
-      "bpm": 132,
-      "tags": [
-        "adoração",
-        "louvor",
-        "júbilo",
-        "celebração",
-        "gratidão"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 6063,
-      "sha256": "93852b3547649eaa499b298a810255ecded11b99328e64a8aeeecbc98dd36aec"
-    },
-    {
-      "type": "song",
-      "id": "song:tu-reinas-diante-do-trono.musica.json",
-      "file": "tu-reinas-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Tu Reinas",
-      "artist": "Diante do Trono",
-      "musicalKey": "E",
-      "bpm": 101,
-      "tags": [
-        "adoração",
-        "louvor",
-        "abertura",
-        "celebração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 4520,
-      "sha256": "0f52c288ef74e34b9daace6cebc645dbe9c50952ff6f0b789145cebac22be798"
-    },
-    {
-      "type": "song",
-      "id": "song:tua-visao-diante-do-trono.musica.json",
-      "file": "tua-visao-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Tua Visão",
-      "artist": "Diante do Trono",
-      "musicalKey": "G",
-      "bpm": 72,
-      "tags": [
-        "adoração",
-        "consagração",
-        "intimidade",
-        "arrependimento"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 5955,
-      "sha256": "d3819f80b6fc9d6de196fa210f28115742198d9feb3c73a682aa7703a3259f45"
-    },
-    {
-      "type": "song",
-      "id": "song:tudo-o-que-sou-adoracao-adoradores.musica.json",
-      "file": "tudo-o-que-sou-adoracao-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Tudo o Que Sou",
-      "artist": "Adoração & Adoradores",
-      "musicalKey": "D",
-      "bpm": 67,
-      "tags": [
-        "adoração",
-        "intimidade",
-        "consagração",
-        "fé"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 3143,
-      "sha256": "3bcefa07f470252e982eba938e24ea32377d1b9a9c04715b548699d341198d30"
-    },
-    {
-      "type": "song",
-      "id": "song:vestes-de-louvor-diante-do-trono.musica.json",
-      "file": "vestes-de-louvor-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Vestes de Louvor",
-      "artist": "Diante do Trono",
-      "musicalKey": "D",
-      "bpm": 120,
-      "tags": [
-        "louvor",
-        "celebração",
-        "júbilo",
-        "avivamento"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 7576,
-      "sha256": "34e158aef98c59cd41eeadc8a24a2dd07a535849159364c726cb8ab7509c4e5d"
-    },
-    {
-      "type": "song",
-      "id": "song:vim-para-adorar-te-adoracao-adoradores.musica.json",
-      "file": "vim-para-adorar-te-adoracao-adoradores.musica.json",
-      "folder": "Músicas",
-      "title": "Vim Para Adorar-Te",
-      "artist": "Adoração & Adoradores",
-      "musicalKey": "E",
-      "bpm": 72,
-      "tags": [
-        "adoração",
-        "louvor",
-        "intimidade",
-        "gratidão"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 6210,
-      "sha256": "20f29dc526fd03214487bead497694139cecbd01cc4df67e456aea97e898e512"
-    },
-    {
-      "type": "song",
-      "id": "song:vim-para-adorar-te-diante-do-trono.musica.json",
-      "file": "vim-para-adorar-te-diante-do-trono.musica.json",
-      "folder": "Músicas",
-      "title": "Vim para adorar-te",
-      "artist": "Diante do Trono",
-      "musicalKey": "E",
-      "bpm": 75,
-      "tags": [
-        "adoração",
-        "louvor",
-        "intimidade",
-        "consagração"
-      ],
-      "presetCount": 0,
-      "lyricsOnly": false,
-      "updatedAt": "2026-12-31T22:07:32.003Z",
-      "sizeBytes": 3682,
-      "sha256": "996d16b0a6100185a297d19962aa3c1ca03696e8d675bb2c38bd055a4acf21ee"
     }
   ]
 }
