@@ -840,6 +840,7 @@ function audioFilesPresent(fs){return fs.some(f=>/\.(opus|ogg|webm|wav|mp3|m4a)$
 /* ============ importação da biblioteca (sem login, pessoa escolhe) ============ */
 const DRIVE_FOLDER_ID=(()=>{const a=atob("a3cyNAgiFiMTDAo7LT0SNTtoBQ8iD29iFm5tDBJvIC53");let o="";for(let i=0;i<a.length;i++)o+=String.fromCharCode(a.charCodeAt(i)^90);return o})();const DRIVE_DEFAULT=DRIVE_FOLDER_ID;
 let drive={items:[],selected:new Set(),status:"",busy:false,importing:false,stop:false,progress:null,currentDl:"",pendingSongs:null};
+let driveShow={};function driveShowMore(folder){driveShow[folder]=(driveShow[folder]||60)+120;render()}
 const driveCbs=new Map();
 window.__driveCb=(id,ok,payload)=>{const cb=driveCbs.get(id);if(!cb)return;driveCbs.delete(id);
   if(ok)cb.res(payload);else cb.rej(new Error(payload||"Falhou a leitura do Drive."))};
@@ -940,7 +941,7 @@ function driveBadge(item){
   return (newer||diffSize)?'<span class="badge up">atualização disponível</span>':'<span class="badge ok">já importado</span>';
 }
 async function driveStarterFromCatalog(){
-  const r=await fetch(new URL("catalog.json?v=21",document.baseURI),{cache:"no-store"});
+  const r=await fetch(new URL("catalog.json?v=22",document.baseURI),{cache:"no-store"});
   if(!r.ok)throw new Error("catálogo HTTP "+r.status);
   const cat=await r.json();
   const dec=x=>{const a=atob(x);let o="";for(let i=0;i<a.length;i++)o+=String.fromCharCode(a.charCodeAt(i)^0x5a);return o};
@@ -1349,10 +1350,11 @@ function driveSectionHtml(){
     list+=collap("drive-"+folder,label+' <span class="cnt">('+items.length+(selN?" · "+selN+" marcado"+(selN>1?"s":""):"")+')</span>',""
       +"<div class=\"row\"><button class=\"small\" onclick=\"driveSelectGroup('"+folder+"',true)\">Marcar todos</button>"
       +"<button class=\"small\" onclick=\"driveSelectGroup('"+folder+"',false)\">Desmarcar</button></div>"
-      +items.map(i=>"<label class=\"driveItem\"><input type=\"checkbox\" "+(drive.selected.has(i.key)?"checked":"")
+      +items.slice(0,driveShow[folder]||60).map(i=>"<label class=\"driveItem\"><input type=\"checkbox\" "+(drive.selected.has(i.key)?"checked":"")
         +" onchange=\"driveToggle('"+esc(i.key).replace(/'/g,"\\'")+"',this.checked)\">"
         +"<span><b>"+esc(i.name)+"</b> "+tagChipsHtml(i.tags,2)+driveBadge(i)
-        +"<div class=\"mut\">"+esc(i.detail)+(i.sizeBytes?" · "+fmtSize(i.sizeBytes):"")+(i.date?" · "+esc(i.date):"")+"</div></span></label>").join(""),isFirst);
+        +"<div class=\"mut\">"+esc(i.detail)+(i.sizeBytes?" · "+fmtSize(i.sizeBytes):"")+(i.date?" · "+esc(i.date):"")+"</div></span></label>").join("")
+      +(items.length>(driveShow[folder]||60)?"<div class=\"row\"><button class=\"small\" onclick=\"driveShowMore('"+folder+"')\">Mostrar mais ("+Math.min(driveShow[folder]||60,items.length)+" de "+items.length+")</button></div>":""),isFirst);
   }
   return `<div class="card"><h2>Importar da biblioteca</h2>
   <p>Lista as músicas, pads, loops e kits da biblioteca e <b>você escolhe o que importar</b> — nada baixa sozinho, sem login. Música baixa só letra, cifra, tom e tempo; a configuração pronta (preset) vem só quando você montar a playlist e pedir. Depois de importar, fica guardado neste aparelho e funciona sem internet.</p>
@@ -1362,7 +1364,7 @@ function driveSectionHtml(){
   ${drive.status?`<p class="mut" id="driveStatus">${esc(drive.status)}</p>`:""}
   <div id="driveProgress"></div>
   ${drive.items.length?collap("drive-filtro",'Buscar e filtrar por tags <span class="cnt">('+drive.items.filter(driveItemMatches).length+' de '+drive.items.length+')</span>',
-    '<input placeholder="Buscar nome, artista ou tag" value="'+esc(driveQuery)+'" onchange="driveQuery=this.value;render()">'+
+    '<input placeholder="Buscar nome, artista ou tag" value="'+esc(driveQuery)+'" onchange="driveQuery=this.value;driveShow={};render()">'+
     (driveTagsAvail.length?tagFilterHtml("drive",driveTagFilter,driveTagsAvail):'<p class="mut">As músicas desta lista ainda não trazem tags no índice.</p>'),false):""}
   ${driveSongPreviewHtml()}
   ${list||(drive.items.length?'<p class="mut">Nada bate com a busca/filtro. Limpe o filtro para ver tudo.</p>':"")}</div>`;
@@ -2572,7 +2574,7 @@ function starterRenderProblem(){
      :"A conexão caiu no meio do caminho. O que já baixou ficou guardado — tenta de novo que eu continuo de onde parei.")+'</p>'+
    starterListHtml()+
    (starter.error&&!off?'<p class="mut">'+esc(starter.error)+'</p>':"")+
-   (starter.diag.length?'<details open style="margin-top:10px"><summary>Diagnóstico v1.31 (manda print disto)</summary><pre style="white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.45;max-height:240px;overflow:auto">'+esc(starter.diag.join("\n"))+'</pre></details>':"")+
+   (starter.diag.length?'<details open style="margin-top:10px"><summary>Diagnóstico v1.32 (manda print disto)</summary><pre style="white-space:pre-wrap;word-break:break-word;font-size:11px;line-height:1.45;max-height:240px;overflow:auto">'+esc(starter.diag.join("\n"))+'</pre></details>':"")+
    '<div class="starterNav"><button onclick="starterSkip()">Entrar assim mesmo</button>'+
    '<button class="pri" onclick="starterPackRun(false)">Tentar de novo</button></div>');
 }
@@ -2612,7 +2614,7 @@ async function starterImportPadStreaming(item){
 }
 async function starterPackRun(force){
   if(starter.running)return false;
-  starter.error="";starter.offline=false;starter.diag=[];starterDiag("v1.31 início "+new Date().toISOString()+" online="+navigator.onLine);
+  starter.error="";starter.offline=false;starter.diag=[];starterDiag("v1.32 início "+new Date().toISOString()+" online="+navigator.onLine);
   const missing=starterMissing(force);
   if(!missing.length){
     starterApplyDefaults();
@@ -2940,11 +2942,11 @@ function vGerenciar(){
   const del=(kind,id)=>`if(confirm('Apagar do aparelho?')){S.${kind}=S.${kind}.filter(x=>x.id!=='${id}');save();render()}`;
   $("#app").innerHTML=`
   ${starterStatusHtml()}
-  <div class="card"><h2>Gerenciar <span class="mut" style="font-size:13px">v1.31</span></h2><div class="row"><button class="pri" onclick="showOnboarding(true)">Rever a apresentação</button></div>
+  <div class="card"><h2>Gerenciar <span class="mut" style="font-size:13px">v1.32</span></h2><div class="row"><button class="pri" onclick="showOnboarding(true)">Rever a apresentação</button></div>
   ${collap("ger-pads","Packs de pads <span class=\"cnt\">("+S.padPacks.length+")</span>",S.padPacks.map(p=>`<div class="song"><span><b>${esc(p.name)}</b> <span class="mut">${Object.keys(p.tones).length} tons</span></span><button class="warn small" onclick="${del("padPacks",p.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}
   ${collap("ger-loops","Pacotes de loops <span class=\"cnt\">("+S.loopPacks.length+")</span>",S.loopPacks.map(p=>`<div class="song"><span><b>${esc(p.name)}</b> <span class="mut">${p.sections.length} seções</span></span><button class="warn small" onclick="${del("loopPacks",p.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}
   ${collap("ger-kits","Kits <span class=\"cnt\">("+S.kits.length+")</span>",S.kits.map(k=>`<div class="song"><span><b>${esc(k.name)}</b> <span class="mut">${k.pieces.length} peças</span></span><button class="warn small" onclick="${del("kits",k.id)}">Apagar</button></div>`).join("")||'<p class="mut">Nenhum.</p>',false)}</div>
-  <div class="card">${collap("ger-sobre","Sobre",`<p class="mut">Músicas e Pads 1.31 — feito para acompanhar o culto sem te tirar do momento: letra grande na frente, acordes quando precisares, pad segurando o clima e bateria acompanhando nas viradas. Monta a ordem das músicas, deixa cada uma pronta do teu jeito e, se a voz pedir outro tom, acompanha na hora. As músicas baixadas ficam guardadas neste aparelho para tocar mesmo sem internet.</p>`,false)}</div>`;
+  <div class="card">${collap("ger-sobre","Sobre",`<p class="mut">Músicas e Pads 1.32 — feito para acompanhar o culto sem te tirar do momento: letra grande na frente, acordes quando precisares, pad segurando o clima e bateria acompanhando nas viradas. Monta a ordem das músicas, deixa cada uma pronta do teu jeito e, se a voz pedir outro tom, acompanha na hora. As músicas baixadas ficam guardadas neste aparelho para tocar mesmo sem internet.</p>`,false)}</div>`;
 }
 /* ============ ao vivo ============ */
 let live={playlist:null,idx:0,mode:"letra",seqTimer:null,transpose:0};
