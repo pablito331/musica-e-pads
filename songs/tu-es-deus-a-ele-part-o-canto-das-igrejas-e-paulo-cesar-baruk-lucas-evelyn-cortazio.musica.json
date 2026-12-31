@@ -1,0 +1,32 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T21:51:58.553Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "song": {
+    "artist": "Lucas & Evelyn Cortazio",
+    "bpm": 70,
+    "bpmEstimated": false,
+    "chords": "[Intro] C  C4  C  C4\n\nC                    F\n   Ao que venceu a morte\nAm                   G\n   Ao Criador da Vida\nC                 F\n   Mudou a minha sorte\nAm                     G\n   Quando não vi saída\n        F              G\nTu es Deus, quem sou eu?\n                  C4   C\nPra negar o teu poder\nC                   F\n   Mesmo em meio ao medo\nAm                  G\n   Correu ao meu encontro\nC                       F\n   Já não sou mais o mesmo\nAm                  G\n   Tenho um novo canto\n        F              G\nTu es Deus, quem sou eu?\n                  C\nPra negar o teu poder\n    F\nA Ele que me enxergou\n   G\nA Ele que me resgatou\n     C\nToda honra, toda glória\n   F\nA Ele que comigo está\n      G\nQue nunca me abandonara\n     C\nToda honra, toda glória\n        F              G\nTu es Deus, quem sou eu?\n                  C\nPra negar o teu poder, o Teu poder\n        F              G\nTu es Deus, quem sou eu?\n                  C\nPra negar o teu poder, o Teu poder\n        F              G\nTu es Deus, quem sou eu?\n                  C\nPra negar o teu poder, o Teu poder\n        F              G\nTu es Deus, quem sou eu?\n                  C\nPra negar o teu poder , o Teu poder\n  F\nA Ele que me enxergou\n   G\nA Ele que me resgatou\n     C\nToda honra, toda glória\n   F\nA Ele que comigo está\n      G\nQue nunca me abandonara\n     C\nToda honra, toda glória\n  F\nA Ele que me enxergou\n   G\nA Ele que me resgatou\n     C\nToda honra, toda glória\n   F\nA Ele que comigo está\n      G\nQue nunca me abandonara\n     C\nToda honra, toda glória\n  F\nA Ele que me enxergou\n   G\nA Ele que me resgatou\n     C\nToda honra, toda glória\n   F\nA Ele que comigo está\nAm      G\nQue nunca me abandonara\n     C\nToda honra, toda glória\n        F              G\nTu es Deus, quem sou eu?\n                  C\nPra negar o teu poder , o Teu poder",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro — instrumental]\n\nAo que venceu a morte\nAo Criador da Vida\nMudou a minha sorte\nQuando não vi saída\nTu es Deus, quem sou eu?\nPra negar o teu poder\nMesmo em meio ao medo\nCorreu ao meu encontro\nJá não sou mais o mesmo\nTenho um novo canto\nTu es Deus, quem sou eu?\nPra negar o teu poder\nA Ele que me enxergou\nA Ele que me resgatou\nToda honra, toda glória\nA Ele que comigo está\nQue nunca me abandonara\nToda honra, toda glória\nTu es Deus, quem sou eu?\nPra negar o teu poder, o Teu poder\nTu es Deus, quem sou eu?\nPra negar o teu poder, o Teu poder\nTu es Deus, quem sou eu?\nPra negar o teu poder, o Teu poder\nTu es Deus, quem sou eu?\nPra negar o teu poder , o Teu poder\nA Ele que me enxergou\nA Ele que me resgatou\nToda honra, toda glória\nA Ele que comigo está\nQue nunca me abandonara\nToda honra, toda glória\nA Ele que me enxergou\nA Ele que me resgatou\nToda honra, toda glória\nA Ele que comigo está\nQue nunca me abandonara\nToda honra, toda glória\nA Ele que me enxergou\nA Ele que me resgatou\nToda honra, toda glória\nA Ele que comigo está\nQue nunca me abandonara\nToda honra, toda glória\nTu es Deus, quem sou eu?\nPra negar o teu poder , o Teu poder",
+    "lyricsOnly": false,
+    "musicalKey": "C",
+    "sourceUrl": "https://www.cifraclub.com.br/lucas-e-evelyn-cortazio/tu-es-deus-a-ele-part-o-canto-das-igrejas-e-paulo-cesar-baruk/",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "louvor",
+      "gratidão",
+      "celebração",
+      "intimidade"
+    ],
+    "title": "Tu És Deus (A Ele) (Part. o Canto Das Igrejas e Paulo César Baruk)"
+  },
+  "version": 1
+}
