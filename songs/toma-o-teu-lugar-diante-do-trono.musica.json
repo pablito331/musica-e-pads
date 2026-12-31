@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:24.943-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:24.943Z"
+  },
+  "song": {
+    "artist": "Diante do Trono",
+    "bpm": 140,
+    "bpmEstimated": false,
+    "chords": "[Intro] G  D/F#  C\n        G  D/F#  C  G\n\nG           C9/G          G\nEstamos reunidos para adorar\nG               C9/G      G\nAo único que é digno exaltar\nEm                               D9\nEntronizado nos louvores do Teu povo\n C      D9\nReina, reina!\n\n[Refrão]\n              G            D9/F#\nToma o Teu lugar na minha vida\n              Em             C\nToma o Teu lugar na minha família\n              Am           C         Em D/F#\nToma o Teu lugar, Rei da glória, reina!\n              G           D9/F#\nToma o Teu lugar nesta cidade\n              Em          C\nToma o Teu lugar nesta nação\n              Am           C         Em D/F#\nToma o Teu lugar, Rei da Glória, reina!\n\n(G  D/F#  Em  C 2x)\n\nEm                               D9\nEntronizado nos louvores do Teu povo\n C      D9\nReina, reina!\n\n[Refrão]\n              G            D9/F#\nToma o Teu lugar na minha vida\n              Em             C\nToma o Teu lugar na minha família\n              Am           C         Em D/F#\nToma o Teu lugar, Rei da glória, reina!\n              G           D9/F#\nToma o Teu lugar nesta cidade\n              Em          C\nToma o Teu lugar nesta nação\n              Am           C         Em D/F#\nToma o Teu lugar, Rei da Glória, reina!\n\n(G  D/F#  C 2x)\n\n      C              Em\nLevantai, ó portas, vossas cabeças\n      C                   Em\nLevantai-vos, ó portais eternos (2x)\n C\nPara que entre o Rei da glória\n  Am\nQuem é esse Rei da glória?\nC                          Em\nO Senhor dos exércitos, Jesus!\n C\nPara que entre o Rei da glória\n  Am\nQuem é esse Rei da glória?\nC                          G  D\nO Senhor dos exércitos, Jesus!\n\n[Refrão]\n              G            D9/F#\nToma o Teu lugar na minha vida\n              Em             C\nToma o Teu lugar na minha família\n              Am           C         Em D/F#\nToma o Teu lugar, Rei da glória, reina!\n              G           D9/F#\nToma o Teu lugar nesta cidade\n              Em          C\nToma o Teu lugar nesta nação\n              Am           C         Em D/F#\nToma o Teu lugar, Rei da Glória, reina!\n\n(G  D/F#  C 2x)\n\nEm                               D\nEntronizado nos louvores do Teu povo\n C      D9/F#\nReina, reina!",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "Estamos reunidos para adorar\nAo único que é digno exaltar\nEntronizado nos louvores do Teu povo\nReina, reina\n\nToma o Teu lugar na minha vida\nToma o Teu lugar na minha família\nToma o Teu lugar, Rei da glória, reina\nToma o Teu lugar nesta cidade\nToma o Teu lugar nesta nação\nToma o Teu lugar, Rei da glória, reina\n\nEntronizado nos louvores do Teu povo\nReina, reina\n\nToma o Teu lugar na minha vida\nToma o Teu lugar na minha família\nToma o Teu lugar, Rei da glória, reina\nToma o Teu lugar nesta cidade\nToma o Teu lugar nesta nação\nToma o Teu lugar, Rei da glória, reina\n\nLevantai, ó portas, vossas cabeças\nLevantai-vos, ó portais eternos\nLevantai, ó portas, vossas cabeças\nLevantai-vos, ó portais eternos\nPara que entre o Rei da glória\nQuem é esse Rei da glória?\nO Senhor dos exércitos, Jesus\nPara que entre o Rei da glória\nQuem é esse Rei da glória?\nO Senhor dos exércitos, Jesus\n\nToma o Teu lugar na minha vida\nToma o Teu lugar na minha família\nToma o Teu lugar, Rei da glória, reina\nToma o Teu lugar nesta cidade\nToma o Teu lugar nesta nação\nToma o Teu lugar, Rei da glória, reina\n\nEntronizado nos louvores do Teu povo\nReina, reina",
+    "lyricsOnly": false,
+    "musicalKey": "G",
+    "sourceUrl": "https://www.cifraclub.com.br/diante-do-trono/toma-o-teu-lugar-/",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "louvor",
+      "celebração",
+      "consagração"
+    ],
+    "title": "Toma o Teu Lugar"
+  },
+  "version": 1
+}

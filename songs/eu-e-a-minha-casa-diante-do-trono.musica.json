@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:02.268-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:02.268Z"
+  },
+  "song": {
+    "artist": "Diante do Trono",
+    "bpm": 140,
+    "bpmEstimated": false,
+    "chords": "[Intro] D  G  D  Bm\n       G                 D\nNão terás ouros deuses além do Senhor\n        G                     D\nE o amarás de todo o teu coração\n            G          D\nCom toda a tua força e entendimento\n    G                     D\nAmarás de todo o teu coração\n        D/F#    G            A\nEscolhe hoje a quem irás servir\n          Bm                D\nQuanto a mim, eu e a minha casa\n      G           A\nServiremos ao Senhor\nD\nEu e a minha casa serviremos ao Senhor\nG\n(Eu e a minha casa serviremos ao Senhor)\nD\nHaja o que houver e a que preço for\nG\n(Haja o que houver e a que preço for)\n        D                  Bm\nEu e a minha casa, eu e a minha casa\n      G           A\nServiremos ao Senhor\n        D                  Bm\nHaja o que houver e a que preço for\n       Em              G          D\nEu e a minha casa,Serviremos ao Senhor\n( D  G  D  Bm )\n( D  G  D  Bm )\n       G                 D\nNão terás ouros deuses além do Senhor\n        G                     D\nE o amarás de todo o teu coração\n            G          D\nCom toda a tua força e entendimento\n    G                     D\nAmarás de todo o teu coração\n        D/F#    G            A\nEscolhe hoje a quem irás servir\n          Bm                D\nQuanto a mim, eu e a minha casa\n      G           A\nServiremos ao Senhor\nD\nEu e a minha casa serviremos ao Senhor\nG\n(Eu e a minha casa serviremos ao Senhor)\nD\nHaja o que houver e a que preço for\nG\n(Haja o que houver e a que preço for)\n        D                  Bm\nEu e a minha casa, eu e a minha casa\n      G           A\nServiremos ao Senhor\n        D                  Bm\nHaja o que houver e a que preço for\n       Em              G\nEu e a minha casa,Serviremos ao Senhor\nD\nEu e a minha casa serviremos ao Senhor\nG\n(Eu e a minha casa serviremos ao Senhor)\nD\nHaja o que houver e a que preço for\nG\n(Haja o que houver e a que preço for)\nD\nEu e a minha casa serviremos ao Senhor\nG\n(Eu e a minha casa serviremos ao Senhor)\nD\nHaja o que houver e a que preço for\nG\n(Haja o que houver e a que preço for)\nD\nEu e a minha casa serviremos ao Senhor\nG\n(Eu e a minha casa serviremos ao Senhor)\nD\nHaja o que houver e a que preço for\nG\n(Haja o que houver e a que preço for)\n        D                  Bm\nEu e a minha casa, eu e a minha casa\n      G           A\nServiremos ao Senhor\n        D                  Bm\nHaja o que houver e a que preço for\n       Em              G          D\nEu e a minha casa,Serviremos ao Senhor\n[Final] G  D  Bm  A",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro — instrumental]\nNão terás ouros deuses além do Senhor\nE o amarás de todo o teu coração\nCom toda a tua força e entendimento\nAmarás de todo o teu coração\nEscolhe hoje a quem irás servir\nQuanto a mim, eu e a minha casa\nServiremos ao Senhor\nEu e a minha casa serviremos ao Senhor\n(Eu e a minha casa serviremos ao Senhor)\nHaja o que houver e a que preço for\n(Haja o que houver e a que preço for)\nEu e a minha casa, eu e a minha casa\nServiremos ao Senhor\nHaja o que houver e a que preço for\nEu e a minha casa,Serviremos ao Senhor\nNão terás ouros deuses além do Senhor\nE o amarás de todo o teu coração\nCom toda a tua força e entendimento\nAmarás de todo o teu coração\nEscolhe hoje a quem irás servir\nQuanto a mim, eu e a minha casa\nServiremos ao Senhor\nEu e a minha casa serviremos ao Senhor\n(Eu e a minha casa serviremos ao Senhor)\nHaja o que houver e a que preço for\n(Haja o que houver e a que preço for)\nEu e a minha casa, eu e a minha casa\nServiremos ao Senhor\nHaja o que houver e a que preço for\nEu e a minha casa,Serviremos ao Senhor\nEu e a minha casa serviremos ao Senhor\n(Eu e a minha casa serviremos ao Senhor)\nHaja o que houver e a que preço for\n(Haja o que houver e a que preço for)\nEu e a minha casa serviremos ao Senhor\n(Eu e a minha casa serviremos ao Senhor)\nHaja o que houver e a que preço for\n(Haja o que houver e a que preço for)\nEu e a minha casa serviremos ao Senhor\n(Eu e a minha casa serviremos ao Senhor)\nHaja o que houver e a que preço for\n(Haja o que houver e a que preço for)\nEu e a minha casa, eu e a minha casa\nServiremos ao Senhor\nHaja o que houver e a que preço for\nEu e a minha casa,Serviremos ao Senhor\n[Final]",
+    "lyricsOnly": false,
+    "musicalKey": "D",
+    "sourceUrl": "https://www.cifraclub.com.br/diante-do-trono/eu-e-a-minha-casa/",
+    "tablatureRemoved": true,
+    "tags": [
+      "família",
+      "consagração",
+      "louvor",
+      "celebração"
+    ],
+    "title": "Eu e a Minha Casa"
+  },
+  "version": 1
+}

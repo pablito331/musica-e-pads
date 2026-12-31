@@ -1,0 +1,35 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:20.770-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:20.770Z"
+  },
+  "song": {
+    "artist": "Adoração & Adoradores",
+    "bpm": 68,
+    "bpmEstimated": false,
+    "chords": "G                 C9     D                  G D\n Quero ser como criança    te amar pelo que és\nEm            C9   D                 G\n Voltar a inocência  e acreditar em Ti\nG                   C9   D                      G D\n Mas às vezes sou levado    pela vontade de crescer\nEm               C9\n Torno-me independente\n    D                        C9  D\nE deixo de simplesmente de crer\n             C            G Am        D\nNão posso viver longe do teu amor, Senhor\n             C            G Am         D\nNão posso viver longe do teu afago, Senhor\n            C             G Am         D\nNão posso viver longe do teu abraço, Senhor\n       C             D             G D Em\nAbraça-me,      abraça-me     abraça-me\n       C  D                         G\nAbraça-me        com seus braços de amor",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "Quero ser como criança te amar pelo que és\nVoltar a inocência e acreditar em Ti\nMas às vezes sou levado pela vontade de crescer\nTorno-me independente\nE deixo de simplesmente de crer\nNão posso viver longe do teu amor, Senhor\nNão posso viver longe do teu afago, Senhor\nNão posso viver longe do teu abraço, Senhor\nAbraça-me, abraça-me abraça-me\nAbraça-me com seus braços de amor",
+    "lyricsOnly": false,
+    "musicalKey": "G",
+    "sourceUrl": "https://www.cifraclub.com.br/adoracao-e-adoradores/quero-ser-como-crianca/",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "intimidade",
+      "consagração"
+    ],
+    "title": "Quero Ser Como Criança"
+  },
+  "version": 1
+}

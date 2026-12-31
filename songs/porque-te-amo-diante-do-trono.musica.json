@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:17.169-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:17.169Z"
+  },
+  "song": {
+    "artist": "Diante do Trono",
+    "bpm": 72,
+    "bpmEstimated": true,
+    "chords": "[Intro] C5  G5  F\n        C5  G5  C  Dm7\n[Primeira Parte]\n        C2\nEu não quero estar aqui por obrigação\n        F2\nEu não quero estar aqui por religião\n       Am7 C/G      G4 G          Dm7(11) C2\nEu só quero estar aqui  porque Te amo\n[Segunda Parte]\n        C9\nEu não quero estar aqui pra fazer uma canção\n        F9\nEu não quero estar aqui pra pedir algo de Tuas mãos\n       Am7 C/G        G4 G          Dm7(11) C  G4\nEu só quero   estar aqui  porque Te amo\n[Refrão]\n           C/E      F6             C9/E  G/B\nPorque Te amo eu paro todas as coisas\n           C/E      F6         G    Am7  G/B\nPorque Te amo me prostro diante de Ti\n           C/E     F6       G   Am7\nPorque Te amo escolho a boa parte\n              Dm7(11)          G4       G\nQue é estar aqui, que é te adorar, Senhor\n       C/E  Dm7(11)           G4 G          Dm7(11)\nQue é Te ouvir, que é estar aqui  porque te amo\n[Ponte] C  G  F\n        Am  G/B  C  Dm7\n[Primeira Parte]\n        C2\nEu não quero estar aqui por obrigação\n        F2\nEu não quero estar aqui por religião\n       Am7 C/G      G4 G          Dm7(11) C  G4\nEu só quero estar aqui  porque Te amo\n[Refrão]\n           C/E      F6             C/E  G/B\nPorque Te amo eu paro todas as coisas\n           C/E      F6         G    Am7  G/B\nPorque Te amo me prostro diante de Ti\n           C/E     F        G   Am7\nPorque Te amo escolho a boa parte\n              Dm7(11)          G4       G\nQue é estar aqui, que é te adorar, Senhor\n       C/E  Dm7(11)           G4 G          Dm7(11)  C G4\nQue é Te ouvir, que é estar aqui  porque te amo\n[Refrão Final]\n           C/E      F6             C/E  G/B\nPorque Te amo eu paro todas as coisas\n           C/E      F6         G    Am7  G/B\nPorque Te amo me prostro diante de Ti\n           C/E     F        G   Am7\nPorque Te amo escolho a boa parte\n              Dm7(11)          G4       G\nQue é estar aqui, que é te adorar, Senhor\n       C/E  Dm7(11)           G4  G\nQue é Te ouvir, que é estar aqui\n              Dm7(11)          G4       G\nQue é estar aqui, que é te adorar, Senhor\n       C/E  Dm7(11)           G4  G\nQue é Te ouvir, que é estar aqui\n         C/E  Dm7(11)          G4       G\nQue é estar aqui, que é te adorar, Senhor\n       C/E  Dm7(11)           G4 G          Dm7(11)\nQue é Te ouvir, que é estar aqui  porque te amo\n[Final] C  G  F\n        C  G  F\n        C  G  F\n        C  G  F",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro — instrumental]\n[Primeira Parte]\nEu não quero estar aqui por obrigação\nEu não quero estar aqui por religião\nAm7 C/G G4 G Dm7(11) C2\nEu só quero estar aqui porque Te amo\n[Segunda Parte]\nEu não quero estar aqui pra fazer uma canção\nEu não quero estar aqui pra pedir algo de Tuas mãos\nAm7 C/G G4 G Dm7(11) C G4\nEu só quero estar aqui porque Te amo\n[Refrão]\nPorque Te amo eu paro todas as coisas\nPorque Te amo me prostro diante de Ti\nPorque Te amo escolho a boa parte\nDm7(11) G4 G\nQue é estar aqui, que é te adorar, Senhor\nC/E Dm7(11) G4 G Dm7(11)\nQue é Te ouvir, que é estar aqui porque te amo\n[Ponte]\n[Primeira Parte]\nEu não quero estar aqui por obrigação\nEu não quero estar aqui por religião\nAm7 C/G G4 G Dm7(11) C G4\nEu só quero estar aqui porque Te amo\n[Refrão]\nPorque Te amo eu paro todas as coisas\nPorque Te amo me prostro diante de Ti\nPorque Te amo escolho a boa parte\nDm7(11) G4 G\nQue é estar aqui, que é te adorar, Senhor\nC/E Dm7(11) G4 G Dm7(11) C G4\nQue é Te ouvir, que é estar aqui porque te amo\n[Refrão Final]\nPorque Te amo eu paro todas as coisas\nPorque Te amo me prostro diante de Ti\nPorque Te amo escolho a boa parte\nDm7(11) G4 G\nQue é estar aqui, que é te adorar, Senhor\nC/E Dm7(11) G4 G\nQue é Te ouvir, que é estar aqui\nDm7(11) G4 G\nQue é estar aqui, que é te adorar, Senhor\nC/E Dm7(11) G4 G\nQue é Te ouvir, que é estar aqui\nC/E Dm7(11) G4 G\nQue é estar aqui, que é te adorar, Senhor\nC/E Dm7(11) G4 G Dm7(11)\nQue é Te ouvir, que é estar aqui porque te amo\n[Final]",
+    "lyricsOnly": false,
+    "musicalKey": "C",
+    "sourceUrl": "https://www.cifraclub.com.br/diante-do-trono/porque-te-amo/",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "intimidade",
+      "consagração",
+      "louvor"
+    ],
+    "title": "Porque Te Amo"
+  },
+  "version": 1
+}

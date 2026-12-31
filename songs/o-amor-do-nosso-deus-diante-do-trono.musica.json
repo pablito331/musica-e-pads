@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:13.754-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:13.754Z"
+  },
+  "song": {
+    "artist": "Diante do Trono",
+    "bpm": 127,
+    "bpmEstimated": true,
+    "chords": "[Intro]\nD  D/C  G/B  Gm/Bb\n\n[Verso]\nD         A/C#     Bm7    Bm7/A\nJesus deixou toda Sua glória\nG            D/F#       G/B        A/C#\nVeio ao mundo como homem pra nos salvar!\nD         A/C#            Bm7   Bm7/A\nViveu aqui e conheceu nossas dores\n    G         D/F#             Em7      A9\nMas tudo Ele sofreu e venceu em nosso lugar\n\n[Pré-Refrão]\n    G                A/G        Em7    A/C#\nPra nos mostrar que o criador, o único Deus\n    D       A/C#       Bm7  D/A\nNos ama e deseja restaurar\n        G9      A/G\nSeu perdão vai além dos céus\n       A#º         Bm7\nNenhum monte é tão alto\n        G          D/F#          Em7    G/A   G/B  A/C#  A\nNenhum vale tão profundo como o amor do nosso Deus!\n\n[Refrão]\nD                 A/C#\nGrande, tão grande, alto, tão alto!\nBm7        G9    Em7           D/A  A7\nFundo, profundo, é maior que o mundo\nD              A          A#º\nMas é pequeno, cabe lá dentro\nBm7     G9         A      G/B      A/C#  D/C\nDo coração de quem se entrega ao Salvador\n( G/B  Bm7  Gm/Bb  G/A )\n\n[Verso]\nD         A/C#     Bm7    Bm7/A\nJesus deixou toda Sua glória\nG            D/F#       G/B        A/C#\nVeio ao mundo como homem pra nos salvar!\nD         A/C#            Bm7   Bm7/A\nViveu aqui e conheceu nossas dores\n    G         D/F#             Em7      A9\nMas tudo Ele sofreu e venceu em nosso lugar\n\n[Pré-Refrão]\n    G                A/G        Em7    A/C#\nPra nos mostrar que o criador, o único Deus\n    D       A/C#       Bm7  D/A\nNos ama e deseja restaurar\n        G9      A/G\nSeu perdão vai além dos céus\n       A#º         Bm7\nNenhum monte é tão alto\n        G          D/F#          Em7    G/A   G/B   C9\nNenhum vale tão profundo como o amor do nosso Deus!\n\n[Refrão]\nD                 A/C#\nGrande, tão grande, alto, tão alto!\nBm7        G9    Em7           D/A  A7\nFundo, profundo, é maior que o mundo\nD              A          A#º\nMas é pequeno, cabe lá dentro\nBm7     G9         A      G/B      A/C#  D\nDo coração de quem se entrega ao Salvador\n( Bm7  D/G  G/A  A  C/E  D )\n\n[Segunda Parte]\nG              D/F#\nVocê também, meu amigo\nEm7               D  D/F#\nPrecisa abrir o seu coração\n    G         D/A\nE receber o amor de Deus\n        G/B   A    D  A/B  B\nSe entregando a Jesus\n\n[Refrão]\nE                 B/D#\nGrande, tão grande, alto, tão alto!\nC#m7       A     F#m7          E/B  B7\nFundo, profundo, é maior que o mundo\nE              B          Cº\nMas é pequeno, cabe lá dentro\nC#m7    A          B      A/C#     B/D#  A  B\nDo coração de quem se entrega ao Salvador\nE                 B/D#\nGrande, tão grande, alto, tão alto!\nC#m7       A     F#m7          E/B  B7\nFundo, profundo, é maior que o mundo\nE              B          Cº\nMas é pequeno, cabe lá dentro\nC#m7    A                F#m       B    E\nDo coração de quem se entrega ao Salvador\n\n[Final]\n        A       B/A\nSeu perdão vai além dos céus\n        Cº         C#m7\nNenhum monte é tão alto\n        A          E/G#          F#m7   A/B    E9\nNenhum vale tão profundo como o amor do nosso Deus!",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro — instrumental]\n\n[Verso]\nJesus deixou toda Sua glória\nVeio ao mundo como homem pra nos salvar!\nViveu aqui e conheceu nossas dores\nMas tudo Ele sofreu e venceu em nosso lugar\n\n[Pré-Refrão]\nPra nos mostrar que o criador, o único Deus\nNos ama e deseja restaurar\nSeu perdão vai além dos céus\nNenhum monte é tão alto\nNenhum vale tão profundo como o amor do nosso Deus!\n\n[Refrão]\nGrande, tão grande, alto, tão alto!\nFundo, profundo, é maior que o mundo\nMas é pequeno, cabe lá dentro\nDo coração de quem se entrega ao Salvador\n\n[Verso]\nJesus deixou toda Sua glória\nVeio ao mundo como homem pra nos salvar!\nViveu aqui e conheceu nossas dores\nMas tudo Ele sofreu e venceu em nosso lugar\n\n[Pré-Refrão]\nPra nos mostrar que o criador, o único Deus\nNos ama e deseja restaurar\nSeu perdão vai além dos céus\nNenhum monte é tão alto\nNenhum vale tão profundo como o amor do nosso Deus!\n\n[Refrão]\nGrande, tão grande, alto, tão alto!\nFundo, profundo, é maior que o mundo\nMas é pequeno, cabe lá dentro\nDo coração de quem se entrega ao Salvador\n\n[Segunda Parte]\nVocê também, meu amigo\nPrecisa abrir o seu coração\nE receber o amor de Deus\nSe entregando a Jesus\n\n[Refrão]\nGrande, tão grande, alto, tão alto!\nFundo, profundo, é maior que o mundo\nMas é pequeno, cabe lá dentro\nDo coração de quem se entrega ao Salvador\nGrande, tão grande, alto, tão alto!\nFundo, profundo, é maior que o mundo\nMas é pequeno, cabe lá dentro\nDo coração de quem se entrega ao Salvador\n\n[Final]\nSeu perdão vai além dos céus\nNenhum monte é tão alto\nNenhum vale tão profundo como o amor do nosso Deus!",
+    "lyricsOnly": false,
+    "musicalKey": "D",
+    "sourceUrl": "https://www.louvorescifrados.com.br/2026/09/cifra-o-amor-do-nosso-deus-diante-do-trono",
+    "tablatureRemoved": true,
+    "tags": [
+      "louvor",
+      "celebração",
+      "fé",
+      "esperança"
+    ],
+    "title": "O Amor do Nosso Deus"
+  },
+  "version": 1
+}

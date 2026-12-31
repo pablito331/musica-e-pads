@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:06.192-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:06.192Z"
+  },
+  "song": {
+    "artist": "Diante do Trono",
+    "bpm": 72,
+    "bpmEstimated": true,
+    "chords": "[Intro]\nAb  Ab4  Ab  Ab4\n\n[Verso 1]\nAb\nFilho meu\nAb/C\nEu te abençoo\n    Db            Ab\nCom toda sorte de bênçãos\nAb              Eb/G\nEu te abençoo com pureza\n    Fm               Eb4\nPra que seus olhos vejam Deus\n   Db            Ab/C\nEu te abençoo com a fé\n    Bbm                    Eb4  Eb\nPra conquistar o que ele prometeu\nAb              Eb/G\nEu te abençoo com saúde\nFm                    Eb4\nLongevidade e vigor\n   Db                Ab/C\nEu te abençoo com alegria\n    Bbm           Eb4  Eb\nQue fortalece no senhor\n\n[Refrão]\n      Eb/G\nEu te abençoo com amor\n  Bbm                   Db\nO amor de Deus jamais acaba\nEb/G\nManifestando, em Jesus Cristo\n    Db      Bbm     Eb4  Eb\nQue por amor se entregou\nAb              Eb/G\nEu te abençoo com a paz\n  Fm                                   Eb4\nA paz de Deus que excede o entendimento\nDb                       Ab/C\nEu te abençoo com sabedoria\nBbm                  Eb4  Eb\nInteligência e conhecimento\n   Ab              Eb/G\nEu te abençoo com lealdade\nFm                           Fm/Eb\nAmigos mais chegados que irmãos\nDb                          Ab/C\nEu te abençoo com fidelidade\nBbm                     Eb4  Eb\nEsposo e filhos que te amarão\n      Eb/G\nEu te abençoo com amor\n  Bbm                   Db\nO amor de Deus jamais acaba\nEb/G\nManifestando, em Jesus Cristo\n    Db      Bbm     Eb4  Eb\nQue por amor se entregou\n\n[Interlúdio]\n( F#add9  Db/F  Ab  F#add9  Db/F  Eb4  Eb )\n\n[Verso 2]\nAb                             Eb/G\nEu te abençoo com prosperidade\n   Fm                                Eb4\nDe Deus é o dom de construir riquezas\n   Db                    Ab/C\nEu te abençoo com bondade\n    Bbm                 Eb4  Eb\nCom altruísmo e generosidade\nAb                    Eb/G\nEu te abençoo com influência\n   Fm                       Eb4\nAutoridade pra transformação\n   Db                    Ab/C\nEu te abençoo com chamado\n    Bbm                    Eb4  Eb\nDo céu na terra em sua geração",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro — instrumental]\n\n[Verso 1]\nFilho meu\nEu te abençoo\nCom toda sorte de bênçãos\nEu te abençoo com pureza\nPra que seus olhos vejam Deus\nEu te abençoo com a fé\nPra conquistar o que ele prometeu\nEu te abençoo com saúde\nLongevidade e vigor\nEu te abençoo com alegria\nQue fortalece no senhor\n\n[Refrão]\nEu te abençoo com amor\nO amor de Deus jamais acaba\nManifestando, em Jesus Cristo\nQue por amor se entregou\nEu te abençoo com a paz\nA paz de Deus que excede o entendimento\nEu te abençoo com sabedoria\nInteligência e conhecimento\nEu te abençoo com lealdade\nAmigos mais chegados que irmãos\nEu te abençoo com fidelidade\nEsposo e filhos que te amarão\nEu te abençoo com amor\nO amor de Deus jamais acaba\nManifestando, em Jesus Cristo\nQue por amor se entregou\n\n[Interlúdio — instrumental]\n\n[Verso 2]\nEu te abençoo com prosperidade\nDe Deus é o dom de construir riquezas\nEu te abençoo com bondade\nCom altruísmo e generosidade\nEu te abençoo com influência\nAutoridade pra transformação\nEu te abençoo com chamado\nDo céu na terra em sua geração",
+    "lyricsOnly": false,
+    "musicalKey": "Ab",
+    "sourceUrl": "https://www.louvorescifrados.com.br/2026/09/cifra-eu-te-abencoo-diante-do-trono",
+    "tablatureRemoved": true,
+    "tags": [
+      "família",
+      "consagração",
+      "esperança",
+      "fé"
+    ],
+    "title": "Filho Meu"
+  },
+  "version": 1
+}

@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:15:49.935Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:22.344-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:22.344Z"
+  },
+  "song": {
+    "artist": "Adoração & Adoradores",
+    "bpm": 80,
+    "bpmEstimated": true,
+    "chords": "A   D      E     F#m\nRenova-me, Senhor Jesus\nBm      D           E\nJá não quero ser igual\n   A    D      E    F#m\nRenova-me Senhor Jesus\nBm      D           E\nPõe em mim teu coração\n        A        E\nPorque tudo que há\n   F#m    C#m\nDentro de mim\n     D          Bm       E\nNecessita ser mudado Senhor\n        A        E\nPorque tudo que há\n         F#m     C#m  D\nDentro do meu coração\nBm     E           A\nNecessita mais de ti",
+    "defaultView": "lyrics",
+    "keyEstimated": true,
+    "lyrics": "Renova-me, Senhor Jesus\nJá não quero ser igual\nRenova-me Senhor Jesus\nPõe em mim teu coração\nPorque tudo que há\nDentro de mim\nNecessita ser mudado Senhor\nPorque tudo que há\nDentro do meu coração\nNecessita mais de ti",
+    "lyricsOnly": false,
+    "musicalKey": "A",
+    "sourceUrl": "https://www.cifraclub.com.br/adoracao-e-adoradores/renova-me-2/",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "arrependimento",
+      "consagração",
+      "intimidade"
+    ],
+    "title": "Renova Me"
+  },
+  "version": 1
+}

@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:14.439-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:14.439Z"
+  },
+  "song": {
+    "artist": "Adoração e Adoradores",
+    "bpm": 72,
+    "bpmEstimated": true,
+    "chords": "[Intro] D\n\nD                  G        D/F#     G\nO sangue de Jesus, o Sangue de Jesus\nD                Bm7       D9       A\nSó o sangue de Jesus purifica-me\nD               G        D/F#     G\nLave-me Senhor, Limpa-me dos meus pecados\nD                G        D9       A\nSó o sangue de Jesus, purifica-me\nG                    A7/G     Fm       Adim/B\nSacrificios agradaveis a Ti meu Senhor\nEm                   D/F#     G        D/F#\nSão um quebrantado espírito e um coração contrito\nG        D/F#   Em     D      Ddim     A     D\nNão os desprezará ó Deus",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro — instrumental]\n\nO sangue de Jesus, o Sangue de Jesus\nSó o sangue de Jesus purifica-me\nLave-me Senhor, Limpa-me dos meus pecados\nSó o sangue de Jesus, purifica-me\nSacrificios agradaveis a Ti meu Senhor\nSão um quebrantado espírito e um coração contrito\nNão os desprezará ó Deus",
+    "lyricsOnly": false,
+    "musicalKey": "D",
+    "sourceUrl": "https://worshipcifras.com.br/cifra/adoracao-e-adoradores/o-sangue-de-jesus",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "santa ceia",
+      "arrependimento",
+      "consagração"
+    ],
+    "title": "O Sangue de Jesus"
+  },
+  "version": 1
+}

@@ -1,0 +1,35 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:01.452-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:01.452Z"
+  },
+  "song": {
+    "artist": "Diante do Trono",
+    "bpm": 70,
+    "bpmEstimated": true,
+    "chords": "[Intro] Bm7  G9  D\n         Bm7\nNão há ouro ou bens\n        G\nNem riquezas também\n          D                D9\nQue me afastem do Teu coração\n      Bm7\nNem amor por alguém\n     G               D D9\nPoderá me afastar de Ti\nA  Bm7  G\nJesus incomparável amor\nA       Bm7    G\nQue me resgatou\nA   Bm7  G\nMestre hoje e pra sempre\n A       Bm7   G\nTua face eu buscarei\nD          A           Bm7\nO que eu sou coloco aos Teus pés\n   Bm7             G\nDiante da Tua glória eu me humilharei\nD          A           Bm7\nVou encontrar o que precisar\n               G\nEm teu eterno amor\n              D\nEm teu eterno amor\n        Bm7\nAbro mão do que sou\n            G\nMeus desejos eu dou\n         D                 D9\nQuero em tudo, Senhor, Te adorar\n           Bm7\nMais que fama e poder\n           G          D D9\nQuero Te conhecer, Senhor\nA  Bm7  G\nJesus incomparável amor\n A       Bm7  G9\nQue me resgatou\nA   Bm7  G\nMestre hoje e para sempre\n      A       Bm7   G\nTua face eu buscarei\nInstrumental: D  G  Bm7  G",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "Não há ouro ou bens\nNem riquezas também\nQue me afastem do Teu coração\nNem amor por alguém\nPoderá me afastar de Ti\nJesus incomparável amor\nQue me resgatou\nMestre hoje e pra sempre\nTua face eu buscarei\nO que eu sou coloco aos Teus pés\nDiante da Tua glória eu me humilharei\nVou encontrar o que precisar\nEm teu eterno amor\nEm teu eterno amor\nAbro mão do que sou\nMeus desejos eu dou\nQuero em tudo, Senhor, Te adorar\nMais que fama e poder\nQuero Te conhecer, Senhor\nJesus incomparável amor\nQue me resgatou\nMestre hoje e para sempre\nTua face eu buscarei",
+    "lyricsOnly": false,
+    "musicalKey": "D",
+    "sourceUrl": "https://www.cifraclub.com.br/diante-do-trono/eterno-amor/",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "intimidade",
+      "consagração"
+    ],
+    "title": "Eterno Amor"
+  },
+  "version": 1
+}

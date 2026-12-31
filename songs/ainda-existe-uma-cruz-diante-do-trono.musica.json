@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:17:55.128-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:17:55.128Z"
+  },
+  "song": {
+    "artist": "Diante do Trono",
+    "bpm": 72,
+    "bpmEstimated": true,
+    "chords": "[Intro] Dm7(9)  G/B  Dm7(9)  G/B\n        F/A  Bb  F/A  Gm  F\n[Primeira Parte]\n C       Dm7(9)       G/B                  Dm7(9)  G/B\nQuem quiser vir após mim, negue-se a si mesmo\n         Dm7(9)    G/B Dm      C/E  F  C/E  Dm7\nQuem quiser me seguir, tome a sua cruz\nF/C       Gm7(11) F4               C/E\nDia após dia,     negue-se a si mesmo\nC   Dm C/E F7M F/A          Bb F/A Gm F\nDia após  dia, tome a sua cruz\n C       Dm7          G/B                  Dm7(9)  G/B  Dm7(9)\nQuem quiser vir após mim, negue-se a si mesmo\n[Refrão]\nG/B C F/A         C4    F                 C/E\n     Ainda existe uma cruz pra você carregar\n       Am7        Bb2  Gm7(11)     C4  C\nNão se deixe enganar a porta é estreita\n( Bb/D  Bb/D )\nC4        C/E F                  C/E\nO caminho é  árduo pra você trilhar\n       Am7        Bb2        F/A        Gm7(11)\nNão se deixe enganar, ainda existe uma cruz\n       F4         C/E      C\nAinda existe um preço a pagar\n[Segunda Parte]\n        Dm7(9)    G/B     Dm7(9)  G/B\nQuem achar a sua vida, a perderá\n         Dm7(9)            G/B     Dm C/E    F       C/E Dm7\nQuem perder sua vida por amor de mim,    a encontrará\nF/C       Gm7(11)              C\nDia após dia, negue-se a si mesmo\nC   Dm C/E F7M F/A          Bb F/A Gm F\nDia após  dia, tome a sua cruz\n C4      Dm7(9)            G/B            Dm7(9)  G/B  Dm7(9)\nQuem perder sua vida por amor de mim, a encontrará\n[Refrão]\nG/B C F/A         C4    F                 C/E\n     Ainda existe uma cruz pra você carregar\n       Am7        Bb2  Gm7(11)     C4  C\nNão se deixe enganar a porta é estreita\n( Bb/D  Bb/D )\nC4        C/E F                  C/E\nO caminho é  árduo pra você trilhar\n       Am7        Bb9        F/A        Gm7\nNão se deixe enganar, ainda existe uma cruz\n       F4         C/E      C\nAinda existe um preço a pagar\n       E  F  G  F  E  A  Bb  A  Gm\n       Dm7  C/E\n       F  C/E  F  C/E  F  C/E  Dm7\n[Final]\n                   Dm7 G/B                    Dm7(9)  G/B\nAinda existe uma cruz,    ainda existe um morrer\n                   Dm7(9) G/B                  Dm7(9)\nAinda existe uma cruz,       uma batalha a vencer\n( C/E  F  C/E  F  C/E  F  C/E  Dm7 )\n                   Dm7 G/B                    Dm7(9)  G/B\nAinda existe uma cruz,    ainda existe um morrer\n                   Dm7(9) G/B                  Dm7(9)\nAinda existe uma cruz,       uma batalha a vencer\n( C/E  F  C/E  F  C/E  F  C/E  Dm7 )\n                   Dm7\nAinda existe uma cruz",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro] Dm7(9) G/B Dm7(9) G/B\n[Primeira Parte]\nC Dm7(9) G/B Dm7(9) G/B\nQuem quiser vir após mim, negue-se a si mesmo\nDm7(9) G/B Dm C/E F C/E Dm7\nQuem quiser me seguir, tome a sua cruz\nF/C Gm7(11) F4 C/E\nDia após dia, negue-se a si mesmo\nDia após dia, tome a sua cruz\nC Dm7 G/B Dm7(9) G/B Dm7(9)\nQuem quiser vir após mim, negue-se a si mesmo\n[Refrão]\nAinda existe uma cruz pra você carregar\nAm7 Bb2 Gm7(11) C4 C\nNão se deixe enganar a porta é estreita\nO caminho é árduo pra você trilhar\nAm7 Bb2 F/A Gm7(11)\nNão se deixe enganar, ainda existe uma cruz\nAinda existe um preço a pagar\n[Segunda Parte]\nDm7(9) G/B Dm7(9) G/B\nQuem achar a sua vida, a perderá\nDm7(9) G/B Dm C/E F C/E Dm7\nQuem perder sua vida por amor de mim, a encontrará\nF/C Gm7(11) C\nDia após dia, negue-se a si mesmo\nDia após dia, tome a sua cruz\nC4 Dm7(9) G/B Dm7(9) G/B Dm7(9)\nQuem perder sua vida por amor de mim, a encontrará\n[Refrão]\nAinda existe uma cruz pra você carregar\nAm7 Bb2 Gm7(11) C4 C\nNão se deixe enganar a porta é estreita\nO caminho é árduo pra você trilhar\nNão se deixe enganar, ainda existe uma cruz\nAinda existe um preço a pagar\n[Final]\nDm7 G/B Dm7(9) G/B\nAinda existe uma cruz, ainda existe um morrer\nDm7(9) G/B Dm7(9)\nAinda existe uma cruz, uma batalha a vencer\nDm7 G/B Dm7(9) G/B\nAinda existe uma cruz, ainda existe um morrer\nDm7(9) G/B Dm7(9)\nAinda existe uma cruz, uma batalha a vencer\nAinda existe uma cruz",
+    "lyricsOnly": false,
+    "musicalKey": "Dm",
+    "sourceUrl": "https://cifratrack.com.br/cifras/diante-do-trono/ainda-existe-uma-cruz",
+    "tablatureRemoved": true,
+    "tags": [
+      "consagração",
+      "adoração",
+      "fé",
+      "guerra espiritual"
+    ],
+    "title": "Ainda Existe Uma Cruz"
+  },
+  "version": 1
+}

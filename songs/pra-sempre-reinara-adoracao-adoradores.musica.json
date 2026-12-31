@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:17.934-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:17.934Z"
+  },
+  "song": {
+    "artist": "Adoração & Adoradores",
+    "bpm": 77,
+    "bpmEstimated": false,
+    "chords": "[Intro] C#m  B9  C#m  B9\n        C#m  B9  C#m  B9\nA9         B           G#m\n   Não há outro igual a Ti\nC#m     B          A\n    Tu somente és Deus\n         B         G#m\nToda a terra te adora\nC#m          B     A\nTua face então verá\n        B\nE teu povo canta\nC#m        B/D#    E\n    Cristo é o Senhor\n    F#m    E     D\nQue sempre reinará\nC#m        B/D#      E\n    Cristo é o Senhor\n     A            A7M\nQue reina, que reina\nA9         B              G#m\n   Bravos tremem, reis se curvam\nC#m          B        A\n    Aos teus pés, Senhor\n          B         G#m\nCom Teu sopro estremeces\nC#m      B      A\n    Montes e nações\n       B\nE Teu povo canta",
+    "defaultView": "lyrics",
+    "keyEstimated": true,
+    "lyrics": "[Intro — instrumental]\nNão há outro igual a Ti\nTu somente és Deus\nToda a terra te adora\nTua face então verá\nE teu povo canta\nCristo é o Senhor\nQue sempre reinará\nCristo é o Senhor\nQue reina, que reina\nBravos tremem, reis se curvam\nAos teus pés, Senhor\nCom Teu sopro estremeces\nMontes e nações\nE Teu povo canta",
+    "lyricsOnly": false,
+    "musicalKey": "E",
+    "sourceUrl": "https://www.cifraclub.com/adoracao-e-adoradores/pra-sempre-reinara/",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "louvor",
+      "celebração",
+      "júbilo"
+    ],
+    "title": "Pra Sempre Reinará"
+  },
+  "version": 1
+}

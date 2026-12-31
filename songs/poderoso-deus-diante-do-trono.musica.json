@@ -1,0 +1,35 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:16.205-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:16.205Z"
+  },
+  "song": {
+    "artist": "Diante do Trono",
+    "bpm": 65,
+    "bpmEstimated": true,
+    "chords": "G\n Ao que está assentado,\n     Em             C       Am\nNo-o-o  trono e ao cordeiro;\n        D          G               Em               C                              Am\nSeja  o louvor;seja a honra,seja a glória;seja o dominio;\n                  D\nPelo século dos séculos {2x}\n\nG                         Em                        C\nPODEROSO DEUS,PODEROSO DEUS,PODEROSO DEUS;\nAm              D\nM'ALMA   ANSEIA POR TI\nAm              D\nM'ALMA ANSEIA POR TI",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "Ao que está assentado,\nNo-o-o trono e ao cordeiro;\nSeja o louvor;seja a honra,seja a glória;seja o dominio;\nPelo século dos séculos {2x}\n\nPODEROSO DEUS,PODEROSO DEUS,PODEROSO DEUS;\nM'ALMA ANSEIA POR TI\nM'ALMA ANSEIA POR TI",
+    "lyricsOnly": false,
+    "musicalKey": "G",
+    "sourceUrl": "https://www.bananacifras.com/en/cifra/d/diante-do-trono/poderoso-deus",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "louvor",
+      "intimidade"
+    ],
+    "title": "Poderoso Deus"
+  },
+  "version": 1
+}

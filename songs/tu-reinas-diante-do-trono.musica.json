@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:26.840-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:26.840Z"
+  },
+  "song": {
+    "artist": "Diante do Trono",
+    "bpm": 101,
+    "bpmEstimated": false,
+    "chords": "[Intro]\n: E B/D# : C#m7 C#m7/B : A E/G# : A A/B :\n: E B/D# : C#m7 C#m7/B : A E/G# : F#m7 A/B :\n\n[Primeira Parte]\n   E         A\nTu reinas soberano\n     C#m7    E/B     E/G# F#m7(9) A/B B9\nTeu trono é eterno inabalável\n       A              F#m7 C#m7\nEstás acima de todo principado\n      F#m7      F#m7/E         B/D# B\nSobre tudo, Teu nome é exaltado\nE            A/E\nJesus, Filho de Deus\n            C#m7       E/B          F#/A# A B/D#\nDiante de Ti todo joelho se dobrará\nE            A/C# A\nJesus, Filho de Deus\n         C#m7        B        A F#m7\nSó Tu és digno de ser adorado neste lugar\n\n[Reintro]\n: E : % : A/E : % : D6/E : % : B/E :\n   E         A\nTu reinas soberano\n     C#m7    E/B     E/G# F#m7(9) A/B B9\nTeu trono é eterno inabalável\n       A              F#m7 C#m7\nEstás acima de todo principado\n      F#m7      F#m7/E         B/D# B\nSobre tudo, Teu nome é exaltado\nE            A/E\nJesus, Filho de Deus\n            C#m7       E/B          F#/A# A B/D#\nDiante de Ti todo joelho se dobrará\nE            A/C# A\nJesus, Filho de Deus\n         C#m7        B        A F#m7\nSó Tu és digno de ser adorado neste lugar\n\n[Ponte]\n: D6/E : A/E : E : A/E : D6/E : A/E : E : E :\n            B\nVenha o Teu reino\n            A        E/G#    F#m7\nToma o Teu lugar de honra\nE            B/D# B\nVenha o Teu governo\n          F#m7      E/G#      A        Bsus B\nTeu é o poder e a glória pra sempre\n: F#m7 E/G# : A C#m7 : Bsus : B :\n\n[Refrão]\nTag: : E : E :\n         F#m7          G#m7\nSó Tu és digno de ser adorado\n         A             G#m7\nSó Tu és digno de ser adorado\n         A             B/D#\nSó Tu és digno de ser adorado\n      D6\nNeste lugar\nFim: : A : E : E ::",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro — instrumental]\n\n[Primeira Parte]\nTu reinas soberano\nC#m7 E/B E/G# F#m7(9) A/B B9\nTeu trono é eterno inabalável\nEstás acima de todo principado\nSobre tudo, Teu nome é exaltado\nJesus, Filho de Deus\nDiante de Ti todo joelho se dobrará\nJesus, Filho de Deus\nSó Tu és digno de ser adorado neste lugar\n\n[Reintro]\n: E : % : A/E : % : D6/E : % : B/E :\nTu reinas soberano\nC#m7 E/B E/G# F#m7(9) A/B B9\nTeu trono é eterno inabalável\nEstás acima de todo principado\nSobre tudo, Teu nome é exaltado\nJesus, Filho de Deus\nDiante de Ti todo joelho se dobrará\nJesus, Filho de Deus\nSó Tu és digno de ser adorado neste lugar\n\n[Ponte]\nVenha o Teu reino\nToma o Teu lugar de honra\nVenha o Teu governo\nTeu é o poder e a glória pra sempre\n\n[Refrão]\nTag: : E : E :\nSó Tu és digno de ser adorado\nSó Tu és digno de ser adorado\nSó Tu és digno de ser adorado\nNeste lugar\nFim: : A : E : E ::",
+    "lyricsOnly": false,
+    "musicalKey": "E",
+    "sourceUrl": "https://www.louvorescifrados.com.br/2026/09/cifra-tu-reinas-diante-do-trono",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "louvor",
+      "abertura",
+      "celebração"
+    ],
+    "title": "Tu Reinas"
+  },
+  "version": 1
+}

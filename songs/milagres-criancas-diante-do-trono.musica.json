@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:10.654-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:10.654Z"
+  },
+  "song": {
+    "artist": "Crianças Diante do Trono",
+    "bpm": 130,
+    "bpmEstimated": true,
+    "chords": "[Intro] B  E  F#sus  F#  B  E  F#  B  E  F#  G  F#sus  F#\n  B           E        F#       B          E F#      B\nJesus andava por toda parte fazendo o bem        Curando os doentes\n E     F#         G#m7            F#/A#\ne expulsando os demônios  também\nC#m   B/D#      E           C#m   B        E     B/D#\nEle contava as boas notícias, da salvação que Deus tem\nC#m     B/D#     E                 E/G#               F#4    F#\nO amor a paz o perdão dos pecados, descanço para os cançados\nB   B/D#    E           F#sus      F#\nMilagres    que só Deus poderia fazer\nG#m7  B/D#     E          G#m7         F#\nPerdão        que só Deus poderia oferecer\nC#m               F#4     F#\nqualquer pessoa que nele crer\nC#m             E      F#4 F#\nDe graça vai receber\n[Instrumental 1] C#m  E  F#sus  F#  B  A  E/G#  B  A  F#  B  A  E/G#  F#/A#\n[Instrumental 2] B  E  F#  B  E  F#  B  E    F#  Am7  B  F#\nC#  C#/F     F#          G#sus      G#\nMilagres    que só Deus poderia fazer\nA#m7 C#/F     F#         A#m7               G#\nPerdão        que só Deus poderia oferecer\nD#m               G#sus            D#m   F#/A#          G#\nqualquer pessoa que nele crer      De graça vai receber\n C#  C#/F              F#   G#                 C#    C#/F              F#   G#sus  G#   C#\nMilagres               Milagres                 Milagres                Milagres",
+    "defaultView": "lyrics",
+    "keyEstimated": true,
+    "lyrics": "[Intro — instrumental]\nJesus andava por toda parte fazendo o bem Curando os doentes\ne expulsando os demônios também\nEle contava as boas notícias, da salvação que Deus tem\nO amor a paz o perdão dos pecados, descanço para os cançados\nMilagres que só Deus poderia fazer\nPerdão que só Deus poderia oferecer\nqualquer pessoa que nele crer\nDe graça vai receber\n[Instrumental 1 — instrumental]\n[Instrumental 2 — instrumental]\nMilagres que só Deus poderia fazer\nPerdão que só Deus poderia oferecer\nqualquer pessoa que nele crer De graça vai receber\nMilagres Milagres Milagres Milagres",
+    "lyricsOnly": false,
+    "musicalKey": "B",
+    "sourceUrl": "https://www.cifraclub.com.br/criancas-diante-do-trono/milagres/",
+    "tablatureRemoved": true,
+    "tags": [
+      "cura",
+      "fé",
+      "louvor",
+      "júbilo"
+    ],
+    "title": "Milagres"
+  },
+  "version": 1
+}

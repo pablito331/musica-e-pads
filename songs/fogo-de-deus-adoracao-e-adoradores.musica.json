@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:06.994-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:06.994Z"
+  },
+  "song": {
+    "artist": "Adoração e Adoradores",
+    "bpm": 80,
+    "bpmEstimated": true,
+    "chords": "[Intro] Em  D/F#  G\n        Em  D/F#  G\n\n[Verso]\nEm          D/F#     G\nHá muito mais que isto\nC              Em     D       C\nEspírito Santo sopra em nós\nEm          D/F#             G\nHá muito mais que isto\nC              Em     D         C\nEspírito Santo esperamos por ti\nAm          G/B      D/F#\nEnche-nos outra vez\nAm          G/B      D/F#\nEnche-nos outra vez!\n\n[Refrão]\n       G                 D/F#\nFogo de Deus, acende em nós\nEm      D        C\nPaixão pelo teu nome\n            G             D/F#\nEspírito de Deus, derrama aqui\n       Em            D\nO teu poder, o teu amor\nC\nEm nós!\n\n[Segunda Parte]\nEm     D/F#  G\nVento impetuoso,\nC         Em     D     C\nEnche-nos com o teu poder\nEm        D/F#      G\nVem libertar os cativos\nC        Em         D     C\nQueremos viver pra o teu louvor\nAm        G/B  D/F#\nDerrama a tua glória\nAm        G/B  D/F#\nDerrama a tua glória!\n\n[Refrão]\n       G                 D/F#\nFogo de Deus, acende em nós\nEm       D       C\nPaixão pelo teu nome\n            G             D/F#\nEspírito de Deus, derrama aqui\n       Em            D\nO teu poder, o teu amor\nC      Em\nEm nós!\n\n[Ponte]\nC                  D\nVem acende em nós, Senhor\n                   Em\nVem acende em nós, Senhor\nVem acende nós\nD/F#\nPaixão pelo teu nome!",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro — instrumental]\n\n[Verso]\nHá muito mais que isto\nEspírito Santo sopra em nós\nHá muito mais que isto\nEspírito Santo esperamos por ti\nEnche-nos outra vez\nEnche-nos outra vez!\n\n[Refrão]\nFogo de Deus, acende em nós\nPaixão pelo teu nome\nEspírito de Deus, derrama aqui\nO teu poder, o teu amor\nEm nós!\n\n[Segunda Parte]\nVento impetuoso,\nEnche-nos com o teu poder\nVem libertar os cativos\nQueremos viver pra o teu louvor\nDerrama a tua glória\nDerrama a tua glória!\n\n[Refrão]\nFogo de Deus, acende em nós\nPaixão pelo teu nome\nEspírito de Deus, derrama aqui\nO teu poder, o teu amor\nEm nós!\n\n[Ponte]\nVem acende em nós, Senhor\nVem acende em nós, Senhor\nVem acende nós\nPaixão pelo teu nome!",
+    "lyricsOnly": false,
+    "musicalKey": "G",
+    "sourceUrl": "https://www.louvorescifrados.com.br/2026/09/cifra-fogo-de-deus-andre-valadao",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "avivamento",
+      "Espírito Santo",
+      "consagração"
+    ],
+    "title": "Fogo de Deus"
+  },
+  "version": 1
+}

@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:15:49.935Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:12.884-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:12.884Z"
+  },
+  "song": {
+    "artist": "Adoração & Adoradores",
+    "bpm": 79,
+    "bpmEstimated": false,
+    "chords": "[Intro]\n( A  E  F#m  D )\n\n[Primeira Parte]\n    A            E\nPoderoso, nunca falhará\nF#m         D\nMaravilhoso Deus\n            A                E\nMais que buscamos, mais que pedimos\nF#m      D     E\nGrandes coisas faz\n\n[Refrão]\n       A                E\nRessurgiu, e a morte venceu\n       F#m   F#m/E  D\nNosso Deus é   poderoso\n       A/C#           E\nEm Seu nome, vamos vencer\n       F#m   F#m/E  D\nNosso Deus é   poderoso\n( A  E  F#m  D )\n\n[Segunda Parte]\n        A           E\nDeus conosco, sempre perto está\nF#m          D\nDando a solução\n            A                  E\nMais que sabemos, mais que esperamos\nF#m      D     E\nGrandes coisas faz\n        A             E\nDeus conosco, nos conduzirá\n              F#m   E               D\nJamais nos deixa, jamais nos deixa\n         A               E\nDeus por nós, quer nos abraçar\n              F#m  E              D\nEle nunca falha, Ele nunca falha",
+    "defaultView": "lyrics",
+    "keyEstimated": true,
+    "lyrics": "[Intro — instrumental]\n\n[Primeira Parte]\nPoderoso, nunca falhará\nMaravilhoso Deus\nMais que buscamos, mais que pedimos\nGrandes coisas faz\n\n[Refrão]\nRessurgiu, e a morte venceu\nNosso Deus é poderoso\nEm Seu nome, vamos vencer\nNosso Deus é poderoso\n\n[Segunda Parte]\nDeus conosco, sempre perto está\nDando a solução\nMais que sabemos, mais que esperamos\nGrandes coisas faz\nDeus conosco, nos conduzirá\nJamais nos deixa, jamais nos deixa\nDeus por nós, quer nos abraçar\nEle nunca falha, Ele nunca falha",
+    "lyricsOnly": false,
+    "musicalKey": "A",
+    "sourceUrl": "https://www.cifraclub.com.br/adoracao-e-adoradores/nosso-deus-e-poderoso/",
+    "tablatureRemoved": true,
+    "tags": [
+      "louvor",
+      "celebração",
+      "fé",
+      "esperança"
+    ],
+    "title": "Nosso Deus É Poderoso"
+  },
+  "version": 1
+}

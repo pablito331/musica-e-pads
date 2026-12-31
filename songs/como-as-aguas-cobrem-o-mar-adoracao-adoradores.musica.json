@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:17:57.632-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:17:57.632Z"
+  },
+  "song": {
+    "artist": "Adoração & Adoradores",
+    "bpm": 72,
+    "bpmEstimated": true,
+    "chords": "(intro) E B E/G# A\n                C#m E/G#\nComo as águas\nA               B\nCobrem o mar\n            C#m E/G#\nToda a terra\n                A           B\nSe encherá da tua glória\n         C#m E/G#\nPois só Tu És\nA             B       F#m7 (A B)\nDigno de adoração\nE/G#       A      B      A\nUm dia todo olho te verá\nE/G#     A          B        A\nTodo joelho se dobrará ante ti\nC#m      B              A\nE toda língua confessará\n         B        E/G# A    B\nQue Tu És o Senhor\n(interlúdio) E B E/G# A\nE/G# A\nDigno\nC#m    B           C C#m\nÉ o cordeiro de receber\n             F#m           B\nGlória, honra e poder\nE/G# A\nDigno\nC#m    B           C C#m\nÉ o cordeiro de receber\n             F#m            A B\nGlória, honra e poder\n         E/G#  A           B\nQue Tu És o Senhor\n( E B E/G# A )",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "Como as águas cobrem o mar\nToda a Terra se encherá da Tua glória\nPois só Tu és digno de adoração\nComo as águas cobrem o mar\nToda a Terra se encherá da Tua glória\nPois só Tu és digno de adoração\n\nUm dia, todo olho Te verá\nTodo joelho se dobrará ante Ti\nE toda a língua confessará\nQue Tu és o Senhor\n\nComo as águas cobrem o mar\nToda a Terra se encherá da Tua glória\nPois só Tu és digno de adoração\n\nUm dia, todo olho Te verá\nTodo joelho se dobrará ante Ti\nE toda a língua confessará\nQue Tu és o Senhor\nUm dia, todo olho Te verá\nTodo joelho se dobrará ante Ti\nE toda a língua confessará\nQue Tu és o Senhor\n\nDigno é o Cordeiro\nDe receber glória\nHonra e poder\nDigno é o Cordeiro\nDe receber glória\nHonra e poder\nDigno é o Cordeiro\nDe receber glória\nHonra e poder\nDigno é o Cordeiro\nDe receber glória\nHonra e poder\n\nUm dia, todo olho Te verá\nTodo joelho se dobrará ante Ti\nE toda a língua confessará\nQue Tu és o Senhor\nUm dia, todo olho Te verá\nTodo joelho se dobrará ante Ti\nE toda a língua confessará\nQue Tu és o Senhor\nQue Tu és o Senhor\nQue Tu és o Senhor\nTu és, oh\nToda língua confessará\nTodo olho verá",
+    "lyricsOnly": false,
+    "musicalKey": "E",
+    "sourceUrl": "https://www.cifraclub.com.br/adoracao-e-adoradores/como-as-aguas-cobrem-mar/",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "louvor",
+      "avivamento",
+      "volta de Jesus"
+    ],
+    "title": "Como as Águas Cobrem o Mar"
+  },
+  "version": 1
+}

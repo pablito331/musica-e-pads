@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:17:59.965-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:17:59.965Z"
+  },
+  "song": {
+    "artist": "Adoração e Adoradores",
+    "bpm": 63,
+    "bpmEstimated": true,
+    "chords": "D           A\nEm espírito, em verdade\nG           D\nTe adoramos, te adoramos\nBm     Bm/Bb   Bm/A   Bm/G#\nRei dos reis e Senhor\nG      Em     A     A/C#\nTe entregamos nosso viver\nG       Bm      A\nPra te adorar, ó Rei dos reis\nG       Bm      A\nFoi que eu nasci, ó Rei Jesus\nBm\nMeu prazer é te louvar\nF#m        Em\nMeu prazer é estar\nA          D\nNos átrios do Senhor\nA          Bm\nMeu prazer é viver\nF#m        Em\nNa casa de Deus\nA          D\nOnde flui o amor",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "Em espírito, em verdade\nTe adoramos, te adoramos\nRei dos reis e Senhor\nTe entregamos nosso viver\nPra te adorar, ó Rei dos reis\nFoi que eu nasci, ó Rei Jesus\nMeu prazer é te louvar\nMeu prazer é estar\nNos átrios do Senhor\nMeu prazer é viver\nNa casa de Deus\nOnde flui o amor",
+    "lyricsOnly": false,
+    "musicalKey": "D",
+    "sourceUrl": "https://worshipcifras.com.br/cifra/adoracao-e-adoradores/em-espirito-em-verdade",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "louvor",
+      "intimidade",
+      "consagração"
+    ],
+    "title": "Em Espírito Em Verdade"
+  },
+  "version": 1
+}

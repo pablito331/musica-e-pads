@@ -1,0 +1,37 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:18.795-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:18.795Z"
+  },
+  "song": {
+    "artist": "Diante do Trono",
+    "bpm": 130,
+    "bpmEstimated": true,
+    "chords": "[Intro]\nC  D/C  C  D/C        C  D/C  C  D/C\n[Verso 1]\nC          D/C C     C7M  D/C   C\nQuero celebrar minha nova vida\n        D/C  C      C7M D/C  E4  E\nQuero celebrar minha nova vida\nAm            G/D  D C/D  D  G\nEu não queria mais viver\n        G  D/F#       E  D/F#  E/G#  Am7\nMas teu perdão me fez renascer\n               G/D  D    C/D D   G  B4  B\nMe trouxe esperança e nova vida\nAm                     G/D D  C/D  D\nCom meu Jesus eu vou caminhando\nG         D/F#    E         D/F# E/G#\nMeu coração está transbordando\nAm7                     G/D  D     C/D D  G  B4  B\nDesta alegria que eu sinto em ter a vida\n[Refrão]\nAm7 G/B    D     Am7 G/B    D\nCelebrai a vida, celebrai Jesus!\nAm7 G/B    D    Am7  G/B  D\nCelebrai a nova vida!\nAm7 G/B    D     Am7 G/B    D\nCelebrai a vida, celebrai Jesus!\nAm7 G/B    D    Am7 G/B D     G  A/G\nCelebrai a nova vida com Jesus!\nG          A/G\nCelebrai Jesus!\n[Verso 2]\nC        D/C  C      C7M D/C   C\nQuero celebrar minha nova vida\n        D/C  C     C7M D/C  E4  E/G#\nQuero celebrar minha nova vida\nAm7                 G/D D C/D  D\nEsta é a hora de adorar\nG         D/F#      E D/F#  E/G#\nVenha até ele sem hesitar\nAm7                   G/D D C/D D      G  B4  B\nCom todo o seu coração celebre a vida\nAm7                       G/D D  C/D D\nDeixe a tristeza e a ansiedade\nG            D/F# E     D/F# E/G#\nEle é alegria de verdade\nAm7                   G/D D C/D D      G  B4  B\nDe todo o seu coração celebre a vida\n[Refrão]\nAm7 G/B    D     Am7 G/B    D\nCelebrai a vida, celebrai Jesus!\nAm7 G/B    D    Am7  G/B  D\nCelebrai a nova vida!\nAm7 G/B    D     Am7 G/B    D\nCelebrai a vida, celebrai Jesus!\nAm7 G/B    D    Am7 G/B D     G  A/G\nCelebrai a nova vida com Jesus!\nG          A/G\nCelebrai Jesus!\nAm7 G/B    D     Am7 G/B    D\nCelebrai a vida, celebrai Jesus!\nAm7 G/B    D    Am7  G/B  D\nCelebrai a nova vida!\nAm7 G/B    D     Am7 G/B    D\nCelebrai a vida, celebrai Jesus!\nAm7 G/B    D    Am7 G/B D     G  A/G\nCelebrai a nova vida com Jesus!\nG          A/G\nCelebrai Jesus!\n[Pós-Refrão]\nAm7 D      G\nCelebrai Jesus! ( F  F  F  G )\nAm7 D      G\nCelebrai Jesus! ( F  F  F  G )\nAm7 D      G\nCelebrai Jesus! ( F  F  F  G )\nAm7 D      G\nCelebrai Jesus! ( F  F  F  G )\nAm7 D      G\nCelebrai Jesus! ( F  F  F  G )\nAm7 D      G\nCelebrai Jesus! ( F  F  F  G )\nAm7 D      G\nCelebrai Jesus! ( F  F  F  G )\nAm7 D      G\nCelebrai Jesus! ( F  F  F  F  F  G )\n[Refrão Final]\nAm7 G/B    D     Am7 G/B    D\nCelebrai a vida, celebrai Jesus!\nAm7 G/B    D    Am7  G/B  D\nCelebrai a nova vida!\nAm7 G/B    D     Am7 G/B    D\nCelebrai a vida, celebrai Jesus!\nAm7 G/B    D    Am7 G/B D     G  A/G\nCelebrai a nova vida com Jesus!\nG          A/G\nCelebrai Jesus!\n[Final]\nAm7 D     Am7 D     Am7 D      G\nCelebrai, celebrai, celebrai Jesus! [ F F G G (stop) ]",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro — instrumental]\n[Verso 1]\nQuero celebrar minha nova vida\nQuero celebrar minha nova vida\nEu não queria mais viver\nMas teu perdão me fez renascer\nMe trouxe esperança e nova vida\nCom meu Jesus eu vou caminhando\nMeu coração está transbordando\nDesta alegria que eu sinto em ter a vida\n[Refrão]\nCelebrai a vida, celebrai Jesus!\nCelebrai a nova vida!\nCelebrai a vida, celebrai Jesus!\nCelebrai a nova vida com Jesus!\nCelebrai Jesus!\n[Verso 2]\nQuero celebrar minha nova vida\nQuero celebrar minha nova vida\nEsta é a hora de adorar\nVenha até ele sem hesitar\nCom todo o seu coração celebre a vida\nDeixe a tristeza e a ansiedade\nEle é alegria de verdade\nDe todo o seu coração celebre a vida\n[Refrão]\nCelebrai a vida, celebrai Jesus!\nCelebrai a nova vida!\nCelebrai a vida, celebrai Jesus!\nCelebrai a nova vida com Jesus!\nCelebrai Jesus!\nCelebrai a vida, celebrai Jesus!\nCelebrai a nova vida!\nCelebrai a vida, celebrai Jesus!\nCelebrai a nova vida com Jesus!\nCelebrai Jesus!\n[Pós-Refrão]\nCelebrai Jesus! ( F F F G )\nCelebrai Jesus! ( F F F G )\nCelebrai Jesus! ( F F F G )\nCelebrai Jesus! ( F F F G )\nCelebrai Jesus! ( F F F G )\nCelebrai Jesus! ( F F F G )\nCelebrai Jesus! ( F F F G )\nCelebrai Jesus! ( F F F F F G )\n[Refrão Final]\nCelebrai a vida, celebrai Jesus!\nCelebrai a nova vida!\nCelebrai a vida, celebrai Jesus!\nCelebrai a nova vida com Jesus!\nCelebrai Jesus!\n[Final]\nCelebrai, celebrai, celebrai Jesus! [ F F G G (stop) ]",
+    "lyricsOnly": false,
+    "musicalKey": "G",
+    "sourceUrl": "https://www.louvorescifrados.com.br/2026/09/cifra-quero-celebrar-diante-do-trono",
+    "tablatureRemoved": true,
+    "tags": [
+      "celebração",
+      "júbilo",
+      "louvor",
+      "gratidão",
+      "abertura"
+    ],
+    "title": "Quero Celebrar"
+  },
+  "version": 1
+}

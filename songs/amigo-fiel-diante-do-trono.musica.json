@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:17:55.796-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:17:55.796Z"
+  },
+  "song": {
+    "artist": "Diante do Trono",
+    "bpm": 70,
+    "bpmEstimated": true,
+    "chords": "[Intro] G  D/F#  Em  G/D  Am7(9)  C/D  D\n        G  D/F#  Em  G/D  Am7(9)  Am7  G/B  C  C/D\nG       D/F#       Em\n  Não há      maior\nG/D           Am7(9)         D4     D\nNão há   igual      a     ti\nG    D/F#     Em\n   Amigo  fiel\nG/D       Am7(9)    D4    D\nConsolador,     tu és\nG       D/F#       Em\n  Não há      maior\nG/D           Am7(9)         D4     D\nNão há   igual      a     ti\nG    D/F#     Em\n   Amigo  fiel\nG/D       Am7(9)    D4    D\nConsolador,     tu és\n[Refrão]\nAm7(9)          D4\n     Eu quero me entregar\nAm7(9)           D4         D\n     Eu quero derramar\n        G9      D/F#      Am7(9)\nA minha vida em teu   altar\n     B7°  Em       D   C   G/B   Am7(9)\nA minha    vida em teu altar\nAm7(9)          D4\n     Eu quero me entregar\nAm7(9)           D4         D\n     Eu quero derramar\n        G9      D/F#      Am7(9)\nA minha vida em teu   altar\n     B7°  Em       D   C   D   G\nA minha    vida em teu altar\nG   D/F#       Em\n  Atrai-me Senhor\nG/D         Am7(9)       D4      D\nEu correrei        para ti\nG            D/F#      Em\n  Em teus braços de amor\nG/D        Am7(9)     D4     D\nMe esconderei,   atrai-me\nG     D/F#       Em\n  Atrai-me Senhor\nG/D         Am7(9)       D4      D\nEu correrei        para ti\nG            D/F#      Em\n  Em teus braços de amor\nG/D        Am7(9)     D4     D\nMe esconderei,   atrai-me\n[Refrão]\nAm7(9)          D4\n     Eu quero me entregar\nAm7(9)           D4         D\n     Eu quero derramar\n        G9      D/F#      Am7(9)\nA minha vida em teu   altar\n     B7°  Em       D   C   G/B   Am7(9)\nA minha    vida em teu altar\nAm7(9)          D4\n     Eu quero me entregar\nAm7(9)           D4         D\n     Eu quero derramar\n        G9      D/F#      Am7(9)\nA minha vida em teu   altar\n     B7°  Em       D       C   G Am7\nA minha    vida em teu altar\n                     G/B\n   Tu me sondas e conheces\nAm7      G/B         Em7\n   Vê se há em mim algum caminho mau\nAm7                G/B\n   És o meu esconderijo\n      F7M                 Am7            D     E\nTu me cercas com  alegres cantos de livramento\n[Sobe o tom para A]\nA     E/G#  F#m\n  Não há maior\nA/E      Bm7   C#m7  D9   D/E\nNão há igual     a   ti\nA    E/G#     F#m\n  Amigo    fiel\nA/E    Bm7      D/E  E  D/E  E\nConsolador tu és\nA    E/G#     F#m\n  Atrai-me Senhor\nA/E      Bm7     D/E      E\nEu correrei para ti\nA           E/G#       F#m\n  Em teus braços de amor\nA/E       Bm7  D       E\nMe esconderei atrai-me\nBm7           E\n    Eu quero me entregar\nBm7            D/E         E\n    Eu quero derramar\n        A9      E/G#    Bm7\nA minha vida em teu altar\n    C7/F   F#m7     F#m7/E\nA minha     vida em   teu  altar\n[Final] Bm7  A/C#  D  D/E  A",
+    "defaultView": "lyrics",
+    "keyEstimated": true,
+    "lyrics": "[Intro] G D/F# Em G/D Am7(9) C/D D\nG D/F# Em G/D Am7(9) Am7 G/B C C/D\nNão há maior\nG/D Am7(9) D4 D\nNão há igual a ti\nAmigo fiel\nG/D Am7(9) D4 D\nConsolador, tu és\nNão há maior\nG/D Am7(9) D4 D\nNão há igual a ti\nAmigo fiel\nG/D Am7(9) D4 D\nConsolador, tu és\n[Refrão]\nAm7(9) D4\nEu quero me entregar\nAm7(9) D4 D\nEu quero derramar\nG9 D/F# Am7(9)\nA minha vida em teu altar\nB7° Em D C G/B Am7(9)\nA minha vida em teu altar\nAm7(9) D4\nEu quero me entregar\nAm7(9) D4 D\nEu quero derramar\nG9 D/F# Am7(9)\nA minha vida em teu altar\nB7° Em D C D G\nA minha vida em teu altar\nAtrai-me Senhor\nG/D Am7(9) D4 D\nEu correrei para ti\nEm teus braços de amor\nG/D Am7(9) D4 D\nMe esconderei, atrai-me\nAtrai-me Senhor\nG/D Am7(9) D4 D\nEu correrei para ti\nEm teus braços de amor\nG/D Am7(9) D4 D\nMe esconderei, atrai-me\n[Refrão]\nAm7(9) D4\nEu quero me entregar\nAm7(9) D4 D\nEu quero derramar\nG9 D/F# Am7(9)\nA minha vida em teu altar\nB7° Em D C G/B Am7(9)\nA minha vida em teu altar\nAm7(9) D4\nEu quero me entregar\nAm7(9) D4 D\nEu quero derramar\nG9 D/F# Am7(9)\nA minha vida em teu altar\nB7° Em D C G Am7\nA minha vida em teu altar\nTu me sondas e conheces\nVê se há em mim algum caminho mau\nÉs o meu esconderijo\nTu me cercas com alegres cantos de livramento\n[Sobe o tom para A]\nNão há maior\nNão há igual a ti\nAmigo fiel\nConsolador tu és\nAtrai-me Senhor\nEu correrei para ti\nEm teus braços de amor\nMe esconderei atrai-me\nEu quero me entregar\nEu quero derramar\nA minha vida em teu altar\nA minha vida em teu altar\n[Final]",
+    "lyricsOnly": false,
+    "musicalKey": "G",
+    "sourceUrl": "https://cifratrack.com.br/cifras/diante-do-trono/amigo-fiel",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "intimidade",
+      "consagração",
+      "Espírito Santo"
+    ],
+    "title": "Amigo Fiel"
+  },
+  "version": 1
+}

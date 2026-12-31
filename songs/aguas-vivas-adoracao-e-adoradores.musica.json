@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:17:54.113-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:17:54.113Z"
+  },
+  "song": {
+    "artist": "Adoração e Adoradores",
+    "bpm": 67,
+    "bpmEstimated": true,
+    "chords": "[Intro]  D9   Dmaj7(9)    G     2X\nD               G\nMinh'alma Te deseja\nD                    G\nMeu espirito anela por Ti\nEm7              D/F#\nA cada dia sou levado a Te buscar\nG                   A4        A\nMeu desejo e no Teu rio mergulhar\nD                  G\nTenho sede de Tuas águas\nD                            G\nNela encontro paz em meio a tribulação\nEm7                    D/F#\nEnquanto Te adoramos, enche este lugar\nG                      A4         A\nDo Rio que jorra do Teu trono sem cessar\nD9        Dmaj7(9)             G\nÁguas vivas fluem do trono de Deus\nD9          Dmaj7(9)           G\nÁguas vivas fluem do trono de Deus\nBm7         A                 G\nÁguas vivas fluem do trono de Deus\nBm7        A/C#               G\nÁguas vivas fluem do trono de Deus\n       A9               Bm7   G\nVem me tocar com as Tuas águas\n       A9            Bm7   G\nVem me curar com o Teu rio\n       A9                    Bm7   G\nVem transformar meu lamento em festa\n          A9                    Bm7   G\nLeva-me ao lugar onde flui a Tua unção",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro] D9 Dmaj7(9) G 2X\nMinh'alma Te deseja\nMeu espirito anela por Ti\nA cada dia sou levado a Te buscar\nMeu desejo e no Teu rio mergulhar\nTenho sede de Tuas águas\nNela encontro paz em meio a tribulação\nEnquanto Te adoramos, enche este lugar\nDo Rio que jorra do Teu trono sem cessar\nD9 Dmaj7(9) G\nÁguas vivas fluem do trono de Deus\nD9 Dmaj7(9) G\nÁguas vivas fluem do trono de Deus\nÁguas vivas fluem do trono de Deus\nÁguas vivas fluem do trono de Deus\nVem me tocar com as Tuas águas\nVem me curar com o Teu rio\nVem transformar meu lamento em festa\nLeva-me ao lugar onde flui a Tua unção",
+    "lyricsOnly": false,
+    "musicalKey": "D",
+    "sourceUrl": "https://www.e-chords.com/chords/adoracao-e-adoradores/aguas-vivas",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "intimidade",
+      "cura",
+      "Espírito Santo"
+    ],
+    "title": "Águas Vivas"
+  },
+  "version": 1
+}

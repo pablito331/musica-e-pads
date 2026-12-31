@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:15:49.935Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:03.285-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:03.285Z"
+  },
+  "song": {
+    "artist": "Adoração & Adoradores",
+    "bpm": 70,
+    "bpmEstimated": true,
+    "chords": "[Intro] E  B/D#  C#m  A\n        E  B  A\nE           B/D#\nMaravilhoso Deus\nC#m        A\nOnipotente rei\nE             B       A\nDigno de adoração, tú és\nE               B/D#\nDas trevas me tirou\nC#m                 A\nLuz trouxe em meu viver\nE              B       A\nNunca experimentei tão grande amor\n[Refrão]\nA                   C#m          B\nEu sou teu, somente teu minha vida eu rendo a ti\n     A           C#m          B\nNada pode me separar do teu amor\n          A       C#m           B\nEm meio às tribulações Teu nome glorificarei\n      F#m  A           B\nSó tú és    meu amado Deus\n( E  B/D#  C#m  A )\n( E  B  A )\nE             B/D#\nMeu coração curou\nC#m            A\nAgora eu livre sou\nE              B         A\nDos medos me livrou com teu amor\n[Refrão]\nA                   C#m          B\nEu sou teu, somente teu  minha vida eu rendo a ti\n     A           C#m          B\nNada pode me separar do teu amor\n          A       C#m           B\nEm meio às tribulações Teu nome glorificarei\n      F#m  A           B\nSó tú és    meu amado Deus\n[Ponte]\nF#m              C#m\nOoooooh    ooooooh\nB\nOoooooh ooooooh",
+    "defaultView": "lyrics",
+    "keyEstimated": true,
+    "lyrics": "[Intro — instrumental]\nMaravilhoso Deus\nOnipotente rei\nDigno de adoração, tú és\nDas trevas me tirou\nLuz trouxe em meu viver\nNunca experimentei tão grande amor\n[Refrão]\nEu sou teu, somente teu minha vida eu rendo a ti\nNada pode me separar do teu amor\nEm meio às tribulações Teu nome glorificarei\nSó tú és meu amado Deus\nMeu coração curou\nAgora eu livre sou\nDos medos me livrou com teu amor\n[Refrão]\nEu sou teu, somente teu minha vida eu rendo a ti\nNada pode me separar do teu amor\nEm meio às tribulações Teu nome glorificarei\nSó tú és meu amado Deus\n[Ponte]\nOoooooh ooooooh\nOoooooh ooooooh",
+    "lyricsOnly": false,
+    "musicalKey": "E",
+    "sourceUrl": "https://www.cifraclub.com.br/adoracao-e-adoradores/eu-sou-teu/",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "consagração",
+      "intimidade",
+      "esperança"
+    ],
+    "title": "Eu Sou Teu"
+  },
+  "version": 1
+}

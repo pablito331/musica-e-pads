@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:15:49.935Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:04.351-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:04.351Z"
+  },
+  "song": {
+    "artist": "Adoração & Adoradores",
+    "bpm": 130,
+    "bpmEstimated": true,
+    "chords": "[Intro] E  Bm  D  A\nE          Bm               D                A\n  Naquele dia em que Minha vida entreguei a Ti\nE          Bm               D                     A\n  Meu coração mudou, Minha vida então se transformou\nE            Bm                D              A\n  Agora não vivo mais eu, Mas Cristo vive em mim\nE                  Bm\n  Não buscarei as coisas do mundo\n   D                  A\nE sim as que Eternas são\n[Refrão]\n    E       Bm      D                   A\nEu vou, eu vou, Um dia eu vou morar no céu\n    E                 Bm\nE eternamente eu Te adorarei,   (2x)\n               D             A\nPois todas as lágrimas cessarão\n[Ponte]\nC    D C      D C      D               E\n Aleluia, Aleluia, Aleluia ao Rei dos reis. (3x)\n[Refrão]\n    E       Bm      D                   A\nEu vou, eu vou, Um dia eu vou morar no céu\n    E                 Bm\nE eternamente eu Te adorarei,   (várias vezes)\n               D             A\nPois todas as lágrimas cessarão",
+    "defaultView": "lyrics",
+    "keyEstimated": true,
+    "lyrics": "[Intro — instrumental]\nNaquele dia em que Minha vida entreguei a Ti\nMeu coração mudou, Minha vida então se transformou\nAgora não vivo mais eu, Mas Cristo vive em mim\nNão buscarei as coisas do mundo\nE sim as que Eternas são\n[Refrão]\nEu vou, eu vou, Um dia eu vou morar no céu\nE eternamente eu Te adorarei, (2x)\nPois todas as lágrimas cessarão\n[Ponte]\nAleluia, Aleluia, Aleluia ao Rei dos reis. (3x)\n[Refrão]\nEu vou, eu vou, Um dia eu vou morar no céu\nE eternamente eu Te adorarei, (várias vezes)\nPois todas as lágrimas cessarão",
+    "lyricsOnly": false,
+    "musicalKey": "A",
+    "sourceUrl": "https://www.cifraclub.com.br/adoracao-e-adoradores/eu-vou-morar-no-ceu/",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "louvor",
+      "celebração",
+      "esperança"
+    ],
+    "title": "Eu Vou Morar No Céu"
+  },
+  "version": 1
+}

@@ -1,0 +1,37 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:25.743-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:25.743Z"
+  },
+  "song": {
+    "artist": "Adoração e Adoradores",
+    "bpm": 132,
+    "bpmEstimated": false,
+    "chords": "[Intro]\nE5  B11/D#  D2(6)  A9/C#\nE5  B11/D#  D2(6)  A9/C#\n[Verso]\nE5\nSenhor, Tu és bom\n     B11/D#             D2(6)  A9/C#\nTua misericórdia é pra sempre\nE5\nSenhor, Tu és bom\n     B11/D#             D2(6)  A9/C#\nTua misericórdia é pra sempre\n[Pré-Refrão]\nA2               B4\nTodos os povos te exaltarão\nC7M       D2(6)\nDe geração em geração\n[Refrão]\n    E   B4  D2(6)    A9\nTe adorarei, Aleluia! Aleluia!\n    E   B4               D2(6)  A9\nTe adorarei, por tudo que és\n    E   B4  D2(6)    A9\nTe adorarei, Aleluia! Aleluia!\n    E/G#  Bm7              C7M  D2(6)\nTe adorarei, por tudo que és\n       E  G6  A9\nDeus é bom\n( E5  D2(6)  A9/C# )\n[Verso]\nE5\nSenhor, Tu és bom\n     B11/D#             D2(6)  A9/C#\nTua misericórdia é pra sempre\nE5\nSenhor, Tu és bom\n     B11/D#             D2(6)  A9/C#\nTua misericórdia é pra sempre\n[Pré-Refrão]\nA2               B4\nTodos os povos te exaltarão\nC7M       D2(6)\nDe geração em geração\n[Refrão]\n    E   B4  D2(6)    A9\nTe adorarei, Aleluia! Aleluia!\n    E   B4               D2(6)  A9\nTe adorarei, por tudo que és\n    E   B4  D2(6)    A9\nTe adorarei, Aleluia! Aleluia!\n    E/G#  Bm7              C7M  D2(6)\nTe adorarei, por tudo que és\n       E  G6  A9\nDeus é bom\n( E5  D2(6)  A9/C# )\n( E  G6  A9 )\n( E5  D2(6)  A9/C# )\n[Ponte]\nC7M  B4  E5  G6    A9\nDeus é bom o tempo todo\n        E5  D2(6)     A9/C#\nO tempo todo, Deus é bom\n        E5  G6    A9\nDeus é bom o tempo todo\n        E5  D2(6)     A9/C#\nO tempo todo, Deus é bom\nC7M  B4  E5  G6    A9\nDeus é bom o tempo todo\n        E5  D2(6)     A9/C#\nO tempo todo, Deus é bom\n        E5  G6    A9\nDeus é bom o tempo todo\n        E5  D2(6)     A9/C#  C7M  D2(6)\nO tempo todo, Deus é bom\n( C#5  D5  C#5  D5 )\n( C#5  D5  C#5  D5  E5 )\n( C#5  D5  C#5  D5 )\n( C#5  D5  C#5  D5  G5  E5 )\n( C#5  D5  C#5  D5 )\n( C#5  D5  C#5  D5  E5 )\n( C#5  D5  C#5  D5 )\n( C#5  D5  C#5  D5  G5  E5 )\n[Solo]\nC#5  D5  C#5  D5\nC#5  D5  C#5  D5  E5\nC#5  D5  C#5  D5\nC#5  D5  C#5  D5  G5  E5\nC#5  D5  C#5  D5\nC#5  D5  C#5  D5  E5\nC#5  D5  C#5  D5\nC#5  D5  C#5  D5  G5  E5\nE  B4  C7M  D2(6)\n[Refrão]\n    E   B4  D2(6)    A9\nTe adorarei, Aleluia! Aleluia!\n    E   B4               D2(6)  A9\nTe adorarei, por tudo que és\n    E   B4  D2(6)    A9\nTe adorarei, Aleluia! Aleluia!\n    E/G#  Bm7              C7M  D2(6)\nTe adorarei, por tudo que és\n            C7M  D2(6)\nPor tudo que és\n            C7M  D2(6)\nPor tudo que és\nE\nDeus é bom",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro — instrumental]\nE5 B11/D# D2(6) A9/C#\nE5 B11/D# D2(6) A9/C#\n[Verso]\nSenhor, Tu és bom\nB11/D# D2(6) A9/C#\nTua misericórdia é pra sempre\nSenhor, Tu és bom\nB11/D# D2(6) A9/C#\nTua misericórdia é pra sempre\n[Pré-Refrão]\nTodos os povos te exaltarão\nC7M D2(6)\nDe geração em geração\n[Refrão]\nE B4 D2(6) A9\nTe adorarei, Aleluia! Aleluia!\nE B4 D2(6) A9\nTe adorarei, por tudo que és\nE B4 D2(6) A9\nTe adorarei, Aleluia! Aleluia!\nE/G# Bm7 C7M D2(6)\nTe adorarei, por tudo que és\nDeus é bom\n( E5 D2(6) A9/C# )\n[Verso]\nSenhor, Tu és bom\nB11/D# D2(6) A9/C#\nTua misericórdia é pra sempre\nSenhor, Tu és bom\nB11/D# D2(6) A9/C#\nTua misericórdia é pra sempre\n[Pré-Refrão]\nTodos os povos te exaltarão\nC7M D2(6)\nDe geração em geração\n[Refrão]\nE B4 D2(6) A9\nTe adorarei, Aleluia! Aleluia!\nE B4 D2(6) A9\nTe adorarei, por tudo que és\nE B4 D2(6) A9\nTe adorarei, Aleluia! Aleluia!\nE/G# Bm7 C7M D2(6)\nTe adorarei, por tudo que és\nDeus é bom\n( E5 D2(6) A9/C# )\n( E5 D2(6) A9/C# )\n[Ponte]\nDeus é bom o tempo todo\nE5 D2(6) A9/C#\nO tempo todo, Deus é bom\nDeus é bom o tempo todo\nE5 D2(6) A9/C#\nO tempo todo, Deus é bom\nDeus é bom o tempo todo\nE5 D2(6) A9/C#\nO tempo todo, Deus é bom\nDeus é bom o tempo todo\nE5 D2(6) A9/C# C7M D2(6)\nO tempo todo, Deus é bom\n[Solo — instrumental]\nE B4 C7M D2(6)\n[Refrão]\nE B4 D2(6) A9\nTe adorarei, Aleluia! Aleluia!\nE B4 D2(6) A9\nTe adorarei, por tudo que és\nE B4 D2(6) A9\nTe adorarei, Aleluia! Aleluia!\nE/G# Bm7 C7M D2(6)\nTe adorarei, por tudo que és\nC7M D2(6)\nPor tudo que és\nC7M D2(6)\nPor tudo que és\nDeus é bom",
+    "lyricsOnly": false,
+    "musicalKey": "E",
+    "sourceUrl": "https://www.louvorescifrados.com.br/2026/09/cifra-tu-es-bom-adoracao-e-adoradores",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "louvor",
+      "júbilo",
+      "celebração",
+      "gratidão"
+    ],
+    "title": "Tu És Bom"
+  },
+  "version": 1
+}

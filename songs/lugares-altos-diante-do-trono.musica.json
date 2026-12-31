@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:09.801-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:09.801Z"
+  },
+  "song": {
+    "artist": "Diante do Trono",
+    "bpm": 120,
+    "bpmEstimated": true,
+    "chords": "[Intro]\nA  E/A  A  E/A  G        D/G  G  D/G  A  E/A\nA  E/A  G  D/G  F  E\n\n      A9            G9\nO Senhor é a minha força\n     Bm7                        E4  E\nEle faz os meus pés como os da corsa\n    F#m7       C#m7\nO Senhor, o soberano\n    D9     Bm7          E4  E\nMe faz andar em lugares altos\n\n      A9            G9\nO Senhor é a minha força\n     Bm7                        E4  E\nEle faz os meus pés como os da corsa\n    F#m7       C#m7\nO Senhor, o soberano\n    D9      G          D/F#  E4  E/G#\nMe faz andar em lugares altos\n\n              A9                D\nEle me faz andar, Ele me faz andar\n              Bm7            E4  E/G#\nEle me faz andar em lugares altos\n             F#m   E/G#    A    D\nEle me faz andar,  Ele me faz andar\nA/C#         G   D/F#      E4  E    E4\nEle me faz andar em lugares altos\n\n  E          F#m7     E               D\nAcima dos problemas, acima das tribulações\nA/C#       Bm7    A             E/G#\nAcima do pecado, acima das tentações\n  E        E/F   F#m7   E/G#        E/A   D9\nAcima das minhas dores, acima das perseguições\nA/C#         Bm7                   E  F#m  C#m  D\nAcima deste mundo, acima das desilusões\n\n      A9            G9\nO Senhor é a minha força\n     Bm7                        E4  E\nEle faz os meus pés como os da corsa\n    F#m7       C#m7\nO Senhor, o soberano\n    D9      G          D/F#  E4  E/G#\nMe faz andar em lugares altos\n\n              A9                D\nEle me faz andar, Ele me faz andar\n              Bm7            E4  E/G#\nEle me faz andar em lugares altos\n             F#m   E/G#    A    D\nEle me faz andar,  Ele me faz andar\nA/C#         G   D/F#      E4  E    E4\nEle me faz andar em lugares altos\n\n  E          F#m7     E               D\nAcima dos problemas, acima das tribulações\nA/C#       Bm7    A             E/G#\nAcima do pecado, acima das tentações\n  E        E/F   F#m7   E/G#        E/A   D9\nAcima das minhas dores, acima das perseguições\nA/C#         Bm7                   E  C#m  D\nAcima deste mundo, acima das desilusões\n\n              A9                D\nEle me faz andar, Ele me faz andar\n              Bm7            E4  E/G#\nEle me faz andar em lugares altos\n             F#m   E/G#    A    D\nEle me faz andar,  Ele me faz andar\nA/C#         G   D/F#       G#m  A  B  C#m  E\nEle me faz andar em lugares altos\n\n  E          F#m7     E               D\nAcima dos problemas, acima das tribulações\nA/C#       Bm7    A             E/G#\nAcima do pecado, acima das tentações\n  E        E/F   F#m7   E/G#        E/A   D9\nAcima das minhas dores, acima das perseguições\nA/C#         Bm7                   E\nAcima deste mundo, acima das desilusões\n\n[Ponte]\nF#m  C#m  D        G  D/F#  E4  E\n     F#m7       D9         A9         E\nMais puro, mais puro, mais puro, mais puro\n     F#m7        D9          A9          E\nMais santo, mais santo, mais santo, mais santo\n     F#m7        D9          A9          E\nMais livre, mais livre, mais livre, mais livre\n     F#m7       D9         A9         G9   D/F#  E\nMais alto, mais alto, mais alto, mais alto\n      A9                D9\nMais perto de ti, mais perto de ti\n      F#m               E\nMais perto de ti, mais perto de ti (2x)\n\n[Final]\nA  E/A  A  E/A  G  D/G  G  E  A",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro — instrumental]\n\nO Senhor é a minha força\nEle faz os meus pés como os da corsa\nO Senhor, o soberano\nMe faz andar em lugares altos\n\nO Senhor é a minha força\nEle faz os meus pés como os da corsa\nO Senhor, o soberano\nMe faz andar em lugares altos\n\nEle me faz andar, Ele me faz andar\nEle me faz andar em lugares altos\nEle me faz andar, Ele me faz andar\nEle me faz andar em lugares altos\n\nAcima dos problemas, acima das tribulações\nAcima do pecado, acima das tentações\nAcima das minhas dores, acima das perseguições\nAcima deste mundo, acima das desilusões\n\nO Senhor é a minha força\nEle faz os meus pés como os da corsa\nO Senhor, o soberano\nMe faz andar em lugares altos\n\nEle me faz andar, Ele me faz andar\nEle me faz andar em lugares altos\nEle me faz andar, Ele me faz andar\nEle me faz andar em lugares altos\n\nAcima dos problemas, acima das tribulações\nAcima do pecado, acima das tentações\nAcima das minhas dores, acima das perseguições\nAcima deste mundo, acima das desilusões\n\nEle me faz andar, Ele me faz andar\nEle me faz andar em lugares altos\nEle me faz andar, Ele me faz andar\nEle me faz andar em lugares altos\n\nAcima dos problemas, acima das tribulações\nAcima do pecado, acima das tentações\nAcima das minhas dores, acima das perseguições\nAcima deste mundo, acima das desilusões\n\n[Ponte]\nMais puro, mais puro, mais puro, mais puro\nMais santo, mais santo, mais santo, mais santo\nMais livre, mais livre, mais livre, mais livre\nMais alto, mais alto, mais alto, mais alto\nMais perto de ti, mais perto de ti\nMais perto de ti, mais perto de ti (2x)\n\n[Final]",
+    "lyricsOnly": false,
+    "musicalKey": "A",
+    "sourceUrl": "https://www.louvorescifrados.com.br/2026/09/cifra-lugares-altos-diante-do-trono",
+    "tablatureRemoved": true,
+    "tags": [
+      "louvor",
+      "celebração",
+      "fé",
+      "consagração"
+    ],
+    "title": "Lugares Altos"
+  },
+  "version": 1
+}

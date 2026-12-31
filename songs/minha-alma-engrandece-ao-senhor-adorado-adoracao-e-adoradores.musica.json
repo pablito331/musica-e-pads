@@ -1,0 +1,37 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:11.422-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:11.422Z"
+  },
+  "song": {
+    "artist": "Adoração e Adoradores",
+    "bpm": 120,
+    "bpmEstimated": true,
+    "chords": "[Intro]\nDm  C  G  C  G  F\nDm  C  G  F  C  F\n\n[Verso 1]\n    C           G      Am  G/B\nMinh'alma engrandece ao Senhor\n      Dm          G\nMeu espírito se alegra em Deus\n    C      F  G\nMeu Salvador\n    C              G\nPois com poder tem feito\n       Am  G/B\nGrandes coisas\n  Dm        G\nE, com misericórdia\n     C\nDemonstrado amor!\n\n[Refrão]\nDm C   G C G  Am\nSanto! Santo!\nDm  C   G C Dm C\nSanto és, Senhor!\nDm C   G C G  Am\nSanto! Santo!\nDm  C    G  C\nSanto és, Senhor!\n\n[Ponte]\n   F\nTem enchido nossas lâmpadas\n      Em       Am\nCom o óleo do Espírito\n  D                G\nTem feito sua vide florescer! (bis)\n\n[Refrão]\nDm C   G C G  Am\nSanto! Santo!\nDm  C   G   C Dm  C\nSanto és, Senhor!\nDm C   G C G  Am\nSanto! Santo!\nDm  C   G    F    G  A4\nSanto és, Senhor!\n\n[Refrão 2]\n   D        G\nAdorado, exaltado és, Senhor\n     D       G\nTão amado, desejado das nações\nA  Bm              C\nAdorado mais que todos\n        G         D\nMais que tudo és amado\nA4    G\nAdorado\n( D  G  D  G  A )\n( Bm  C  G  D  A  A4 )\n   D        G\nAdorado, exaltado és, Senhor\n     D       G\nTão amado, desejado das nações\nA  Bm              C\nAdorado mais que todos\n        G         D\nMais que tudo és amado\nA4   G\nAdorado",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro — instrumental]\n\n[Verso 1]\nMinh'alma engrandece ao Senhor\nMeu espírito se alegra em Deus\nMeu Salvador\nPois com poder tem feito\nGrandes coisas\nE, com misericórdia\nDemonstrado amor!\n\n[Refrão]\nSanto! Santo!\nSanto és, Senhor!\nSanto! Santo!\nSanto és, Senhor!\n\n[Ponte]\nTem enchido nossas lâmpadas\nCom o óleo do Espírito\nTem feito sua vide florescer! (bis)\n\n[Refrão]\nSanto! Santo!\nSanto és, Senhor!\nSanto! Santo!\nSanto és, Senhor!\n\n[Refrão 2]\nAdorado, exaltado és, Senhor\nTão amado, desejado das nações\nAdorado mais que todos\nMais que tudo és amado\nAdorado\nAdorado, exaltado és, Senhor\nTão amado, desejado das nações\nAdorado mais que todos\nMais que tudo és amado\nAdorado",
+    "lyricsOnly": false,
+    "musicalKey": "C",
+    "sourceUrl": "https://www.louvorescifrados.com.br/2026/09/cifra-minha-alma-engrandece-ao-senhor-adorado-adoracao-e-adoradores",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "louvor",
+      "celebração",
+      "gratidão",
+      "Espírito Santo"
+    ],
+    "title": "Minha Alma Engrandece Ao Senhor / Adorado"
+  },
+  "version": 1
+}

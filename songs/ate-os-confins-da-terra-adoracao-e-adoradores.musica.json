@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:17:56.804-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:17:56.804Z"
+  },
+  "song": {
+    "artist": "Adoração e Adoradores",
+    "bpm": 120,
+    "bpmEstimated": true,
+    "chords": "[Intro]\nD  C  G/B        C  G/B  C  D        D  C  G/B  G\n[Verso]\nD       C                G/B         G         D  C  G/B  G\nVou até os confins da terra proclamar tua palavra\nD        C            G/B             G         D    C  G/B  G\nAnunciar o amor de quem morreu e se entregou por mim\n[Pré-Refrão]\nEm7                      D/F#\nSe ele foi capaz de me amar assim\n         G                   A4\nComo um pecador entregue ao mal\nEm7                    D/F#\nNão poderia mais viver só para mim\n       G                    A4\nVou viver pra Cristo até o fim\n[ A (stop) ]\n[Refrão]\n       G           A              D      A/C# Bm   A\nVou viver para glorificar ao meu rei e amado Salvador\n       G      A               D     A/C#   Bm\nNunca vi um amor igual que a todos quer livrar do mal\n           C6\nSempre te amarei\n       G9/B  G\nEu te servirei pra sempre\n( D  C  G/B ) ( C  G/B  C  D ) ( D  C  G/B ) ( G  F#  D )\n[Verso]\nD       C                G/B         G         D  C  G/B  G\nVou até os confins da terra proclamar tua palavra\nD        C            G/B             G         D    C  G/B  G\nAnunciar o amor de quem morreu e se entregou por mim\n[Pré-Refrão]\nEm7                      D/F#\nSe ele foi capaz de me amar assim\n         G                   A4\nComo um pecador entregue ao mal\nEm7                    D/F#\nNão poderia mais viver só para mim\n       G                    A5\nVou viver pra Cristo até o fim\n( A5 )\n[Refrão]\n       G           A              D      A/C# Bm   A\nVou viver para glorificar ao meu rei e amado Salvador\n       G      A               D     A/C#   Bm\nNunca vi um amor igual que a todos quer livrar do mal\n           C6\nSempre te amarei\n       G9/B  G\nEu te servirei pra sempre\n( D  D/C  D/B ) ( C  G/B  C  D ) ( D  D/C  D/B  G )\n( D  D/C  D/B ) ( C  G/B  C  D ) ( D  D/C  D/B  G )\n[Refrão Final]\n       G           A              D      A/C# Bm   A\nVou viver para glorificar ao meu rei e amado Salvador\n       G      A               D     A/C#   Bm\nNunca vi um amor igual que a todos quer livrar do mal\n           C6\nSempre te amarei\n       G9/B\nEu te servirei\n           C6\nSempre te amarei\n       G9/B  G\nEu te servirei pra sempre\n[Final]\nD  D/C  D/B        C  G/B  C  D        D  D/C  D/B  G\nD  D/C  D/B        C  G/B  C  D        D  D/C  D/B  G  D",
+    "defaultView": "lyrics",
+    "keyEstimated": true,
+    "lyrics": "[Intro — instrumental]\n[Verso]\nVou até os confins da terra proclamar tua palavra\nAnunciar o amor de quem morreu e se entregou por mim\n[Pré-Refrão]\nSe ele foi capaz de me amar assim\nComo um pecador entregue ao mal\nNão poderia mais viver só para mim\nVou viver pra Cristo até o fim\n[A (stop)]\n[Refrão]\nVou viver para glorificar ao meu rei e amado Salvador\nNunca vi um amor igual que a todos quer livrar do mal\nSempre te amarei\nEu te servirei pra sempre\n[Verso]\nVou até os confins da terra proclamar tua palavra\nAnunciar o amor de quem morreu e se entregou por mim\n[Pré-Refrão]\nSe ele foi capaz de me amar assim\nComo um pecador entregue ao mal\nNão poderia mais viver só para mim\nVou viver pra Cristo até o fim\n[Refrão]\nVou viver para glorificar ao meu rei e amado Salvador\nNunca vi um amor igual que a todos quer livrar do mal\nSempre te amarei\nEu te servirei pra sempre\n[Refrão Final]\nVou viver para glorificar ao meu rei e amado Salvador\nNunca vi um amor igual que a todos quer livrar do mal\nSempre te amarei\nEu te servirei\nSempre te amarei\nEu te servirei pra sempre\n[Final]",
+    "lyricsOnly": false,
+    "musicalKey": "D",
+    "sourceUrl": "https://www.louvorescifrados.com.br/2026/09/cifra-ate-os-confins-da-terra-adoracao-e-adoradores",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "louvor",
+      "consagração",
+      "celebração"
+    ],
+    "title": "Até os Confins da Terra"
+  },
+  "version": 1
+}

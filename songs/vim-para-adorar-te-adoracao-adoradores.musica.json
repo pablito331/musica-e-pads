@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:07:32.003Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:30.712-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:30.712Z"
+  },
+  "song": {
+    "artist": "Adoração & Adoradores",
+    "bpm": 72,
+    "bpmEstimated": true,
+    "chords": "[Intro] E5  B4  F#m7(11)/C#  A9\n        E5  B4  F#m7(11)/C#  A9\n[Primeira Parte]\n E5     B4\nLuz do mundo\n  F#m7(11)/C#  A9\nViestes à     Terra\n  E9          B4\nPra que eu pudesse\n A9\nTe ver\n E5    B4\nTua beleza me\n  F#m7(11)/C#  A9\nLeva a    adorar-te\n  E5      B4\nQuero contigo\n A9\nViver\n[Refrão]\n             E5\nVim para adorar-te\n               B4\nVim para prostrar-me\n            E/G#           A9\nVim para dizer que és meu Deus\n                E5\nÉs totalmente amável\n            B4\nTotalmente digno\n            E/G#      A9\nTão maravilhoso para mim\n[Segunda Parte]\nE5      B4\nEterno rei\n     F#m7(11)/C#  A9\nExaltado nas   alturas\n  E5 B4   A9\nGlorioso nos céus\n   E5     B4\nHumilde vieste\n   F#m7(11)/C#  A9\nÀ terra que  criaste\n E5       B4\nPor amor pobre\n    A9\nSe fez\n[Refrão]\n             E5\nVim para adorar-te\n               B4\nVim para prostrar-me\n            E/G#           A9\nVim para dizer que és meu Deus\n                E5\nÉs totalmente amável\n            B4\nTotalmente digno\n            E/G#      A9\nTão maravilhoso para mim\n             E5\nVim para adorar-te\n               B4\nVim para prostrar-me\n            E/G#           A9\nVim para dizer que és meu Deus\n                E5\nÉs totalmente amável\n            B4\nTotalmente digno\n            E/G#      A9\nTão maravilhoso para mim\n[Ponte]\n    B4    E/G#  A9\nEu nunca saberei o preço\n     B4     E/G#  A9\nDos meus pecados lá na cruz\n    B4    E/G#  A9\nEu nunca saberei o preço\n     B4     E/G#  A9\nDos meus pecados lá na cruz\n    B4    E/G#  A9\nEu nunca saberei o preço\n     B4     E/G#  A9\nDos meus pecados lá na cruz\n    B4    E/G#  A9\nEu nunca saberei o preço\n     B4     E/G#  A9\nDos meus pecados lá na cruz\n    B4    E/G#  A9\nEu nunca saberei o preço\n     B4     E/G#  A9\nDos meus pecados lá na cruz\n    B4    E/G#  A9\nEu nunca saberei o preço\n     B4     E/G#  A9\nDos meus pecados lá na cruz\n[Refrão]\n             E5\nVim para adorar-te\n               B4\nVim para prostrar-me\n            E/G#           A9\nVim para dizer que és meu Deus\n                E5\nÉs totalmente amável\n            B4\nTotalmente digno\n            E/G#      A9\nTão maravilhoso para mim\n             E5\nVim para adorar-te\n               B4\nVim para prostrar-me\n            E/G#           A9\nVim para dizer que és meu Deus\n                E5\nÉs totalmente amável\n            B4\nTotalmente digno\n            E/G#      A9\nTão maravilhoso para mim\n             E5\nVim para adorar-te\n               B4\nVim para prostrar-me\n            E/G#           A9\nVim para dizer que és meu Deus\n                E5\nÉs totalmente amável\n            B4\nTotalmente digno\n            E/G#      A9\nTão maravilhoso para mim",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro — instrumental]\n[Primeira Parte]\nLuz do mundo\nViestes à Terra\nPra que eu pudesse\nTe ver\nTua beleza me\nLeva a adorar-te\nQuero contigo\nViver\n[Refrão]\nVim para adorar-te\nVim para prostrar-me\nVim para dizer que és meu Deus\nÉs totalmente amável\nTotalmente digno\nTão maravilhoso para mim\n[Segunda Parte]\nEterno rei\nExaltado nas alturas\nGlorioso nos céus\nHumilde vieste\nÀ terra que criaste\nPor amor pobre\nSe fez\n[Refrão]\nVim para adorar-te\nVim para prostrar-me\nVim para dizer que és meu Deus\nÉs totalmente amável\nTotalmente digno\nTão maravilhoso para mim\nVim para adorar-te\nVim para prostrar-me\nVim para dizer que és meu Deus\nÉs totalmente amável\nTotalmente digno\nTão maravilhoso para mim\n[Ponte]\nEu nunca saberei o preço\nDos meus pecados lá na cruz\nEu nunca saberei o preço\nDos meus pecados lá na cruz\nEu nunca saberei o preço\nDos meus pecados lá na cruz\nEu nunca saberei o preço\nDos meus pecados lá na cruz\nEu nunca saberei o preço\nDos meus pecados lá na cruz\nEu nunca saberei o preço\nDos meus pecados lá na cruz\n[Refrão]\nVim para adorar-te\nVim para prostrar-me\nVim para dizer que és meu Deus\nÉs totalmente amável\nTotalmente digno\nTão maravilhoso para mim\nVim para adorar-te\nVim para prostrar-me\nVim para dizer que és meu Deus\nÉs totalmente amável\nTotalmente digno\nTão maravilhoso para mim\nVim para adorar-te\nVim para prostrar-me\nVim para dizer que és meu Deus\nÉs totalmente amável\nTotalmente digno\nTão maravilhoso para mim",
+    "lyricsOnly": false,
+    "musicalKey": "E",
+    "sourceUrl": "https://cifratrack.com.br/cifras/adoracao-adoradores/vim-para-adorar-te",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "louvor",
+      "intimidade",
+      "gratidão"
+    ],
+    "title": "Vim Para Adorar-Te"
+  },
+  "version": 1
+}

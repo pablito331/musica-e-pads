@@ -1,0 +1,36 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2026-12-31T22:15:49.935Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "retrieved_at": {
+    "user_local": "2026-12-31T19:18:08.713-03:00",
+    "user_timezone": "America/Sao_Paulo",
+    "utc": "2026-12-31T22:18:08.713Z"
+  },
+  "song": {
+    "artist": "Adoração & Adoradores",
+    "bpm": 59,
+    "bpmEstimated": false,
+    "chords": "[Intro] A Dm6/A\nA                              Dm6/A\nSim, eu sei senhor que tu és soberano\nA                              D\nTens os teus caminhos tens teus próprios planos\nBm7          C#m7      D7+         D°\nVenho pois a cada dia, venho cheio de alegria\n  Bm           Bm7            Esus    E\nE me coloco em tuas mãos pois és fiel\nA                              Dm6/A\nSim, eu sei senhor que tu és poderoso\nA                              D\nÉs um deus tremendo, pai de amor bondoso\nBm7          C#m7      D7+         D°\nVenho pois a cada dia, venho cheio de alegria\nBm7                E               A\nE me coloco em tuas mãos pois és fiel\nBm7         C#m7         F#sus F#\nFiel é tua palavra oh senhor\nBm7                 C#m7         F#sus F#\nPerfeitos os teus caminhos meu senhor\n       E                 A\nPois sei em quem tenho crido\n              C#7     F#m7\nTambém sei que és poderoso\n    Bm7         C#m7       D7+\nPra fazer infinitamente mais\n    Bm7         C#m7       D7+\nPra fazer infinitamente mais\n    Bm7         C#m7        F#m7\nDo que tudo que pedimos infinitamente mais\n    Bm7         C#m7         F#M7\nDo que tudo que sentimos infinitamente mais\n    Bm7         C#m7         F#M7\nDo que tudo que pensamos infinitamente mais\n    Bm7             C#m7       F#sus     F#\nDo que tudo que nós cremos infinitamente mais\nBm7         C#m7         F#sus F#\nFiel é tua palavra oh senhor\nBm7                 C#m7         F#sus F#\nPerfeitos os teus caminhos meu senhor\n       E                 A\nPois sei em quem tenho crido\n              C#7     F#m7\nTambém sei que és poderoso\n    Bm7         C#m7       D7+\nPra fazer infinitamente mais\n           Bm7   C#m7          D7+\nNas nossas vidas infinitamente mais\n         Bm7   C#m7         F#  F#sus  F#\nNa tua igreja infinitamente mais",
+    "defaultView": "lyrics",
+    "keyEstimated": true,
+    "lyrics": "Sim, eu sei Senhor que Tu és soberano\nTens os Teus caminhos, tens Teus próprios planos\nVenho, pois a cada dia, venho cheio de alegria\nE me coloco em Tuas mãos, pois És fiel\nSim, eu sei Senhor que Tu és poderoso\nÉs um Deus tremendo, Pai de amor bondoso\nVenho, pois a cada dia, venho cheio de alegria\nE me coloco em Tuas mãos, pois És fiel\nFiel é Tua palavra, oh, Senhor\nPerfeitos os Teus caminhos meu Senhor\nPois sei em quem tenho crido\nTambém sei que És poderoso\nPra fazer infinitamente mais\nPra fazer infinitamente mais\nDo que tudo que pedimos infinitamente mais\nDo que tudo que sentimos infinitamente mais\nDo que tudo que pensamos infinitamente mais\nDo que tudo que cremos infinitamente mais",
+    "lyricsOnly": false,
+    "musicalKey": "A",
+    "sourceUrl": "https://www.cifraclub.com.br/adoracao-e-adoradores/infinitamente-mais/",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "fé",
+      "esperança",
+      "intimidade"
+    ],
+    "title": "Infinitamente Mais"
+  },
+  "version": 1
+}
