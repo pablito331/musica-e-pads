@@ -1,8 +1,8 @@
 {
   "format": "musicas-e-pads-songs",
   "version": 1,
-  "generatedAt": "2026-12-31T22:57:30.184336Z",
-  "count": 2116,
+  "generatedAt": "2027-01-01T00:53:14.733413Z",
+  "count": 2117,
   "note": "Músicas só com letra, cifra, tom e tempo. Preset não vem junto: só ao montar a playlist e pedir.",
   "songs": [
     {
@@ -42490,6 +42490,28 @@
       "updatedAt": "2026-12-30T17:36:09.514Z",
       "sizeBytes": 2004,
       "sha256": "4df319799e22c14659e407687f5888789b0d57d623658a3db240e016025750cb"
+    },
+    {
+      "type": "song",
+      "id": "song:toda-sorte-de-bencaos-ministerio-apascentar-de-louvor-toque-no-altar.musica.json",
+      "file": "toda-sorte-de-bencaos-ministerio-apascentar-de-louvor-toque-no-altar.musica.json",
+      "folder": "Músicas",
+      "title": "Toda Sorte de Bençãos",
+      "artist": "Ministério Apascentar de Louvor (Toque No Altar)",
+      "musicalKey": "A",
+      "bpm": 131,
+      "tags": [
+        "louvor",
+        "celebração",
+        "júbilo",
+        "fé",
+        "gratidão"
+      ],
+      "presetCount": 0,
+      "lyricsOnly": false,
+      "updatedAt": "2027-01-01T00:52:32.940Z",
+      "sizeBytes": 3349,
+      "sha256": "dff9923a501a39ea4ce5f0f9e6c45d61edb32bdc678cc43ec6dec476b92be2cb"
     },
     {
       "type": "song",
