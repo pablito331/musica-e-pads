@@ -1,0 +1,32 @@
+{
+  "complete": false,
+  "dependencies": [],
+  "exportedAt": "2027-01-01T00:25:25.248Z",
+  "format": "musicas-e-pads-preset-song",
+  "importInstruction": "REGRA DE IMPORTAÇÃO (Músicas e Pads/APK): importar a música — letra e cifra (nunca tablatura; já vem removida), abrir em \"Só letra\", com tom, BPM (bpmEstimated/keyEstimated marcam o que foi estimado, não dado da fonte; musicalKey/bpm null = ainda não confirmado, não inventar) e tags temáticas (várias por música, mesmo vocabulário nos dois apps, filtráveis). Música e preset são itens diferentes que se ligam: este arquivo é só a música (presetsIncluded: false, presets vazio = nenhum preset foi neste envio, NÃO é preset apagado); os presets criados são arquivos .preset.json separados na pasta Presets, ligados a esta música por songId/songFile no indice.json, e entram quando forem enviados. lyricsOnly: true = só letra, sem cifra ainda. Se esta música já estiver no aparelho e chegar versão nova, mostrar a versão nova e deixar a pessoa escolher Atualizar ou Manter minha edição — nunca sobrescrever a edição dela sozinho.",
+  "presetCount": 0,
+  "presets": [],
+  "presetsIncluded": false,
+  "song": {
+    "artist": "André Aquino",
+    "bpm": 68,
+    "bpmEstimated": false,
+    "chords": "[Intro]\nG   Bm   C\n\nG               Bm                     C\nSó um nome há, o nome de Jesus\n                                       G\nNome que traz cura, salvação\n  G              Bm                     C\nSó um nome há, o nome de Jesus\n                                   Am7\nTodas as nações vão declarar\n                 G/B\nO Pai O exaltou\n                    C                    D\nSeu nome colocou acima de todo poder\nAm7               G/B                     C\nNo nome de Jesus cadeias vão cair\n                           D\nPois toda autoridade tem\n\nG      Bm      C               Em      D\nEm Seu nome o inferno treme\nG      Bm      C               Em        D\nEm Seu nome os coxos andam\nG      Bm      C               Em      D\nE em Seu nome os cegos veem\nG      Bm      C               Em        D\nE em Seu nome os mortos vivem\n\n[Inter]\nG   Bm   C\n\nG               Bm                    C\nSó um nome há, o nome de Jesus\n                                   G\nNome que traz cura, salvação\n                 Bm                    C\nSó um nome há, o nome de Jesus\n                                   Am7\nTodas as nações vão declarar\n              G/B\nO Pai O exaltou\n                 C                          D\nSeu nome colocou acima de todo poder\nAm7               G/B                       C\nNo nome de Jesus cadeias vão cair\n                             D\nPois toda autoridade tem\n\nG      Bm     C               Em      D\nEm Seu nome o inferno treme\nG      Bm     C               Em        D\nEm Seu nome os coxos andam\nG      Bm     C               Em        D\nE em Seu nome os cegos veem\nG      Bm     C               Em        D\nE em Seu nome os mortos vivem\n\n[Inter]\nC   D\nC   D\n\n        C\nHá poder em Seu nome Jesus\n        C\nPra curar, libertar\n        D\nHá poder em Seu nome Jesus\n        D\nPra curar, libertar\n        C\nHá poder em Seu nome Jesus\n        C\nPra curar, libertar\n        D\nHá poder em Seu nome Jesus\n        D\nPra curar, libertar\n        C\nHá poder em Seu nome Jesus\n        C\nPra curar, libertar\n        D\nHá poder em Seu nome Jesus\n        D\nPra curar, libertar\n        C\nHá poder em Seu nome Jesus\n        C\nPra curar, libertar\n        D\nHá poder em Seu nome Jesus\n        D\nPra curar, libertar\n\n     D        C               Em      D\nEm Seu nome o inferno treme\nG      Bm      C               Em        D\nEm Seu nome os coxos andam\nG      Bm     C               Em      D\nE em Seu nome os cegos veem\n   Bm           C               Em        D\nE em Seu nome os mortos vivem\n\n[Outro]\nC   D",
+    "defaultView": "lyrics",
+    "keyEstimated": false,
+    "lyrics": "[Intro — instrumental]\n\nSó um nome há, o nome de Jesus\nNome que traz cura, salvação\nSó um nome há, o nome de Jesus\nTodas as nações vão declarar\nO Pai O exaltou\nSeu nome colocou acima de todo poder\nNo nome de Jesus cadeias vão cair\nPois toda autoridade tem\n\nEm Seu nome o inferno treme\nEm Seu nome os coxos andam\nE em Seu nome os cegos veem\nE em Seu nome os mortos vivem\n\n[Inter]\n\nSó um nome há, o nome de Jesus\nNome que traz cura, salvação\nSó um nome há, o nome de Jesus\nTodas as nações vão declarar\nO Pai O exaltou\nSeu nome colocou acima de todo poder\nNo nome de Jesus cadeias vão cair\nPois toda autoridade tem\n\nEm Seu nome o inferno treme\nEm Seu nome os coxos andam\nE em Seu nome os cegos veem\nE em Seu nome os mortos vivem\n\n[Inter]\n\nHá poder em Seu nome Jesus\nPra curar, libertar\nHá poder em Seu nome Jesus\nPra curar, libertar\nHá poder em Seu nome Jesus\nPra curar, libertar\nHá poder em Seu nome Jesus\nPra curar, libertar\nHá poder em Seu nome Jesus\nPra curar, libertar\nHá poder em Seu nome Jesus\nPra curar, libertar\nHá poder em Seu nome Jesus\nPra curar, libertar\nHá poder em Seu nome Jesus\nPra curar, libertar\n\nEm Seu nome o inferno treme\nEm Seu nome os coxos andam\nE em Seu nome os cegos veem\nE em Seu nome os mortos vivem\n\n[Outro]",
+    "lyricsOnly": false,
+    "musicalKey": "G",
+    "sourceUrl": "https://cifrasgospel.online/andre-aquino/em-seu-nome/",
+    "tablatureRemoved": true,
+    "tags": [
+      "adoração",
+      "louvor",
+      "cura",
+      "fé",
+      "guerra espiritual"
+    ],
+    "title": "Em Seu Nome (part. Gabriela Rocha)"
+  },
+  "version": 1
+}
